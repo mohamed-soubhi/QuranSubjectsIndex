@@ -3,7 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quran Thematic Index | QuranTopicsGDB</title>
+  <title>Quran Thematic Index Database | Comprehensive Canonical Index - QuranTopicsGDB</title>
+
+  <!-- SEO Primary Meta Tags -->
+  <meta name="description" content="Quran Thematic Index Database: Comprehensive canonical open-data index covering all 114 Surahs, 1,292 subjects, and 18,521 Ayah citations according to Hafs 'an 'Asim with interactive explorer and Regex search.">
+  <meta name="keywords" content="Quran Thematic Index, Quran Topics, Islamic Studies, Quran Database, Hafs an Asim, Quran Subject Index, Tafsir, Marqoom, Islamic Open Data, SQLite Quran">
+  <meta name="author" content="Mohamed Soubhi / QuranTopicsGDB Project">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <!-- Canonical & Multilingual Alternate Links (hreflang) -->
+  <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html">
+  <link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranTopicsGDB/">
+  <link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html">
+  <link rel="alternate" hreflang="x-default" href="https://mohamed-soubhi.github.io/QuranTopicsGDB/">
+
+  <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quran Thematic Index Database">
+  <meta property="og:title" content="Quran Thematic Index Database | Comprehensive Canonical Dataset">
+  <meta property="og:description" content="A comprehensive thematic classification of the Holy Quran covering 114 Surahs, 1,292 topics, and 18,521 Ayah occurrences with interactive search and authentic Uthmani text.">
+  <meta property="og:url" content="https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html">
+  <meta property="og:image" content="https://mohamed-soubhi.github.io/QuranTopicsGDB/favicon.svg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Quran Thematic Index Database | QuranTopicsGDB">
+  <meta name="twitter:description" content="Comprehensive canonical open dataset classifying the Holy Quran into 1,292 topics with authentic Ayah texts and regex search.">
+  <meta name="twitter:image" content="https://mohamed-soubhi.github.io/QuranTopicsGDB/favicon.svg">
+
+  <!-- Geographic & Cultural Reachability (Geo-SEO) -->
+  <meta name="geo.region" content="SA">
+  <meta name="geo.placename" content="Makkah, Saudi Arabia">
+  <meta name="geo.position" content="21.4225;39.8262">
+  <meta name="ICBM" content="21.4225, 39.8262">
+  <meta name="DC.title" content="Quran Thematic Index Database">
+  <meta name="DC.creator" content="Mohamed Soubhi">
+  <meta name="DC.subject" content="Quran; Thematic Index; Islamic Studies; Tafsir; Hafs an Asim; Marqoom">
+  <meta name="DC.description" content="A comprehensive digital thematic index of the Holy Quran according to Hafs an Asim">
+  <meta name="DC.language" content="en">
+  <meta name="DC.coverage" content="World">
+
+  <!-- Favicon, Manifest & Theme Color -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0f5c4c">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html#website",
+        "url": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html",
+        "name": "Quran Thematic Index Database - QuranTopicsGDB",
+        "description": "Standard digital database classifying the Holy Quran into 1,292 topics and 18,521 Ayah occurrences",
+        "inLanguage": "en",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html?q={search_term_string}#interactive-explorer",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html#dataset",
+        "name": "Quran Thematic Index Dataset with Canonical Uthmani Ayah Texts",
+        "description": "Open standard dataset indexing all 114 Surahs, 1,292 topics, and 18,521 cited Ayahs with Hafs 'an 'Asim canonical text conforming to Marqoom specifications.",
+        "url": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html",
+        "version": "1.0.2",
+        "keywords": ["Quran", "Thematic Index", "Hafs an Asim", "Open Data", "Islamic Studies"],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Person",
+          "name": "Mohamed Soubhi"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://mohamed-soubhi.github.io/QuranTopicsGDB/data/quran_topics_with_ayahs.json",
+            "name": "Full JSON with Embedded Ayah Texts (17.5 MB)"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://mohamed-soubhi.github.io/QuranTopicsGDB/data/quran_topics.json",
+            "name": "Standard Marqoom JSON Mapping"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/x-sqlite3",
+            "contentUrl": "https://mohamed-soubhi.github.io/QuranTopicsGDB/data/quran_topics.db",
+            "name": "SQLite3 Database with FTS5 Full-Text Search"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html#breadcrumbs",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Interactive Explorer",
+            "item": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html#interactive-explorer"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Book Replica Edition",
+            "item": "https://mohamed-soubhi.github.io/QuranTopicsGDB/book_en.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

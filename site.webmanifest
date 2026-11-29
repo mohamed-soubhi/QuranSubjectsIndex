@@ -1,0 +1,17 @@
+{
+  "name": "فهرس مواضيع القرآن الكريم | QuranTopicsGDB",
+  "short_name": "QuranTopics",
+  "description": "القاعدة المعيارية الرقمية الشاملة لتبويب القرآن الكريم موضوعياً",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f5c4c",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

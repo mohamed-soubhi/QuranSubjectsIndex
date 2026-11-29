@@ -131,3 +131,38 @@ def test_get_topics_by_ayah():
     # Verify that range matching works (e.g. 255 between from_ayah and to_ayah)
     for t in topics_kursi:
         assert t["from_ayah"] <= 255 <= t["to_ayah"]
+
+
+def test_seo_and_root_reachability_files():
+    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    
+    # 1. Essential root config files
+    assert os.path.exists(os.path.join(root_dir, ".nojekyll")), ".nojekyll must exist for GitHub Pages."
+    assert os.path.exists(os.path.join(root_dir, "robots.txt")), "robots.txt must exist."
+    assert os.path.exists(os.path.join(root_dir, "sitemap.xml")), "sitemap.xml must exist."
+    assert os.path.exists(os.path.join(root_dir, "404.html")), "404.html must exist."
+    assert os.path.exists(os.path.join(root_dir, "favicon.svg")), "favicon.svg must exist."
+    assert os.path.exists(os.path.join(root_dir, "site.webmanifest")), "site.webmanifest must exist."
+
+    # 2. Validate robots.txt points to sitemap
+    with open(os.path.join(root_dir, "robots.txt"), "r", encoding="utf-8") as f:
+        robots_content = f.read()
+    assert "Sitemap:" in robots_content
+    assert "sitemap.xml" in robots_content
+
+    # 3. Validate sitemap.xml structure and URLs
+    with open(os.path.join(root_dir, "sitemap.xml"), "r", encoding="utf-8") as f:
+        sitemap_content = f.read()
+    assert "<urlset" in sitemap_content
+    assert "index.html" in sitemap_content or "QuranTopicsGDB/" in sitemap_content
+    assert "book.html" in sitemap_content
+    assert "quran_topics_with_ayahs.json" in sitemap_content
+
+    # 4. Validate index.html contains canonical, og, geo, and json-ld
+    with open(os.path.join(root_dir, "index.html"), "r", encoding="utf-8") as f:
+        index_content = f.read()
+    assert 'rel="canonical"' in index_content
+    assert 'property="og:title"' in index_content
+    assert 'name="geo.region"' in index_content
+    assert 'application/ld+json' in index_content
+    assert 'schema.org' in index_content
