@@ -14,6 +14,7 @@ import os
 import sqlite3
 import sys
 from src.quran_metadata import SURAHS
+from export_topics_with_ayahs import generate_topics_with_ayahs
 
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quran_topics.db")
 TOPICS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quran_topics.json")
@@ -97,6 +98,26 @@ def build_database(db_path: str = DB_PATH) -> None:
             PRIMARY KEY (surah_number, ayah_number)
         );
 
+        CREATE TABLE topic_ayahs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topic_id INTEGER NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
+            reference_id INTEGER NOT NULL REFERENCES topic_references(id) ON DELETE CASCADE,
+            surah_number INTEGER NOT NULL REFERENCES surahs(surah_number),
+            ayah_number INTEGER NOT NULL,
+            text_rasmUthmani TEXT NOT NULL,
+            topic_title TEXT NOT NULL,
+            surah_name_ar TEXT NOT NULL,
+            surah_name_en TEXT NOT NULL,
+            level TEXT NOT NULL,
+            page_number INTEGER,
+            parent_major TEXT,
+            parent_section TEXT,
+            is_range INTEGER NOT NULL DEFAULT 0,
+            range_start INTEGER,
+            range_end INTEGER,
+            FOREIGN KEY (surah_number, ayah_number) REFERENCES ayahs(surah_number, ayah_number)
+        );
+
         -- Indexes for high-performance querying
         CREATE INDEX idx_topics_level ON topics(level);
         CREATE INDEX idx_topics_page ON topics(page_number);
@@ -104,13 +125,26 @@ def build_database(db_path: str = DB_PATH) -> None:
         CREATE INDEX idx_ref_surah ON topic_references(surah_number);
         CREATE INDEX idx_ayahs_lookup ON reference_ayahs(surah_number, from_ayah, to_ayah);
         CREATE INDEX idx_ref_ayahs_topic ON reference_ayahs(topic_id);
+        CREATE INDEX idx_topic_ayahs_topic ON topic_ayahs(topic_id);
+        CREATE INDEX idx_topic_ayahs_surah_ayah ON topic_ayahs(surah_number, ayah_number);
+        CREATE INDEX idx_topic_ayahs_page ON topic_ayahs(page_number);
 
-        -- FTS5 Full-Text Search Virtual Table
+        -- FTS5 Full-Text Search Virtual Tables
         CREATE VIRTUAL TABLE topics_fts USING fts5(
             title,
             parent_major,
             parent_section,
             content='topics',
+            content_rowid='id'
+        );
+
+        CREATE VIRTUAL TABLE topic_ayahs_fts USING fts5(
+            topic_title,
+            surah_name_ar,
+            text_rasmUthmani,
+            parent_major,
+            parent_section,
+            content='topic_ayahs',
             content_rowid='id'
         );
 
@@ -133,6 +167,12 @@ def build_database(db_path: str = DB_PATH) -> None:
         JOIN surahs s ON s.surah_number = r.surah_number
         JOIN reference_ayahs ra ON ra.reference_id = r.id
         ORDER BY t.id, s.surah_number, ra.from_ayah;
+
+        CREATE VIEW v_topic_ayahs AS
+        SELECT ta.id, ta.topic_id, ta.reference_id, ta.surah_number, ta.surah_name_ar, ta.surah_name_en,
+               ta.ayah_number, ta.text_rasmUthmani, ta.topic_title, ta.level, ta.page_number,
+               ta.parent_major, ta.parent_section, ta.is_range, ta.range_start, ta.range_end
+        FROM topic_ayahs ta;
     """)
 
     # 2. Populate Surahs
@@ -156,10 +196,12 @@ def build_database(db_path: str = DB_PATH) -> None:
         ayah_rows.append((int(s_str), int(a_str), text.strip()))
     cursor.executemany("INSERT INTO ayahs VALUES (?, ?, ?)", ayah_rows)
 
-    # 4. Populate Topics, References, and Reference Ayahs
-    print("Populating Topics and References...")
+    # 4. Populate Topics, References, Reference Ayahs, and Topic Ayahs
+    print("Populating Topics, References, and Topic Ayahs...")
     with open(TOPICS_JSON, "r", encoding="utf-8") as f:
         topics_data = json.load(f)
+
+    quran_text_dict = quran_text_data.get("ayahs", {})
 
     current_major = ""
     current_section = ""
@@ -190,6 +232,11 @@ def build_database(db_path: str = DB_PATH) -> None:
 
         for ref in topic_item.get("references", []):
             s_num = int(ref.get("surah_number"))
+            s_meta = SURAHS.get(s_num, {})
+            name_ar = str(s_meta.get("name", f"سورة {s_num}"))
+            name_en = SURAH_NAMES_EN.get(s_num, f"Surah {s_num}")
+            max_ayahs = int(s_meta.get("total_ayahs", 0))
+
             cursor.execute("""
                 INSERT INTO topic_references (topic_id, surah_number)
                 VALUES (?, ?)
@@ -208,6 +255,30 @@ def build_database(db_path: str = DB_PATH) -> None:
                     INSERT INTO reference_ayahs (reference_id, topic_id, surah_number, from_ayah, to_ayah, is_range)
                     VALUES (?, ?, ?, ?, ?, ?)
                 """, (ref_id, topic_id, s_num, from_a, to_a, is_range))
+
+                # Populate topic_ayahs and topic_ayahs_fts for each valid Ayah in the citation
+                for a_num in range(from_a, to_a + 1):
+                    if max_ayahs > 0 and a_num > max_ayahs:
+                        continue  # Skip documented erratum (e.g. 77:78) to preserve foreign key integrity
+                    key = f"{s_num}:{a_num}"
+                    ayah_text = quran_text_dict.get(key)
+                    if ayah_text:
+                        cursor.execute("""
+                            INSERT INTO topic_ayahs (
+                                topic_id, reference_id, surah_number, ayah_number, text_rasmUthmani,
+                                topic_title, surah_name_ar, surah_name_en, level, page_number,
+                                parent_major, parent_section, is_range, range_start, range_end
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, (
+                            topic_id, ref_id, s_num, a_num, ayah_text.strip(),
+                            title, name_ar, name_en, level, page,
+                            current_major, current_section, is_range, from_a, to_a
+                        ))
+                        topic_ayah_id = cursor.lastrowid
+                        cursor.execute("""
+                            INSERT INTO topic_ayahs_fts (rowid, topic_title, surah_name_ar, text_rasmUthmani, parent_major, parent_section)
+                            VALUES (?, ?, ?, ?, ?, ?)
+                        """, (topic_ayah_id, title, name_ar, ayah_text.strip(), current_major, current_section))
 
     conn.commit()
 
@@ -236,6 +307,8 @@ def build_database(db_path: str = DB_PATH) -> None:
     refs_count = cursor.fetchone()[0]
     cursor.execute("SELECT COUNT(*) FROM reference_ayahs")
     ref_ayahs_count = cursor.fetchone()[0]
+    cursor.execute("SELECT COUNT(*) FROM topic_ayahs")
+    topic_ayahs_count = cursor.fetchone()[0]
 
     db_size_mb = os.path.getsize(db_path) / (1024 * 1024)
     conn.close()
@@ -246,6 +319,11 @@ def build_database(db_path: str = DB_PATH) -> None:
     print(f"  Topics:           {topics_count}")
     print(f"  Surah References: {refs_count}")
     print(f"  Ayah Entries:     {ref_ayahs_count}")
+    print(f"  Topic Ayahs:      {topic_ayahs_count}")
+
+    # Synchronize and export the rich JSON with embedded Ayahs
+    print("\nEnsuring data/quran_topics_with_ayahs.json is up to date...")
+    generate_topics_with_ayahs()
 
 
 if __name__ == "__main__":

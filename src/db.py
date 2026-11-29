@@ -143,13 +143,53 @@ def get_topics_by_ayah(surah_number: int, ayah_number: int, db_path: Optional[st
     return results
 
 
+def get_topic_ayah_texts(topic_id: int, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Returns all individual Ayahs with authentic text associated with a given topic."""
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani,
+               is_range, range_start, range_end
+        FROM topic_ayahs
+        WHERE topic_id = ?
+        ORDER BY surah_number, ayah_number
+    """, (topic_id,))
+
+    rows = [dict(row) for row in cursor.fetchall()]
+    conn.close()
+    return rows
+
+
+def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
+    """Searches across topic titles, Surah names, and the Quranic Ayah texts."""
+    clean_query = query.strip()
+    if not clean_query:
+        return []
+
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT ta.topic_id, ta.topic_title, ta.surah_number, ta.surah_name_ar, ta.ayah_number,
+               ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
+        FROM topic_ayahs ta
+        WHERE ta.text_rasmUthmani LIKE ? OR ta.topic_title LIKE ?
+        LIMIT ?
+    """, (f"%{clean_query}%", f"%{clean_query}%", limit))
+
+    results = [dict(row) for row in cursor.fetchall()]
+    conn.close()
+    return results
+
+
 def get_database_stats(db_path: Optional[str] = None) -> Dict[str, int]:
     """Returns total counts for topics, references, citations, and ayahs."""
     conn = get_connection(db_path)
     cursor = conn.cursor()
 
     stats = {}
-    for table in ["surahs", "topics", "topic_references", "reference_ayahs", "ayahs"]:
+    for table in ["surahs", "topics", "topic_references", "reference_ayahs", "ayahs", "topic_ayahs"]:
         cursor.execute(f"SELECT COUNT(*) FROM {table}")
         stats[table] = cursor.fetchone()[0]
 

@@ -1,5 +1,6 @@
 """Tests for the SQLite database build, schema constraints, and query functions."""
 
+import json
 import os
 import sqlite3
 import pytest
@@ -9,6 +10,8 @@ from src.db import (
     search_topics,
     get_topic_by_id,
     get_topics_by_ayah,
+    get_topic_ayah_texts,
+    search_topic_ayahs,
     get_database_stats
 )
 
@@ -38,6 +41,45 @@ def test_db_row_counts():
     assert stats["topics"] == 1292, "Must contain all 1292 extracted topics."
     assert stats["topic_references"] == 7918, "Must contain 7918 Surah reference groups."
     assert stats["reference_ayahs"] == 12696, "Must contain 12696 Ayah citation entries."
+    assert stats["topic_ayahs"] == 18521, "Must contain 18521 individual topic-Ayah text mappings."
+
+
+def test_topic_ayahs_and_search():
+    # Test get_topic_ayah_texts for topic 1
+    ayah_texts = get_topic_ayah_texts(1)
+    assert isinstance(ayah_texts, list)
+    if ayah_texts:
+        assert "text_rasmUthmani" in ayah_texts[0]
+        assert "ayah_number" in ayah_texts[0]
+        assert "surah_number" in ayah_texts[0]
+
+    # Test search_topic_ayahs for "الصلاة"
+    results = search_topic_ayahs("الصلاة", limit=20)
+    assert len(results) > 0, "Searching for 'الصلاة' in topic_ayahs must return matches."
+    assert any("الصلاة" in r["text_rasmUthmani"] or "الصلاة" in r["topic_title"] for r in results)
+
+
+def test_quran_topics_with_ayahs_json():
+    json_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "quran_topics_with_ayahs.json")
+    assert os.path.exists(json_path), "quran_topics_with_ayahs.json must exist."
+    assert os.path.getsize(json_path) > 10 * 1024 * 1024, "JSON file should be > 10MB."
+
+    with open(json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    assert "metadata" in data
+    assert data["metadata"]["total_topics"] == 1292
+    assert data["metadata"]["total_cited_ayah_instances"] == 18521
+    assert len(data["topics"]) == 1292
+
+    # Check a topic with references has non-empty ayah texts
+    topics_with_refs = [t for t in data["topics"] if t["references"]]
+    assert len(topics_with_refs) > 0
+    first_with_refs = topics_with_refs[0]
+    first_ref = first_with_refs["references"][0]
+    assert len(first_ref["ayah_texts"]) > 0
+    assert "ayah_number" in first_ref["ayah_texts"][0]
+    assert len(first_ref["ayah_texts"][0]["text"]) > 0
 
 
 def test_search_topics_ranking():
