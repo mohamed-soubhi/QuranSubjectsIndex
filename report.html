@@ -23,17 +23,225 @@
       --claude: #4f46e5;
       --gemini: #2563eb;
       --ollama: #ea580c;
+      --nav-bg: #0f5c4c;
+      --nav-height: 64px;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
       --font-main: 'Cairo', sans-serif;
       --font-quran: 'Amiri', serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-main);
       line-height: 1.7;
-      padding: 2rem 1rem;
+      padding: calc(var(--nav-height) + 1.5rem) 1rem 2rem;
+    }
+
+    /* Fixed Global Top Navigation Bar */
+    .global-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background-color: var(--nav-bg);
+      color: #ffffff;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(15, 92, 76, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+    }
+
+    .global-nav-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-title {
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-quran);
+      font-size: 1.4rem;
+      font-weight: 800;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav-brand-title:hover {
+      opacity: 0.92;
+    }
+
+    .nav-cta-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #f97316 0%, var(--accent) 100%);
+      color: #ffffff !important;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.45rem 1.15rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.35);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-cta-orange:hover {
+      background: linear-gradient(135deg, #fb923c 0%, var(--accent-hover) 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.48);
+    }
+
+    .nav-center-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.2);
+      font-weight: 700;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      right: 15%;
+      left: 15%;
+      height: 2px;
+      background-color: #f97316;
+      border-radius: 2px;
+    }
+
+    .nav-left-utility {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .nav-lang-pill {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 9999px;
+      color: #ffffff;
+      background: transparent;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-lang-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.8);
+      color: #ffffff;
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 0.4rem;
+      border-radius: 6px;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .nav-mobile-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    @media (max-width: 900px) {
+      .nav-brand-title { font-size: 1.2rem; }
+      .nav-center-menu { gap: 0.2rem; }
+      .nav-link { padding: 0.4rem 0.55rem; font-size: 0.85rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-center-menu {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        right: 0;
+        left: 0;
+        background-color: var(--nav-bg);
+        flex-direction: column;
+        padding: 1rem 1.25rem 1.25rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        gap: 0.5rem;
+      }
+      .nav-center-menu.open {
+        display: flex;
+      }
+      .nav-link {
+        width: 100%;
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+      }
+      .nav-link.active::after {
+        display: none;
+      }
     }
 
     .container {
@@ -254,6 +462,43 @@
   </style>
 </head>
 <body>
+
+  <!-- Fixed Global Top Navigation Bar -->
+  <header class="global-nav" id="globalNav">
+    <div class="global-nav-container">
+      
+      <!-- Right Side: Brand & Primary Orange Nav CTA -->
+      <div class="nav-right-group">
+        <a href="index.html" class="nav-brand-title" title="العودة للصفحة الرئيسية">
+          📖 فهرس مواضيع القرآن الكريم
+        </a>
+        <a href="index.html#interactive-explorer" class="nav-cta-orange" id="navCtaExplorer" title="الانتقال للمستعرض التفاعلي والبحث">
+          🔍 استكشف الفهرس التفاعلي
+        </a>
+      </div>
+
+      <!-- Center Links (Clean & Single-Line) -->
+      <nav class="nav-center-menu" id="navCenterMenu" aria-label="أقسام الموقع">
+        <a href="index.html#stats-section" class="nav-link">الإحصائيات</a>
+        <a href="index.html#interactive-explorer" class="nav-link">المستعرض التفاعلي</a>
+        <a href="index.html#data-docs-section" class="nav-link">البيانات والتوثيق</a>
+        <a href="index.html#about-section" class="nav-link">حول المشروع</a>
+        <a href="report.html" class="nav-link active" aria-current="page">تقرير التدقيق</a>
+      </nav>
+
+      <!-- Far Left Utility: Language Switcher + Mobile Toggle -->
+      <div class="nav-left-utility">
+        <a href="report_en.html" class="nav-lang-pill" title="Switch to English Report">
+          🌐 English Version
+        </a>
+        <button class="nav-mobile-toggle" id="navMobileToggle" aria-label="قائمة التصفح" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
   <div class="container">
     <header>
       <h1>تقرير التدقيق المقارن والرقمنة المعيارية لفهرس مواضيع القرآن الكريم</h1>
@@ -267,8 +512,7 @@
         <span class="badge">معايير مرقوم: quranic-data v0.5.0</span>
       </div>
       <div class="nav-links-bar">
-        <a href="report_en.html" class="nav-btn lang">🌐 English Version</a>
-        <a href="index.html" class="nav-btn light">🔍 الفهرس الرقمي والبحث التفاعلي</a>
+        <a href="index.html#interactive-explorer" class="nav-btn lang" style="background: #ea580c; color: #fff;">🔍 الفهرس التفاعلي والبحث</a>
         <a href="book.html" class="nav-btn green">📖 قارئ الكتاب الورقي المطابق</a>
         <a href="BOOK_27464_1.pdf" class="nav-btn trans" download>📥 تحميل الكتاب الأصلي PDF (15MB)</a>
         <a href="data/quran_topics_book.json" class="nav-btn trans" download>💾 بيانات JSON لصفحات الكتاب</a>
@@ -478,5 +722,15 @@
       مشروع فهرس مواضيع القرآن الكريم (QuranTopicsGDB) &copy; 2026 &bull; مدقق ومطابق لرواية حفص عن عاصم (العد الكوفي) &bull; مرخص وفق معايير مرقوم (Marqoom)
     </footer>
   </div>
+
+  <script>
+    const mobileToggle = document.getElementById('navMobileToggle');
+    const centerMenu = document.getElementById('navCenterMenu');
+    mobileToggle?.addEventListener('click', () => {
+      const isOpen = centerMenu.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', isOpen);
+      mobileToggle.textContent = isOpen ? '✕' : '☰';
+    });
+  </script>
 </body>
 </html>
