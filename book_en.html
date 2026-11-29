@@ -2642,12 +2642,37 @@
         return;
       }
 
+      // Check for Regex search
+      let regexObj = null;
+      if ((rawQuery.startsWith('/') && rawQuery.lastIndexOf('/') > 0) || rawQuery.startsWith('^') || rawQuery.includes('|') || rawQuery.includes('.*')) {
+        try {
+          let pattern = rawQuery;
+          let flags = 'i';
+          if (pattern.startsWith('/') && pattern.lastIndexOf('/') > 0) {
+            const lastSlash = pattern.lastIndexOf('/');
+            flags = pattern.slice(lastSlash + 1) || 'i';
+            pattern = pattern.slice(1, lastSlash);
+          }
+          regexObj = new RegExp(pattern, flags);
+        } catch (e) {}
+      }
+
       const candidates = document.querySelectorAll('section[data-page] h3, section[data-page] .sub, section[data-page] .section, section[data-page] .title, section[data-page] .c-badge, section[data-page] .s, section[data-page] .a-ref');
 
       candidates.forEach(el => {
-        const text = normalizeText(el.innerText);
-        const titleAttr = normalizeText(el.getAttribute('title') || '');
-        if (text.includes(query) || titleAttr.includes(query)) {
+        const rawText = el.innerText || '';
+        const normText = normalizeText(rawText);
+        const rawTitle = el.getAttribute('title') || '';
+        const normTitle = normalizeText(rawTitle);
+
+        let isMatch = false;
+        if (regexObj) {
+          isMatch = regexObj.test(rawText) || regexObj.test(normText) || regexObj.test(rawTitle) || regexObj.test(normTitle);
+        } else {
+          isMatch = normText.includes(query) || normTitle.includes(query);
+        }
+
+        if (isMatch) {
           searchMatches.push(el);
           el.classList.add('search-hit');
         }

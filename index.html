@@ -414,7 +414,7 @@
 
     .search-input {
       width: 100%;
-      padding: 0.95rem 3.2rem 0.95rem 3rem;
+      padding: 0.95rem 3.2rem 0.95rem 6.2rem;
       border-radius: 12px;
       border: 2px solid var(--border);
       font-family: var(--font-ui);
@@ -430,9 +430,16 @@
       box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
     }
 
-    .search-clear-btn {
+    .search-action-tools {
       position: absolute;
-      left: 1rem;
+      left: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      z-index: 2;
+    }
+
+    .search-clear-btn {
       background: #e2e8f0;
       border: none;
       color: #475569;
@@ -451,6 +458,91 @@
     .search-clear-btn:hover {
       background: #cbd5e1;
       color: #0f172a;
+    }
+
+    .regex-toggle-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+      line-height: 1.2;
+    }
+
+    .regex-toggle-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .regex-toggle-btn.active {
+      background: #ea580c;
+      color: #ffffff !important;
+      border-color: #c2410c;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+    }
+
+    .search-hint-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+      margin-top: -0.5rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.83rem;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .search-hint-box.active-regex {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .hint-badge {
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--primary-darker);
+    }
+
+    .search-hint-box.active-regex .hint-badge {
+      color: #c2410c;
+    }
+
+    .regex-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f766e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .regex-chip:hover {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
     }
 
     /* Orange Glow Focus Animation for Search Bar */
@@ -1165,7 +1257,7 @@
         <div id="resultsCount" class="results-info">جاري تحميل البيانات...</div>
       </div>
 
-      <!-- Search Input with Clear Button -->
+      <!-- Search Input with Clear Button and Regex Toggle -->
       <div class="search-box-wrapper" id="searchBoxWrapper">
         <div class="search-input-group">
           <span class="search-icon">🔍</span>
@@ -1177,7 +1269,10 @@
             autocomplete="off"
             aria-label="البحث في المواضيع القرآنية"
           >
-          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="مسح البحث" title="مسح البحث">✕</button>
+          <div class="search-action-tools">
+            <button type="button" id="regexToggleBtn" class="regex-toggle-btn" aria-label="تفعيل البحث بالتعبيرات النمطية" title="تفعيل أو إلغاء البحث النمطي (Regex)">.* Regex</button>
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="مسح البحث" title="مسح البحث">✕</button>
+          </div>
         </div>
       </div>
 
@@ -1188,6 +1283,16 @@
         <button type="button" class="search-chip" data-query="الصلاة">الصلاة</button>
         <button type="button" class="search-chip" data-query="إبراهيم">إبراهيم</button>
         <button type="button" class="search-chip" data-query="سورة 2">سورة 2</button>
+      </div>
+
+      <!-- Regex Search Hint Box -->
+      <div class="search-hint-box" id="searchHintBox">
+        <span class="hint-badge">💡 تلميح البحث النمطي (Regex):</span>
+        <span>فَعِّل زر <code>.* Regex</code> أو اكتب النمط مباشرة (مثل <code>/النمط/</code>). جرّب النقر على أحد الأنماط:</span>
+        <button type="button" class="regex-chip" data-regex="^(التوحيد|الصلاة)">^(التوحيد|الصلاة)</button>
+        <button type="button" class="regex-chip" data-regex="ص[لـ]+اة">ص[لـ]+اة</button>
+        <button type="button" class="regex-chip" data-regex="(إبراهيم|موسى)">(إبراهيم|موسى)</button>
+        <button type="button" class="regex-chip" data-regex="^توحيد.*الله">^توحيد.*الله</button>
       </div>
 
       <!-- Level Filters -->
@@ -1421,9 +1526,25 @@
       }
     });
 
-    // Clear Search Button
+    // Clear Search & Regex Toggle Controls
     const searchInput = document.getElementById('topicSearch');
     const clearBtn = document.getElementById('searchClearBtn');
+    const regexBtn = document.getElementById('regexToggleBtn');
+    const searchHintBox = document.getElementById('searchHintBox');
+    let isRegexMode = false;
+
+    regexBtn.addEventListener('click', () => {
+      isRegexMode = !isRegexMode;
+      regexBtn.classList.toggle('active', isRegexMode);
+      searchHintBox.classList.toggle('active-regex', isRegexMode);
+      if (isRegexMode) {
+        searchInput.placeholder = "ابحث بالتعبير النمطي (Regex) مثال: ^(التوحيد|الصلاة)...";
+      } else {
+        searchInput.placeholder = "ابحث في المواضيع أو برقم السورة (اضغط / للتركيز، مثال: التوحيد، الصلاة، إبراهيم، سورة 2)...";
+      }
+      applyFilters();
+      searchInput.focus();
+    });
 
     searchInput.addEventListener('input', () => {
       clearBtn.style.display = searchInput.value.trim() ? 'flex' : 'none';
@@ -1453,6 +1574,30 @@
           clearBtn.style.display = 'none';
         } else {
           searchInput.value = query;
+          document.querySelectorAll('.search-chip').forEach(c => c.classList.remove('active-chip'));
+          chip.classList.add('active-chip');
+          clearBtn.style.display = 'flex';
+        }
+        applyFilters();
+        focusInteractiveExplorer();
+      });
+    });
+
+    // Regex hint chips click
+    document.querySelectorAll('.regex-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const pattern = chip.dataset.regex;
+        isRegexMode = true;
+        regexBtn.classList.add('active');
+        searchHintBox.classList.add('active-regex');
+        searchInput.placeholder = "ابحث بالتعبير النمطي (Regex) مثال: ^(التوحيد|الصلاة)...";
+        searchInput.value = pattern;
+        clearBtn.style.display = 'flex';
+        document.querySelectorAll('.search-chip').forEach(c => c.classList.remove('active-chip'));
+        applyFilters();
+        focusInteractiveExplorer();
+      });
+    });
           document.querySelectorAll('.search-chip').forEach(c => c.classList.remove('active-chip'));
           chip.classList.add('active-chip');
           clearBtn.style.display = 'flex';
@@ -1511,13 +1656,22 @@
       }
     }
 
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     function renderTopics(topics) {
       const container = document.getElementById('topicsContainer');
       const countEl = document.getElementById('resultsCount');
       const rawQuery = searchInput.value.trim();
 
       if (rawQuery) {
-        countEl.innerText = `عرض ${topics.length} نتيجة لـ «${rawQuery}»`;
+        if (isRegexMode || (rawQuery.startsWith('/') && rawQuery.lastIndexOf('/') > 0)) {
+          countEl.innerHTML = `عرض ${topics.length} نتيجة لنمط Regex <code>${escapeHtml(rawQuery)}</code>`;
+        } else {
+          countEl.innerText = `عرض ${topics.length} نتيجة لـ «${rawQuery}»`;
+        }
       } else {
         countEl.innerText = `يُعرض ${Math.min(topics.length, 150)} من أصل ${allTopics.length} موضوعاً`;
       }
@@ -1608,21 +1762,87 @@
     function applyFilters() {
       const rawQuery = searchInput.value.trim();
       const normQuery = normalizeArabic(rawQuery);
+      const countEl = document.getElementById('resultsCount');
 
-      if (!normQuery) {
+      if (!rawQuery) {
         let filtered = allTopics.filter(t => currentFilter === 'all' || t.level === currentFilter);
         filtered.forEach(t => delete t._matchReason);
         renderTopics(filtered);
         return;
       }
 
-      // Detect if user is specifically searching by Surah name or number
-      const isSurahExplicit = normQuery.startsWith('سوره ') || normQuery.startsWith('سورة ') || /^\d+$/.test(rawQuery);
-      const cleanSurahQuery = normQuery.replace(/^سورة\s*|^سوره\s*/, '').trim();
+      // Check for Regex search
+      const isExplicitRegex = rawQuery.startsWith('/') && rawQuery.lastIndexOf('/') > 0;
+      const useRegex = isRegexMode || isExplicitRegex;
+      let regexObj = null;
+
+      if (useRegex) {
+        try {
+          let pattern = rawQuery;
+          let flags = 'i';
+          if (pattern.startsWith('/') && pattern.lastIndexOf('/') > 0) {
+            const lastSlash = pattern.lastIndexOf('/');
+            flags = pattern.slice(lastSlash + 1) || 'i';
+            pattern = pattern.slice(1, lastSlash);
+          }
+          regexObj = new RegExp(pattern, flags);
+        } catch (err) {
+          if (countEl) {
+            countEl.innerHTML = `<span style="color: #ea580c; font-weight: 700;">⚠️ نمط تعبير نمطي (Regex) غير مكتمل أو غير صالح: ${escapeHtml(err.message)}</span>`;
+          }
+          return;
+        }
+      }
 
       const rank1 = []; // Direct match in Topic Title
       const rank2 = []; // Match in Parent Section or Major Topic
       const rank3 = []; // Match in cited Surah name / number
+
+      if (regexObj) {
+        allTopics.forEach(t => {
+          delete t._matchReason;
+          if (currentFilter !== 'all' && t.level !== currentFilter) return;
+
+          const titleNorm = normalizeArabic(t.title);
+          const secNorm = normalizeArabic(t.parentSection || '');
+          const majorNorm = normalizeArabic(t.parentMajor || '');
+
+          const titleMatch = regexObj.test(t.title) || regexObj.test(titleNorm);
+          const secMatch = (t.parentSection && (regexObj.test(t.parentSection) || regexObj.test(secNorm))) ||
+                           (t.parentMajor && (regexObj.test(t.parentMajor) || regexObj.test(majorNorm)));
+
+          if (titleMatch) {
+            t._matchReason = `مطابقة Regex في العنوان`;
+            rank1.push(t);
+          } else if (secMatch) {
+            t._matchReason = `مطابقة Regex في القسم`;
+            rank2.push(t);
+          } else if (t.references) {
+            let matchedSurahName = '';
+            const matchSurah = t.references.some(r => {
+              const sNameAr = surahNames[r.surah_number] || '';
+              const sNumStr = r.surah_number.toString();
+              if (regexObj.test(sNumStr) || regexObj.test(sNameAr) || regexObj.test(normalizeArabic(sNameAr))) {
+                matchedSurahName = sNameAr;
+                return true;
+              }
+              return false;
+            });
+            if (matchSurah) {
+              t._matchReason = `📖 استشهاد سورة ${matchedSurahName}`;
+              rank3.push(t);
+            }
+          }
+        });
+
+        const results = rank1.concat(rank2, rank3);
+        renderTopics(results);
+        return;
+      }
+
+      // Standard Non-Regex Search
+      const isSurahExplicit = normQuery.startsWith('سوره ') || normQuery.startsWith('سورة ') || /^\d+$/.test(rawQuery);
+      const cleanSurahQuery = normQuery.replace(/^سورة\s*|^سوره\s*/, '').trim();
 
       allTopics.forEach(t => {
         delete t._matchReason;
@@ -1665,9 +1885,7 @@
       if (isSurahExplicit) {
         results = rank3.concat(rank1, rank2);
       } else {
-        // Direct title and section hierarchy matches first!
         results = rank1.concat(rank2);
-        // Only append surah matches if there are no direct thematic matches
         if (results.length === 0) {
           results = rank3;
         }
