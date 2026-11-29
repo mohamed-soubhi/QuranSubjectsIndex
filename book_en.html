@@ -306,8 +306,13 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.12);
       border-radius: 2px;
       position: relative;
+      scroll-margin-top: calc(var(--nav-height) + 65px);
     }
-    section.highlight-page { outline: 4px solid #10b981; }
+    section.highlight-page {
+      outline: 5px solid #ea580c;
+      box-shadow: 0 0 25px rgba(234, 88, 12, 0.45);
+      transition: outline 0.3s ease, box-shadow 0.3s ease;
+    }
     .cols { display: grid; grid-template-columns: 1fr 1fr; }
     .cols > div { padding: 0 16px; }
     .cols > div + div { border-right: 2px solid #333333; }
@@ -2723,6 +2728,61 @@
       mobileToggle.setAttribute('aria-expanded', isOpen);
       mobileToggle.textContent = isOpen ? '✕' : '☰';
     });
+
+    // Assign id="page-X" to all sections for native anchor navigation
+    sections.forEach(sec => {
+      const p = sec.getAttribute('data-page');
+      if (p && !sec.id) sec.id = `page-${p}`;
+    });
+
+    // Auto-navigate to page and search query from URL (e.g., book_en.html?page=15&q=Prayer#page-15)
+    function initPageFromUrl() {
+      const urlParams = new URLSearchParams(window.location.search);
+      let pageParam = urlParams.get('page');
+      
+      // Also check URL hash e.g. #page-5 or #5
+      if (!pageParam && window.location.hash) {
+        const hashMatch = window.location.hash.match(/page-(\d+)|\b(\d+)\b/);
+        if (hashMatch) {
+          pageParam = hashMatch[1] || hashMatch[2];
+        }
+      }
+
+      const queryParam = urlParams.get('q') || urlParams.get('topic') || urlParams.get('search');
+
+      if (pageParam) {
+        const targetSec = document.querySelector(`section[data-page="${pageParam}"]`);
+        if (targetSec) {
+          if (pageSelect) pageSelect.value = pageParam;
+          currentIdx = sections.indexOf(targetSec);
+          if (isSingleMode) {
+            sections.forEach(s => s.classList.remove('active-single'));
+            targetSec.classList.add('active-single');
+          } else {
+            setTimeout(() => {
+              targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              targetSec.classList.add('highlight-page');
+              setTimeout(() => targetSec.classList.remove('highlight-page'), 2500);
+            }, 150);
+          }
+        }
+      }
+
+      if (queryParam) {
+        const filterInput = document.getElementById('filterInput');
+        if (filterInput) {
+          filterInput.value = queryParam;
+          setTimeout(() => filterInBook(), 250);
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initPageFromUrl);
+    } else {
+      initPageFromUrl();
+    }
+    window.addEventListener('hashchange', initPageFromUrl);
   </script>
 </body>
 </html>
