@@ -57,6 +57,8 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 
 ## Setup & Local Usage
 
+> The large files (`data/quran_topics.db`, `data/quran_topics_with_ayahs.json` and the PDF) are stored with **Git LFS**. Install [git-lfs](https://git-lfs.com) before cloning, or run `git lfs install && git lfs pull` afterwards.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

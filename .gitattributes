@@ -1,0 +1,7 @@
+# Large generated or binary files are stored with Git LFS, so regenerating
+# them does not add a full copy to every clone's history.
+# GitHub Pages is deployed by .github/workflows/pages.yml, which fetches
+# these files (branch-based Pages would serve the LFS pointer files instead).
+data/quran_topics.db filter=lfs diff=lfs merge=lfs -text
+data/quran_topics_with_ayahs.json filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text

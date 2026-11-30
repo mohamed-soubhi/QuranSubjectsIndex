@@ -1,0 +1,53 @@
+# Deploys the site to GitHub Pages with the Git LFS files resolved.
+# (Branch-based Pages serves LFS pointer files, which would break the
+# download links to the database, the full JSON and the PDF.)
+# Requires Settings > Pages > Source: "GitHub Actions".
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      # Cache LFS objects so each deploy doesn't use LFS bandwidth for unchanged files
+      - name: List LFS objects
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > "$RUNNER_TEMP/lfs-ids"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles(format('{0}/lfs-ids', runner.temp)) }}
+          restore-keys: lfs-
+      - name: Fetch LFS files
+        run: git lfs pull
+
+      - name: Check that no LFS pointer files are published
+        run: |
+          pointers=$(git lfs ls-files --name-only | while read -r f; do
+            head -c 100 "$f" | grep -q '^version https://git-lfs' && echo "$f"; done)
+          if [ -n "$pointers" ]; then echo "LFS pointer files left: $pointers"; exit 1; fi
+          head -c 15 data/quran_topics.db | grep -q 'SQLite format 3'
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

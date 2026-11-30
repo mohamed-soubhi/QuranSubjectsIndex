@@ -110,6 +110,8 @@ QuranTopicsGDB/
 
 ## تشغيل المشروع والتحقق محلياً
 
+> الملفات الكبيرة (`data/quran_topics.db` و`data/quran_topics_with_ayahs.json` وملف PDF) محفوظة بنظام **Git LFS**؛ ثبّت [git-lfs](https://git-lfs.com) قبل الاستنساخ، أو نفّذ `git lfs install && git lfs pull` بعده.
+
 ```bash
 # إنشاء البيئة الافتراضية وتثبيت المتطلبات
 python -m venv .venv
