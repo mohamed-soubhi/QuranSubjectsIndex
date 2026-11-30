@@ -1673,10 +1673,12 @@
       searchInput.focus();
     });
 
+    let searchDebounce = null;
     searchInput.addEventListener('input', () => {
       clearBtn.style.display = searchInput.value.trim() ? 'flex' : 'none';
       syncActiveChips();
-      applyFilters();
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(applyFilters, 150);
     });
 
     clearBtn.addEventListener('click', () => {
@@ -1725,14 +1727,6 @@
         focusInteractiveExplorer();
       });
     });
-          document.querySelectorAll('.search-chip').forEach(c => c.classList.remove('active-chip'));
-          chip.classList.add('active-chip');
-          clearBtn.style.display = 'flex';
-        }
-        applyFilters();
-        focusInteractiveExplorer();
-      });
-    });
 
     function resetSearch() {
       searchInput.value = '';
@@ -1764,6 +1758,10 @@
           }
           t.parentSection = currentSection;
           t.parentMajor = currentMajor;
+          // Pre-compute normalized strings once so search doesn't redo it per keystroke
+          t._titleNorm = normalizeArabic(t.title);
+          t._secNorm = normalizeArabic(t.parentSection || '');
+          t._majorNorm = normalizeArabic(t.parentMajor || '');
         });
 
         renderTopics(allTopics);
@@ -1930,9 +1928,9 @@
           delete t._matchReason;
           if (currentFilter !== 'all' && t.level !== currentFilter) return;
 
-          const titleNorm = normalizeArabic(t.title);
-          const secNorm = normalizeArabic(t.parentSection || '');
-          const majorNorm = normalizeArabic(t.parentMajor || '');
+          const titleNorm = t._titleNorm;
+          const secNorm = t._secNorm;
+          const majorNorm = t._majorNorm;
 
           const titleMatch = regexObj.test(t.title) || regexObj.test(titleNorm);
           const secMatch = (t.parentSection && (regexObj.test(t.parentSection) || regexObj.test(secNorm))) ||
@@ -1975,9 +1973,9 @@
         delete t._matchReason;
         if (currentFilter !== 'all' && t.level !== currentFilter) return;
 
-        const titleNorm = normalizeArabic(t.title);
-        const secNorm = normalizeArabic(t.parentSection || '');
-        const majorNorm = normalizeArabic(t.parentMajor || '');
+        const titleNorm = t._titleNorm;
+        const secNorm = t._secNorm;
+        const majorNorm = t._majorNorm;
 
         if (titleNorm.includes(normQuery)) {
           rank1.push(t);

@@ -732,7 +732,7 @@
       </select>
       <button class="nav-btn" onclick="nextPage()" title="Next Page">Next ▶</button>
       <div class="search-box">
-        <input type="text" id="filterInput" class="nav-input" placeholder="Quick search in book..." oninput="filterInBook()" onkeydown="handleSearchKey(event)">
+        <input type="text" id="filterInput" class="nav-input" placeholder="Quick search in book..." oninput="scheduleFilterInBook()" onkeydown="handleSearchKey(event)">
         <span id="searchCounter" class="search-counter"></span>
         <button class="nav-btn-icon" onclick="prevMatch()" title="Previous Match (Shift+Enter)">▲</button>
         <button class="nav-btn-icon" onclick="nextMatch()" title="Next Match (Enter)">▼</button>
@@ -2560,23 +2560,26 @@
       popoverBody.innerHTML = contentHtml || '<div style="color: #64748b;">Ayah text not found in dataset.</div>';
     }
 
-    document.querySelectorAll('.a-ref').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        clearTimeout(hoverTimeout);
-        hoverTimeout = setTimeout(() => showAyahPopover(el), 180);
-      });
-      el.addEventListener('mouseleave', () => {
-        clearTimeout(hoverTimeout);
-      });
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        clearTimeout(hoverTimeout);
-        showAyahPopover(el);
-      });
+    // Event delegation: one set of listeners instead of 3 per ayah reference (~38k total)
+    document.addEventListener('mouseover', (e) => {
+      const el = e.target.closest && e.target.closest('.a-ref');
+      if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+      clearTimeout(hoverTimeout);
+      hoverTimeout = setTimeout(() => showAyahPopover(el), 180);
+    });
+    document.addEventListener('mouseout', (e) => {
+      const el = e.target.closest && e.target.closest('.a-ref');
+      if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) clearTimeout(hoverTimeout);
     });
 
     document.addEventListener('click', (e) => {
-      if (popover && !popover.contains(e.target) && !e.target.classList.contains('a-ref')) {
+      const ref = e.target.closest && e.target.closest('.a-ref');
+      if (ref) {
+        clearTimeout(hoverTimeout);
+        showAyahPopover(ref);
+        return;
+      }
+      if (popover && !popover.contains(e.target)) {
         hidePopover();
       }
     });
@@ -2665,9 +2668,27 @@
     }
 
     function clearSearchHighlights() {
-      document.querySelectorAll('.search-hit, .search-hit-active').forEach(el => {
-        el.classList.remove('search-hit', 'search-hit-active');
+      searchMatches.forEach(el => el.classList.remove('search-hit', 'search-hit-active'));
+    }
+
+    // Search index is built once on first search; textContent avoids the forced
+    // layout that innerText triggers on each of the ~22k candidate elements.
+    let searchIndex = null;
+    function getSearchIndex() {
+      if (searchIndex) return searchIndex;
+      const els = document.querySelectorAll('section[data-page] h3, section[data-page] .sub, section[data-page] .section, section[data-page] .title, section[data-page] .c-badge, section[data-page] .s, section[data-page] .a-ref');
+      searchIndex = Array.from(els, el => {
+        const rawText = el.textContent || '';
+        const rawTitle = el.getAttribute('title') || '';
+        return { el, rawText, rawTitle, normText: normalizeText(rawText), normTitle: normalizeText(rawTitle) };
       });
+      return searchIndex;
+    }
+
+    let filterDebounce = null;
+    function scheduleFilterInBook() {
+      clearTimeout(filterDebounce);
+      filterDebounce = setTimeout(filterInBook, 200);
     }
 
     function filterInBook() {
@@ -2700,14 +2721,13 @@
         } catch (e) {}
       }
 
-      const candidates = document.querySelectorAll('section[data-page] h3, section[data-page] .sub, section[data-page] .section, section[data-page] .title, section[data-page] .c-badge, section[data-page] .s, section[data-page] .a-ref');
+      // A single non-regex character matches ~20k elements; wait for a real query
+      if (!regexObj && query.length < 2) {
+        if (counter) counter.innerText = '';
+        return;
+      }
 
-      candidates.forEach(el => {
-        const rawText = el.innerText || '';
-        const normText = normalizeText(rawText);
-        const rawTitle = el.getAttribute('title') || '';
-        const normTitle = normalizeText(rawTitle);
-
+      getSearchIndex().forEach(({ el, rawText, rawTitle, normText, normTitle }) => {
         let isMatch = false;
         if (regexObj) {
           isMatch = regexObj.test(rawText) || regexObj.test(normText) || regexObj.test(rawTitle) || regexObj.test(normTitle);
@@ -2715,11 +2735,9 @@
           isMatch = normText.includes(query) || normTitle.includes(query);
         }
 
-        if (isMatch) {
-          searchMatches.push(el);
-          el.classList.add('search-hit');
-        }
+        if (isMatch) searchMatches.push(el);
       });
+      searchMatches.forEach(el => el.classList.add('search-hit'));
 
       if (searchMatches.length > 0) {
         currentMatchIdx = 0;

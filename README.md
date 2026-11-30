@@ -1,93 +1,146 @@
-# QuranTopicsGDB (فهرس مواضيع القرآن الكريم)
+# قاعدة بيانات فهرس مواضيع القرآن الكريم (QuranTopicsGDB)
 
-[![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![Release](https://img.shields.io/badge/Release-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranTopicsGDB/releases/tag/v1.0.6)
-[![Coverage](https://img.shields.io/badge/Surahs-114%2F114-blue.svg)](#metrics)
+[![معايير مرقوم القياسية](https://img.shields.io/badge/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D9%85%D8%B1%D9%82%D9%88%D9%85-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
+[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranTopicsGDB/releases/tag/v1.0.6)
+[![تغطية السور](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%88%D8%B1-114%2F114-blue.svg)](#إحصائيات-المشروع)
+[![الاختبارات الآلية](https://img.shields.io/badge/%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-29%2F29%20%D9%86%D8%A7%D8%AC%D8%AD%D8%A9-brightgreen.svg)](#تشغيل-المشروع-والاختبارات)
+[![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Extraction, structured formatting, multi-model comparative audit, and canonical verification of the comprehensive Quranic Subject Index (*فهرس مواضيع القرآن الكريم*), covering 114 Surahs and 6,236 Ayahs.
+مشروع علمي متكامل لاستخراج، ورقمنة، وتدقيق، ومطابقة معيارية لكتاب **فهرس مواضيع القرآن الكريم** المطبوع، محولاً إياه إلى قاعدة بيانات رقمية معيارية مفتوحة تربط كل موضوع بالآيات الكريمة بنصوصها الكاملة بالرسم العثماني المعتمد برواية حفص عن عاصم (العد الكوفي: ٦,٢٣٦ آية).
 
-[العربية (Arabic README)](README_AR.md) • [English Portal](index_en.html) • [Arabic Portal](index.html) • [Book-View Reader (EN)](book_en.html) • [Book-View Reader (AR)](book.html) • [Audit Report (AR)](report.html) • [Audit Report (EN)](report_en.html)
-
----
-
-## Release v1.0.6 Highlights
-
-- **Instant On-Demand Ayah Popovers (0ms Latency, Offline-Ready):** Enabled across **both the Book-View Reader and the Interactive Subject Explorer**. Hovering over or clicking any Ayah citation or range pops up the full canonical Quranic text in RasmUthmani with Surah names and ayah numbering. Powered by local lazy-loaded JSON (`data/quran_text_hafs.json`) without any page weight overhead.
-- **Full Bilingual Support:** Every page has a dedicated English and Arabic version with instant reciprocal switching:
-  - Web Portal: [`index.html`](index.html) (AR) & [`index_en.html`](index_en.html) (EN).
-  - Book Replica Reader: [`book.html`](book.html) (AR) & [`book_en.html`](book_en.html) (EN).
-  - Multi-Model Audit Report: [`report.html`](report.html) (AR) & [`report_en.html`](report_en.html) (EN).
-- **Complete Page Coverage:** All 48 index pages (Pages 2 through 49 of `BOOK_27464_1.pdf`).
-- **Faithful Book-View HTML:** Interactive readers faithfully reproducing the physical book layout (two columns, page borders, color headers, red Surah numbers, and Eastern Ayah numbers).
-- **Original Source PDF Included:** The complete scanned source file [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) (15 MB) tracked directly in the repository.
-- **Dual JSON Formats Provided:**
-  - Standard Marqoom-compliant flat dataset: [`data/quran_topics.json`](data/quran_topics.json).
-  - Page-by-page book hierarchy dataset: [`data/quran_topics_book.json`](data/quran_topics_book.json).
-- **Comprehensive Index:** **1,292 topic entries** and **10,767 ayah citations**.
-- **Canonical Quranic Verification:** **99.991% validity** tested against Hafs 'an 'Asim (Kufi: 6,236 Ayahs).
-- **Physical Misprints Discovered:** Identified and documented authentic printing errors in the physical source book (e.g., PDF Page 25 / Printed Page 24 Surah 77:78 misprint under topic "أهواله").
-- **Multi-Model Comparative Audit:** Cross-evaluation across **Claude**, **Gemini**, and **Ollama (DeepSeek)**, detailed in [`COMPARISON_REPORT.md`](COMPARISON_REPORT.md).
-- **Marqoom Standards Compliance:** Full alignment with Marqoom terminology (`surah_number`, `ayah_number`, `riwayah: hafs_an_asim`), validated by `quranic-data` and `quranic-terminology` pre-commit hooks (0 errors, 0 warnings).
+[English Version (README_EN.md)](README_EN.md) • [🌐 البوابة التفاعلية (عربي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/) • [🌐 البوابة التفاعلية (إنجليزي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html) • [📖 نسخة الكتاب الورقي (عربي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/book.html) • [📖 نسخة الكتاب الورقي (إنجليزي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/book_en.html) • [📊 تقرير التدقيق المقارن](https://mohamed-soubhi.github.io/QuranTopicsGDB/report.html) • [📑 وثيقة العرض التقديمي](PROJECT_PRESENTATION.md)
 
 ---
 
-## Deliverables & Dataset Structure
+## أبرز مميزات وإنجازات المشروع (الإصدار v1.0.6)
 
-| File | Description |
-| :--- | :--- |
-| **[`BOOK_27464_1.pdf`](BOOK_27464_1.pdf)** | Original scanned physical book source document (15 MB). |
-| **[`index.html`](index.html)** / **[`index_en.html`](index_en.html)** | Interactive web portal (Arabic & English) with real-time search, filters, and stat cards. |
-| **[`book.html`](book.html)** / **[`book_en.html`](book_en.html)** | Interactive reader (Arabic & English) with on-demand Ayah popovers. |
-| **[`report.html`](report.html)** / **[`report_en.html`](report_en.html)** | Multi-model extraction and comparative audit report (Arabic & English). |
-| **[`data/quran_topics.db`](data/quran_topics.db)** | Complete SQLite database with FTS5 search, relational foreign keys, views, and canonical Ayah texts (2.6 MB). |
-| **[`data/quran_text_hafs.json`](data/quran_text_hafs.json)** | Complete canonical Quran text (6,236 Ayahs) used for instant offline popovers. |
-| **[`data/quran_topics.json`](data/quran_topics.json)** | Golden structured JSON dataset conforming to Marqoom data standards. |
-| **[`data/quran_topics_book.json`](data/quran_topics_book.json)** | Book-layout structured JSON (page by page, column by column). |
-| **[`quran_topics_index.md`](quran_topics_index.md)** | Full Markdown thematic index preserving visual hierarchy and numeric citations. |
-| **[`COMPARISON_REPORT.md`](COMPARISON_REPORT.md)** | Technical comparison between Claude, Gemini, and Ollama extractions. |
-| **[`data/validation_report.json`](data/validation_report.json)** | Complete verification audit trail checking every ayah against surah bounds. |
+1. **نصوص الآيات الكريمة مدمجة بالكامل (`data/quran_topics_with_ayahs.json`):**
+   - ملف JSON موسع بحجم **17.58 MB** يدمج النصوص القرآنية الأصيلة بالرسم العثماني مباشرة داخل كل موضوع واستشهاد بدلاً من الاكتفاء بالأرقام المجردة.
+   - يضم **١٨,٥٢١ آية مستشهد بها** عبر **١,٢٩٢ موضوعاً**.
+
+2. **قاعدة بيانات SQLite علائقية مهيكلة (`data/quran_topics.db`):**
+   - قاعدة بيانات SQLite متكاملة بحجم **14.94 MB**.
+   - جدول مخصص `topic_ayahs` (١٨,٥٢١ سطر) مع قيود المفاتيح الأجنبية الصارمة (`FOREIGN KEY`) لمنع أي تعارض.
+   - جدول الفهرسة الافتراضي `topic_ayahs_fts` بنظام **FTS5** للبحث فائق السرعة عبر العناوين والنصوص القرآنية.
+   - عروض تحليلية جاهزة (`v_topic_ayahs`, `v_topics_summary`, `v_topic_citations`).
+
+3. **محرك بحث متطور يدعم التعبيرات النمطية (Regex):**
+   - إمكانية البحث النصي المعتاد مع معالجة التشكيل العربي والألفات.
+   - زر تفعيل نمط Regex مدمج (`.* Regex`) مع دعم صيغة `/pattern/`.
+   - صندوق تلميحات تفاعلي يتيح تجربة أنماط سريعة بنقرة واحدة (مثل: `^(التوحيد|الصلاة)` أو `ص[لـ]+اة`).
+   - معالجة ذكية للأخطاء النحوية أثناء الكتابة دون توقف الصفحة.
+
+4. **ربط تفاعلي مباشر مع صفحة الكتاب (`book.html`):**
+   - كل عنوان موضوع وشارة صفحة في المستعرض مزودان برابط ينقل القارئ مباشرة إلى صفحته في الكتاب الورقي.
+   - تمرير تلقائي وسلس (`Smooth Scroll`) إلى الصفحة المحددة مع هالة توهج برتقالية مميزة.
+   - تظليل الموضوع المستهدف والبحث عنه داخل صفحة الكتاب فور الانتقال.
+
+5. **نوافذ عائمة فورية لعرض نصوص الآيات (Instant Popovers):**
+   - تعمل بدون أي زمن استجابة (0ms Latency) ودون الحاجة لاتصال بالإنترنت عند استضافة الموقع.
+   - تتيح قراءة الآيات الكريمة أو النطاقات بمجرد التمرير أو النقر بالفأرة.
+
+6. **التوافق الكامل مع محركات البحث والأرشفة العالمية (SEO & Geo-Reachability):**
+   - تضمين بيانات Schema.org المهيكلة (`Dataset` المعتمد في Google Dataset Search، و `WebSite` مع صندوق البحث `SearchAction`، و `Book`).
+   - خريطة موقع شاملة `sitemap.xml`، وملف توجيه العناكب `robots.txt`، ودعم خوادم GitHub Pages عبر `.nojekyll`.
+   - وسوم جغرافية ودولية (Geo-SEO) لاستهداف الباحثين في العالم العربي والإسلامي والدولي.
+
+7. **مطابقة شرعية كوفية بنسبة ٩٩.٩٩١٪:**
+   - فحص كل استشهاد بمحرك تدقيق صارم وفق العد الكوفي المعتمد.
+   - توثيق دقيق لخطأ مطبعي أصيل في أصل الكتاب الورقي (سورة ٧٧: ٧٨) وحمايته من التكرار البرمجي.
 
 ---
 
-## Setup & Pre-Commit
+## إحصائيات ومؤشرات الأداء (KPIs)
+
+| المؤشر | القيمة المحققة | البيان التوثيقي |
+| :--- | :---: | :--- |
+| **تغطية سور القرآن الكريم** | **١١٤ / ١١٤** | تغطية شاملة لكافة سور المصحف الشريف بنسبة ١٠٠٪ |
+| **إجمالي الآيات المفهرسة** | **٦,٢٣٦** | العد الكوفي المعتمد برواية حفص عن عاصم |
+| **الصفحات الممسوحة والمفهرسة** | **٤٨ صفحة** | الصفحات من ٢ إلى ٤٩ من أصل الكتاب المطبوع |
+| **الأعمدة المستخرجة** | **٩٦ عموداً** | اتباع نظام القراءة العربي (العمود الأيمن أولاً ثم الأيسر) |
+| **إجمالي المواضيع والتبويبات** | **١,٢٩٢** | أبواب رئيسية، وأقسام، ومواضيع، ومواضيع فرعية |
+| **إجمالي الاستشهادات المفردة والجامعة** | **١٢,٦٩٦** | استشهادات فردية ونطاقات آيات |
+| **إجمالي نصوص الآيات المدمجة** | **١٨,٥٢١** | نصوص الآيات بالرسم العثماني الموثق |
+| **نسبة المطابقة الشرعية** | **٩٩.٩٩١٪** | مطابقة كاملة عدا خطأ مطبعي واحد موثق في أصل الكتاب الورقي |
+| **الاختبارات البرمجية المؤتمتة** | **٢٩ / ٢٩ ناجحة** | اختبارات سلامة قاعدة البيانات، القيود، ووسوم الـ SEO |
+
+---
+
+## هيكل ملفات ومخرجات المشروع
+
+```
+QuranTopicsGDB/
+├── index.html                   # البوابة الرئيسية والبحث التفاعلي (باللغة العربية)
+├── index_en.html                # البوابة الرئيسية والبحث التفاعلي (باللغة الإنجليزية)
+├── book.html                    # قارئ صفحات الكتاب المطابق للأصل الورقي (باللغة العربية)
+├── book_en.html                 # قارئ صفحات الكتاب المطابق للأصل الورقي (باللغة الإنجليزية)
+├── report.html                  # تقرير التدقيق والمقارنة المرئي الشامل (باللغة العربية)
+├── report_en.html               # تقرير التدقيق والمقارنة المرئي الشامل (باللغة الإنجليزية)
+├── 404.html                     # صفحة توجيه تفاعلية للأخطاء
+├── favicon.svg                  # هوية وأيقونة الموقع الرقمية
+├── site.webmanifest             # ملف إعدادات تطبيق الويب (PWA)
+├── sitemap.xml                  # خريطة الموقع لمحركات البحث (SEO Sitemap)
+├── robots.txt                   # تعليمات عناكب البحث والأرشفة
+├── .nojekyll                    # منع معالجة Jekyll في GitHub Pages
+├── BOOK_27464_1.pdf             # ملف كتاب الفهرس الأصلي المصور كاملاً (15 MB)
+├── quran_topics_index.md        # الفهرس الموضوعي الكامل بصيغة Markdown
+├── PROJECT_PRESENTATION.md      # الوثيقة التنفيذية الشاملة للعرض التقديمي (Presentation)
+├── COMPARISON_REPORT.md         # التقرير الفني لنتائج التدقيق المقارن بين النماذج
+├── build_db.py                  # مشغل بناء قاعدة بيانات SQLite
+├── export_topics_with_ayahs.py  # مشغل توليد ملف JSON المدمج بنصوص الآيات
+├── data/
+│   ├── quran_topics_with_ayahs.json # ملف البيانات المدمج بنصوص الآيات الكريمة كاملة (17.58 MB)
+│   ├── quran_topics.db          # قاعدة بيانات SQLite الشاملة (14.94 MB) مع FTS5
+│   ├── quran_topics.json        # قاعدة البيانات الذهبية المعتمدة وفق معايير مرقوم
+│   ├── quran_topics_book.json   # بيانات المواضيع موزعة حسب صفحات وأعمدة الكتاب الورقي
+│   └── quran_text_hafs.json     # نصوص آيات القرآن الكريم بالرسم العثماني (٦,٢٣٦ آية)
+└── src/
+    ├── db.py                    # دوال الاستعلام والبحث المتقدم في قاعدة البيانات
+    ├── quran_metadata.py        # بيانات سور وآيات القرآن الكريم المعتمدة
+    └── validator.py             # محرك التحقق والمطابقة الشرعية
+```
+
+---
+
+## تشغيل المشروع والتحقق محلياً
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+# إنشاء البيئة الافتراضية وتثبيت المتطلبات
+python -m venv .venv
+source .venv/bin/activate  # في ويندوز: .venv\Scripts\activate
 pip install -r requirements.txt
-pre-commit install
+
+# إعادة بناء قاعدة البيانات وملف الـ JSON المدمج بالآيات
+python build_db.py
+
+# تشغيل كافة الاختبارات المؤتمتة
+pytest tests/
 ```
 
-## SQLite Database & Python API
-
-Build or query the portable SQLite database:
-
-```bash
-# Build the SQLite database from JSON sources
-python3 build_db.py
-
-# Query with sqlite3 CLI
-sqlite3 data/quran_topics.db "SELECT title, level, page_number FROM topics WHERE title LIKE '%محمد%';"
-```
-
-Using the Python API (`src/db.py`):
+### استخدام واجهة بايثون البرمجية (`src/db.py`):
 
 ```python
-from src.db import search_topics, get_topic_by_id, get_topics_by_ayah
+from src.db import search_topics, search_topic_ayahs, get_topic_ayah_texts
 
-# Search topics with ranked hierarchy
-results = search_topics("محمد")
+# البحث في عناوين وتصنيفات المواضيع
+topics = search_topics("إبراهيم")
+print(f"عدد المواضيع المطابقة: {len(topics)}")
 
-# Get topic details with complete Ayah texts
-topic = get_topic_by_id(1)
+# البحث في نصوص الآيات الكريمة وعناوين المواضيع
+results = search_topic_ayahs("الصلاة")
+print(f"عدد الآيات المطابقة: {len(results)}")
 
-# Find all topics that cite Ayah al-Kursi (2:255)
-citing_topics = get_topics_by_ayah(surah_number=2, ayah_number=255)
+# جلب كافة نصوص الآيات لموضوع معين
+ayahs = get_topic_ayah_texts(topic_id=1)
+for a in ayahs:
+    print(f"سورة {a['surah_name_ar']} آية {a['ayah_number']}: {a['text_rasmUthmani']}")
 ```
 
-## Running Tests & Pre-Commit Linters
+---
 
-```bash
-pytest tests/
-pre-commit run --all-files
-```
+## الاعتماد العلمي والترخيص
+
+* **الرواية المعتمدة:** رواية حفص عن عاصم وفق العد الكوفي (٦,٢٣٦ آية).
+* **المصدر المعتمد:** كتاب *فهرس مواضيع القرآن الكريم* (الصفحات من ٢ إلى ٤٩ من الكتاب المصور المرفق).
+* **الترخيص المفتوح:** البيانات منشورة للاستخدام والبحث العلمي الحر بموجب ترخيص [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+* **المستودع الرئيسي:** [mohamed-soubhi/QuranTopicsGDB](https://github.com/mohamed-soubhi/QuranTopicsGDB)
