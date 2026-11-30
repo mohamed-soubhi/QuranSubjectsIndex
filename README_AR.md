@@ -110,7 +110,9 @@ QuranTopicsGDB/
 
 ## تشغيل المشروع والتحقق محلياً
 
-> الملفات الكبيرة (`data/quran_topics.db` و`data/quran_topics_with_ayahs.json` وملف PDF) محفوظة بنظام **Git LFS**؛ ثبّت [git-lfs](https://git-lfs.com) قبل الاستنساخ، أو نفّذ `git lfs install && git lfs pull` بعده.
+> الملفات الكبيرة (`data/quran_topics.db` و`data/quran_topics_with_ayahs.json` وملف PDF) محفوظة بنظام **Git LFS**:
+> - **عند الاستنساخ:** يجب تثبيت [git-lfs](https://git-lfs.com) قبل الاستنساخ، أو تنفيذ `git lfs pull` بعده.
+> - **النسخ المستنسخة سابقاً:** نفّذ `git lfs install` مرة واحدة في كل نسخة موجودة (ثم `git lfs pull`).
 
 ```bash
 # إنشاء البيئة الافتراضية وتثبيت المتطلبات
