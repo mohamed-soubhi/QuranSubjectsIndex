@@ -13,10 +13,10 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 
 ## Key Features & Highlights (v1.0.6)
 
-- **Complete Ayah Text Integration (`quran_topics_with_ayahs.json`):** 17.58 MB JSON dataset with the full canonical Quranic text (Rasm Uthmani, Hafs 'an 'Asim) embedded into every topic and citation.
-- **Relational SQLite Database (`data/quran_topics.db`):** 14.94 MB database featuring:
+- **Complete Ayah Text Integration (`quran_topics_with_ayahs.json`):** 17.58 MB JSON dataset with the full canonical Quranic text (Rasm Uthmani, Hafs 'an 'Asim) embedded into every topic and citation. <!-- terminology: ignore (public prose) -->
+- **Relational SQLite Database (`data/quran_topics.db`):** 16.25 MB database featuring:
   - `topic_ayahs` table (18,521 topic-to-ayah mappings).
-  - `topic_ayahs_fts` virtual table for instant Full-Text Search (FTS5) across topics and Ayah texts.
+  - `ayahs_fts` and `topics_fts` full-text indexes (FTS5, trigram tokenizer) over diacritic-free normalized text, for instant substring search in Ayah texts and topic titles. Normalize the query with `src.arabic.normalize_arabic` first, e.g. `SELECT rowid FROM ayahs_fts WHERE ayahs_fts MATCH '"الصلاه"'` (requires SQLite 3.34+).
   - Relational views (`v_topic_ayahs`, `v_topics_summary`, `v_topic_citations`) and strict foreign keys.
 - **Regular Expression (Regex) Search Engine:**
   - Dedicated `.* Regex` mode toggle button.
@@ -28,7 +28,7 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
   - Auto-scrolls smoothly with fixed navigation offset protection.
   - Glowing orange highlight ring on the target page.
   - Automatic in-book keyword filtering and text highlighting.
-- **Instant Offline Ayah Popovers (0ms Latency):** Hover or click any Ayah citation in both the subject explorer and the book replica to view authentic Uthmani text.
+- **Instant Offline Ayah Popovers (0ms Latency):** Hover or click any Ayah citation in both the subject explorer and the book replica to view authentic Uthmani text. <!-- terminology: ignore (public prose) -->
 - **100% Surah Coverage & 99.991% Canonical Validity:** Verified against the standard Kufic Hafs 'an 'Asim count (6,236 Ayahs).
 - **Physical Misprints Documented:** Identified printing errors in the physical source book (e.g. PDF Page 25 / Printed Page 24 Surah 77:78 misprint under topic "أهواله").
 - **Root Configuration & SEO Optimization:** Full `sitemap.xml`, `robots.txt`, `.nojekyll`, `404.html`, `favicon.svg`, `site.webmanifest`, Open Graph, Twitter Cards, Geo-SEO, and Schema.org `Dataset` indexing for Google Dataset Search.
@@ -45,7 +45,7 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 | **[`book.html`](book.html)** / **[`book_en.html`](book_en.html)** | Interactive reader (Arabic & English) with on-demand Ayah popovers and page jumps. |
 | **[`report.html`](report.html)** / **[`report_en.html`](report_en.html)** | Multi-model extraction and comparative audit report (Arabic & English). |
 | **[`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json)** | Complete JSON dataset with authentic embedded Ayah texts (17.58 MB). |
-| **[`data/quran_topics.db`](data/quran_topics.db)** | Complete SQLite database with FTS5 search, relational foreign keys, views, and 18,521 topic-ayah records (14.94 MB). |
+| **[`data/quran_topics.db`](data/quran_topics.db)** | Complete SQLite database with FTS5 search, relational foreign keys, views, and 18,521 topic-ayah records (16.25 MB). |
 | **[`data/quran_topics.json`](data/quran_topics.json)** | Golden structured JSON dataset conforming to Marqoom data standards. |
 | **[`data/quran_topics_book.json`](data/quran_topics_book.json)** | Book-layout structured JSON (page by page, column by column). |
 | **[`data/quran_text_hafs.json`](data/quran_text_hafs.json)** | Complete canonical Quran text (6,236 Ayahs) used for popovers and joins. |

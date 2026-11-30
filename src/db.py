@@ -213,18 +213,53 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
     if not norm_query:
         return []
 
-    pattern = _like_pattern(norm_query)
+    if _use_trigram_index(norm_query):
+        # Index lookups in ayahs_fts / topics_fts (see build_db.py)
+        phrase = _fts_phrase(norm_query)
+        matching_ids = """
+            SELECT ta.id FROM ayahs_fts f
+            JOIN ayahs a ON a.rowid = f.rowid
+            JOIN topic_ayahs ta ON ta.surah_number = a.surah_number AND ta.ayah_number = a.ayah_number
+            WHERE ayahs_fts MATCH ?
+            UNION
+            SELECT ta.id FROM topics_fts f
+            JOIN topic_ayahs ta ON ta.topic_id = f.rowid
+            WHERE topics_fts MATCH ?
+        """
+        params: tuple = (phrase, f"title_search : {phrase}")
+    else:
+        # Too short for trigrams (or SQLite < 3.34): scan with LIKE
+        pattern = _like_pattern(norm_query)
+        matching_ids = """
+            SELECT ta.id FROM topic_ayahs ta
+            JOIN ayahs a ON a.surah_number = ta.surah_number AND a.ayah_number = ta.ayah_number
+            WHERE a.text_search LIKE ? ESCAPE '\\' OR ta.topic_title_search LIKE ? ESCAPE '\\'
+        """
+        params = (pattern, pattern)
+
     with _connect(db_path) as conn:
-        rows = conn.execute("""
+        rows = conn.execute(f"""
             SELECT ta.topic_id, ta.topic_title, ta.surah_number, ta.surah_name_ar, ta.ayah_number,
                    ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
             FROM topic_ayahs ta
-            JOIN ayahs a ON a.surah_number = ta.surah_number AND a.ayah_number = ta.ayah_number
-            WHERE a.text_search LIKE ? ESCAPE '\\' OR ta.topic_title_search LIKE ? ESCAPE '\\'
+            WHERE ta.id IN ({matching_ids})
             ORDER BY ta.id
             LIMIT ?
-        """, (pattern, pattern, limit)).fetchall()
+        """, params + (limit,)).fetchall()
     return [dict(row) for row in rows]
+
+
+# FTS5's trigram tokenizer (SQLite 3.34+) matches substrings of 3+ characters.
+_TRIGRAM_AVAILABLE = sqlite3.sqlite_version_info >= (3, 34, 0)
+
+
+def _use_trigram_index(norm_query: str) -> bool:
+    return _TRIGRAM_AVAILABLE and len(norm_query) >= 3
+
+
+def _fts_phrase(text: str) -> str:
+    """Quotes text as a single FTS5 phrase, so operators inside it are literal."""
+    return '"' + text.replace('"', '""') + '"'
 
 
 def get_database_stats(db_path: Optional[str] = None) -> Dict[str, int]:

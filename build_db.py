@@ -5,7 +5,7 @@ Includes:
 - Topics with hierarchical context (major topic, section, subtopic)
 - References & Ayah ranges with relational foreign keys
 - Complete canonical Quranic text (6,236 Ayahs, Hafs 'an 'Asim)
-- Full-Text Search (FTS5) virtual tables
+- Full-Text Search (FTS5, trigram) indexes over the normalized search text
 - Relational views for analytical queries
 """
 
@@ -138,23 +138,25 @@ def build_database(db_path: str = DB_PATH) -> None:
         CREATE INDEX idx_topic_ayahs_surah_ayah ON topic_ayahs(surah_number, ayah_number);
         CREATE INDEX idx_topic_ayahs_page ON topic_ayahs(page_number);
 
-        -- FTS5 Full-Text Search Virtual Tables
-        CREATE VIRTUAL TABLE topics_fts USING fts5(
-            title,
-            parent_major,
-            parent_section,
-            content='topics',
-            content_rowid='id'
+        -- FTS5 indexes over the normalized search columns (see src/arabic.py).
+        -- The trigram tokenizer matches any substring of 3+ characters, so
+        --   SELECT rowid FROM ayahs_fts WHERE ayahs_fts MATCH '"الصلاه"'
+        -- returns the same Ayahs as  text_search LIKE '%الصلاه%', but from the index.
+        -- Queries must be normalized the same way: src.arabic.normalize_arabic().
+        -- Requires SQLite 3.34+.
+        CREATE VIRTUAL TABLE ayahs_fts USING fts5(
+            text_search,
+            content='ayahs',
+            tokenize='trigram'
         );
 
-        CREATE VIRTUAL TABLE topic_ayahs_fts USING fts5(
-            topic_title,
-            surah_name_ar,
-            text_rasmUthmani,
-            parent_major,
-            parent_section,
-            content='topic_ayahs',
-            content_rowid='id'
+        CREATE VIRTUAL TABLE topics_fts USING fts5(
+            title_search,
+            parent_major_search,
+            parent_section_search,
+            content='topics',
+            content_rowid='id',
+            tokenize='trigram'
         );
 
         -- Views
@@ -236,12 +238,6 @@ def build_database(db_path: str = DB_PATH) -> None:
         topic_id = cursor.lastrowid
         title_search = normalize_arabic(title)
 
-        # Populate FTS
-        cursor.execute("""
-            INSERT INTO topics_fts (rowid, title, parent_major, parent_section)
-            VALUES (?, ?, ?, ?)
-        """, (topic_id, title, current_major, current_section))
-
         for ref in topic_item.get("references", []):
             s_num = int(ref.get("surah_number"))
             s_meta = SURAHS.get(s_num, {})
@@ -268,7 +264,7 @@ def build_database(db_path: str = DB_PATH) -> None:
                     VALUES (?, ?, ?, ?, ?, ?)
                 """, (ref_id, topic_id, s_num, from_a, to_a, is_range))
 
-                # Populate topic_ayahs and topic_ayahs_fts for each valid Ayah in the citation
+                # Populate topic_ayahs for each valid Ayah in the citation
                 for a_num in range(from_a, to_a + 1):
                     if max_ayahs > 0 and a_num > max_ayahs:
                         continue  # Skip documented erratum (e.g. 77:78) to preserve foreign key integrity
@@ -288,11 +284,11 @@ def build_database(db_path: str = DB_PATH) -> None:
                             current_major, current_section, is_range, from_a, to_a,
                             title_search
                         ))
-                        topic_ayah_id = cursor.lastrowid
-                        cursor.execute("""
-                            INSERT INTO topic_ayahs_fts (rowid, topic_title, surah_name_ar, text_rasmUthmani, parent_major, parent_section)
-                            VALUES (?, ?, ?, ?, ?, ?)
-                        """, (topic_ayah_id, title, name_ar, ayah_text.strip(), current_major, current_section))
+
+    # Build the full-text indexes from their content tables
+    for fts_table in ("ayahs_fts", "topics_fts"):
+        cursor.execute(f"INSERT INTO {fts_table}({fts_table}) VALUES ('rebuild')")
+        cursor.execute(f"INSERT INTO {fts_table}({fts_table}) VALUES ('optimize')")
 
     conn.commit()
 

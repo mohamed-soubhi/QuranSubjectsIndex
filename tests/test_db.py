@@ -251,3 +251,33 @@ def test_connections_are_closed_when_a_query_fails(monkeypatch, tmp_path, call):
     for conn in opened:
         with pytest.raises(sqlite3.ProgrammingError):  # raised only by a closed connection
             conn.execute("SELECT 1")
+
+
+FTS_EQUIVALENCE_QUERIES = ["الجنة", "الصلاة", "يوم القيامة", "العالمين", "رسول", "الذين امنوا", "النور", "xyz", 'a"b', "OR AND"]
+
+
+@pytest.mark.parametrize("query", FTS_EQUIVALENCE_QUERIES)
+def test_search_topic_ayahs_fts_matches_like_scan(monkeypatch, query):
+    """The trigram FTS path must return exactly what the LIKE scan returns."""
+    import src.db as db_module
+
+    indexed = search_topic_ayahs(query, limit=100000)
+    monkeypatch.setattr(db_module, "_TRIGRAM_AVAILABLE", False)
+    scanned = search_topic_ayahs(query, limit=100000)
+    assert indexed == scanned
+
+
+def test_fts_tables_answer_normalized_queries():
+    """The documented way to query the full-text indexes directly."""
+    conn = get_connection()
+    try:
+        ayahs = conn.execute(
+            "SELECT a.surah_number, a.ayah_number FROM ayahs_fts f JOIN ayahs a ON a.rowid = f.rowid "
+            "WHERE ayahs_fts MATCH ?", ('"' + normalize_arabic("الجنة") + '"',)).fetchall()
+        topics = conn.execute(
+            "SELECT t.id FROM topics_fts f JOIN topics t ON t.id = f.rowid WHERE topics_fts MATCH ?",
+            ('title_search : "' + normalize_arabic("الصلاة") + '"',)).fetchall()
+    finally:
+        conn.close()
+    assert len(ayahs) > 50
+    assert len(topics) == len([r for r in search_topics("الصلاة", limit=5000) if r["rank"] == 1])
