@@ -10,6 +10,7 @@ import os
 import re
 import urllib.request
 from src.quran_metadata import SURAHS
+from src.quran_text import strip_basmalah_prefix
 
 SURAH_NAMES_STANDARDIZED = {
     1: "Fatihah", 2: "Baqarah", 3: "Ali Imran", 4: "Nisa", 5: "Maidah",
@@ -71,7 +72,8 @@ def ensure_quran_text_file():
         s_num = s["number"]
         for a in s["ayahs"]:
             a_num = a["numberInSurah"]
-            ayah_map[f"{s_num}:{a_num}"] = a["text"].strip()
+            # The API prepends the basmalah to every ayah 1; remove it (see src/quran_text.py)
+            ayah_map[f"{s_num}:{a_num}"] = strip_basmalah_prefix(s_num, a_num, a["text"])
 
     output = {
         "riwayah": "hafs_an_asim",
