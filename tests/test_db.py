@@ -208,3 +208,46 @@ def test_search_topics_surah_rank_only_as_fallback_for_plain_words():
 @pytest.mark.parametrize("query", ["200", "0", "%", "_", "  "])
 def test_search_topics_rejects_invalid_queries(query):
     assert search_topics(query) == []
+
+
+def test_get_topic_by_id_keeps_erratum_citation_without_text():
+    """Topic 535 cites 77:78, a printing error (Surah 77 has 50 Ayahs)."""
+    topic = get_topic_by_id(535)
+    entries = [e for ref in topic["references"] if ref["surah_number"] == 77 for e in ref["ayahs"]]
+    erratum = [e for e in entries if e["from_ayah"] == 78]
+    assert erratum == [{"from_ayah": 78, "to_ayah": 78, "is_range": False, "texts": []}]
+
+
+def test_get_topic_by_id_missing_topic():
+    assert get_topic_by_id(999999) is None
+
+
+@pytest.mark.parametrize("call", [
+    lambda path: search_topics("الصلاة", db_path=path),
+    lambda path: search_topic_ayahs("الصلاة", db_path=path),
+    lambda path: get_topic_by_id(1, db_path=path),
+    lambda path: get_topics_by_ayah(2, 255, db_path=path),
+    lambda path: get_topic_ayah_texts(1, db_path=path),
+    lambda path: get_database_stats(db_path=path),
+])
+def test_connections_are_closed_when_a_query_fails(monkeypatch, tmp_path, call):
+    import src.db as db_module
+
+    opened = []
+    real_get_connection = db_module.get_connection
+
+    def tracking_get_connection(db_path=None):
+        conn = real_get_connection(db_path)
+        opened.append(conn)
+        return conn
+
+    monkeypatch.setattr(db_module, "get_connection", tracking_get_connection)
+    empty_db = str(tmp_path / "empty.db")  # no tables, so every query raises
+
+    with pytest.raises(sqlite3.OperationalError):
+        call(empty_db)
+
+    assert opened, "the function should have opened a connection"
+    for conn in opened:
+        with pytest.raises(sqlite3.ProgrammingError):  # raised only by a closed connection
+            conn.execute("SELECT 1")

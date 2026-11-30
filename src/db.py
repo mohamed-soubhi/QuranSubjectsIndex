@@ -3,7 +3,8 @@
 import os
 import re
 import sqlite3
-from typing import Any, Dict, List, Optional, Tuple
+from contextlib import contextmanager
+from typing import Any, Dict, Iterator, List, Optional
 
 from src.arabic import normalize_arabic
 
@@ -19,8 +20,28 @@ def get_connection(db_path: Optional[str] = None) -> sqlite3.Connection:
     return conn
 
 
+@contextmanager
+def _connect(db_path: Optional[str] = None) -> Iterator[sqlite3.Connection]:
+    """Yields a connection that is closed even if a query raises.
+
+    (sqlite3.Connection's own `with` block only commits or rolls back; it does
+    not close the connection.)
+    """
+    conn = get_connection(db_path)
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
 TOPIC_COLUMNS = "t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section"
 _SURAH_PREFIX = re.compile(r"^سوره\s*")  # "سورة" after normalization
+
+
+def _like_pattern(text: str) -> str:
+    """Wraps text in % wildcards, escaping LIKE metacharacters (use with ESCAPE '\\')."""
+    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
 
 
 def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
@@ -47,8 +68,7 @@ def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) ->
     is_explicit_surah = is_number or bool(_SURAH_PREFIX.match(norm_query))
     pattern = _like_pattern(norm_query)
 
-    conn = get_connection(db_path)
-    try:
+    with _connect(db_path) as conn:
         rank1 = [dict(row) for row in conn.execute(f"""
             SELECT {TOPIC_COLUMNS}, 1 AS rank FROM topics t
             WHERE t.title_search LIKE ? ESCAPE '\\'
@@ -79,8 +99,6 @@ def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) ->
                 if row["id"] not in seen:
                     seen.add(row["id"])
                     rank3.append(dict(row))
-    finally:
-        conn.close()
 
     if is_explicit_surah:
         results = rank3 + rank1 + rank2
@@ -105,117 +123,84 @@ def _matching_surahs(conn: sqlite3.Connection, surah_query: str, is_number: bool
 
 
 def get_topic_by_id(topic_id: int, db_path: Optional[str] = None) -> Optional[Dict[str, Any]]:
-    """Fetches a complete topic record including all references and Ayah texts."""
-    conn = get_connection(db_path)
-    cursor = conn.cursor()
+    """Fetches a complete topic record including all references and Ayah texts.
 
-    cursor.execute(f"SELECT {TOPIC_COLUMNS} FROM topics t WHERE t.id = ?", (topic_id,))
-    row = cursor.fetchone()
-    if not row:
-        conn.close()
-        return None
+    References, citation entries and Ayah texts come from a single joined query.
+    A citation outside the Surah (a documented erratum such as 77:78) keeps its
+    entry with an empty "texts" list.
+    """
+    with _connect(db_path) as conn:
+        row = conn.execute(f"SELECT {TOPIC_COLUMNS} FROM topics t WHERE t.id = ?", (topic_id,)).fetchone()
+        if not row:
+            return None
+        rows = conn.execute("""
+            SELECT r.id AS ref_id, r.surah_number, s.name_ar AS surah_name_ar, s.name_en AS surah_name_en,
+                   ra.id AS entry_id, ra.from_ayah, ra.to_ayah, ra.is_range,
+                   a.ayah_number, a.text_rasmUthmani
+            FROM topic_references r
+            JOIN surahs s ON s.surah_number = r.surah_number
+            JOIN reference_ayahs ra ON ra.reference_id = r.id
+            LEFT JOIN ayahs a ON a.surah_number = r.surah_number
+                             AND a.ayah_number BETWEEN ra.from_ayah AND ra.to_ayah
+            WHERE r.topic_id = ?
+            ORDER BY r.id, ra.from_ayah, ra.id, a.ayah_number
+        """, (topic_id,)).fetchall()
 
     topic = dict(row)
-
-    # Fetch references and ayahs
-    cursor.execute("""
-        SELECT r.id AS ref_id, r.surah_number, s.name_ar AS surah_name_ar, s.name_en AS surah_name_en,
-               ra.from_ayah, ra.to_ayah, ra.is_range
-        FROM topic_references r
-        JOIN surahs s ON s.surah_number = r.surah_number
-        JOIN reference_ayahs ra ON ra.reference_id = r.id
-        WHERE r.topic_id = ?
-        ORDER BY r.id, ra.from_ayah
-    """, (topic_id,))
-
-    references_map: Dict[int, Dict[str, Any]] = {}
-    for r in cursor.fetchall():
-        ref_id = r["ref_id"]
-        if ref_id not in references_map:
-            references_map[ref_id] = {
+    references: Dict[int, Dict[str, Any]] = {}
+    entries: Dict[int, Dict[str, Any]] = {}
+    for r in rows:
+        reference = references.get(r["ref_id"])
+        if reference is None:
+            reference = references[r["ref_id"]] = {
                 "surah_number": r["surah_number"],
                 "surah_name_ar": r["surah_name_ar"],
                 "surah_name_en": r["surah_name_en"],
-                "ayahs": []
+                "ayahs": [],
             }
-        
-        # Fetch Ayah texts
-        ayah_texts = []
-        if r["is_range"]:
-            cursor.execute("""
-                SELECT ayah_number, text_rasmUthmani
-                FROM ayahs
-                WHERE surah_number = ? AND ayah_number BETWEEN ? AND ?
-                ORDER BY ayah_number
-            """, (r["surah_number"], r["from_ayah"], r["to_ayah"]))
-        else:
-            cursor.execute("""
-                SELECT ayah_number, text_rasmUthmani
-                FROM ayahs
-                WHERE surah_number = ? AND ayah_number = ?
-            """, (r["surah_number"], r["from_ayah"]))
+        entry = entries.get(r["entry_id"])
+        if entry is None:
+            entry = entries[r["entry_id"]] = {
+                "from_ayah": r["from_ayah"],
+                "to_ayah": r["to_ayah"],
+                "is_range": bool(r["is_range"]),
+                "texts": [],
+            }
+            reference["ayahs"].append(entry)
+        if r["ayah_number"] is not None:
+            entry["texts"].append({"ayah_number": r["ayah_number"], "text_rasmUthmani": r["text_rasmUthmani"]})
 
-        for a_row in cursor.fetchall():
-            ayah_texts.append({
-                "ayah_number": a_row["ayah_number"],
-                "text_rasmUthmani": a_row["text_rasmUthmani"]
-            })
-
-        references_map[ref_id]["ayahs"].append({
-            "from_ayah": r["from_ayah"],
-            "to_ayah": r["to_ayah"],
-            "is_range": bool(r["is_range"]),
-            "texts": ayah_texts
-        })
-
-    topic["references"] = list(references_map.values())
-    conn.close()
+    topic["references"] = list(references.values())
     return topic
 
 
 def get_topics_by_ayah(surah_number: int, ayah_number: int, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
     """Finds all topics citing a specific Ayah (either single or inside a range)."""
-    conn = get_connection(db_path)
-    cursor = conn.cursor()
-
-    cursor.execute("""
-        SELECT DISTINCT t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section,
-                        ra.from_ayah, ra.to_ayah, ra.is_range
-        FROM reference_ayahs ra
-        JOIN topics t ON t.id = ra.topic_id
-        WHERE ra.surah_number = ?
-          AND ra.from_ayah <= ?
-          AND ra.to_ayah >= ?
-        ORDER BY t.page_number, t.id
-    """, (surah_number, ayah_number, ayah_number))
-
-    results = [dict(row) for row in cursor.fetchall()]
-    conn.close()
-    return results
+    with _connect(db_path) as conn:
+        rows = conn.execute("""
+            SELECT DISTINCT t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section,
+                            ra.from_ayah, ra.to_ayah, ra.is_range
+            FROM reference_ayahs ra
+            JOIN topics t ON t.id = ra.topic_id
+            WHERE ra.surah_number = ?
+              AND ra.from_ayah <= ?
+              AND ra.to_ayah >= ?
+            ORDER BY t.page_number, t.id
+        """, (surah_number, ayah_number, ayah_number)).fetchall()
+    return [dict(row) for row in rows]
 
 
 def get_topic_ayah_texts(topic_id: int, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
     """Returns all individual Ayahs with authentic text associated with a given topic."""
-    conn = get_connection(db_path)
-    cursor = conn.cursor()
-
-    cursor.execute("""
-        SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani,
-               is_range, range_start, range_end
-        FROM topic_ayahs
-        WHERE topic_id = ?
-        ORDER BY surah_number, ayah_number
-    """, (topic_id,))
-
-    rows = [dict(row) for row in cursor.fetchall()]
-    conn.close()
-    return rows
-
-
-def _like_pattern(text: str) -> str:
-    """Wraps text in % wildcards, escaping LIKE metacharacters (use with ESCAPE '\\')."""
-    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    return f"%{escaped}%"
+    with _connect(db_path) as conn:
+        rows = conn.execute("""
+            SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani,
+                   is_range, range_start, range_end
+            FROM topic_ayahs
+            WHERE topic_id = ?
+            ORDER BY surah_number, ayah_number
+        """, (topic_id,)).fetchall()
+    return [dict(row) for row in rows]
 
 
 def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
@@ -229,9 +214,8 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
         return []
 
     pattern = _like_pattern(norm_query)
-    conn = get_connection(db_path)
-    try:
-        cursor = conn.execute("""
+    with _connect(db_path) as conn:
+        rows = conn.execute("""
             SELECT ta.topic_id, ta.topic_title, ta.surah_number, ta.surah_name_ar, ta.ayah_number,
                    ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
             FROM topic_ayahs ta
@@ -239,21 +223,14 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
             WHERE a.text_search LIKE ? ESCAPE '\\' OR ta.topic_title_search LIKE ? ESCAPE '\\'
             ORDER BY ta.id
             LIMIT ?
-        """, (pattern, pattern, limit))
-        return [dict(row) for row in cursor.fetchall()]
-    finally:
-        conn.close()
+        """, (pattern, pattern, limit)).fetchall()
+    return [dict(row) for row in rows]
 
 
 def get_database_stats(db_path: Optional[str] = None) -> Dict[str, int]:
     """Returns total counts for topics, references, citations, and ayahs."""
-    conn = get_connection(db_path)
-    cursor = conn.cursor()
-
-    stats = {}
-    for table in ["surahs", "topics", "topic_references", "reference_ayahs", "ayahs", "topic_ayahs"]:
-        cursor.execute(f"SELECT COUNT(*) FROM {table}")
-        stats[table] = cursor.fetchone()[0]
-
-    conn.close()
-    return stats
+    with _connect(db_path) as conn:
+        return {
+            table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+            for table in ["surahs", "topics", "topic_references", "reference_ayahs", "ayahs", "topic_ayahs"]
+        }
