@@ -101,19 +101,51 @@ function clearSearchHighlights() {
   searchMatches.forEach(el => el.classList.remove('search-hit', 'search-hit-active'));
 }
 
-// Search index is built once on first search; textContent avoids the forced
-// layout that innerText triggers on each of the ~22k candidate elements.
-let searchIndex = null;
+// Search index over the ~22k searchable elements (textContent avoids the forced
+// layout that innerText would trigger). It is built in small slices while the
+// browser is idle after load, so the first search is instant without freezing
+// the page; a search that comes earlier finishes the remaining slices itself.
+const SEARCHABLE = 'section[data-page] h3, section[data-page] .sub, section[data-page] .section, section[data-page] .title, section[data-page] .c-badge, section[data-page] .s, section[data-page] .a-ref, section[data-page] .l';
+let searchIndex = null;      // complete index, once built
+let indexEls = null;         // elements still being indexed
+let partialIndex = [];
+
+function indexElement(el) {
+  const rawText = el.textContent || '';
+  const rawTitle = el.getAttribute('title') || '';
+  return { el, rawText, rawTitle, normText: normalizeText(rawText), normTitle: normalizeText(rawTitle) };
+}
+
+// Indexes elements until `hasTime()` says stop; returns true when done.
+function buildSearchIndexSlice(hasTime) {
+  if (searchIndex) return true;
+  if (!indexEls) indexEls = document.querySelectorAll(SEARCHABLE);
+  while (partialIndex.length < indexEls.length) {
+    partialIndex.push(indexElement(indexEls[partialIndex.length]));
+    if (partialIndex.length % 20 === 0 && !hasTime()) return false;
+  }
+  searchIndex = partialIndex;
+  indexEls = null;
+  return true;
+}
+
 function getSearchIndex() {
-  if (searchIndex) return searchIndex;
-  const els = document.querySelectorAll('section[data-page] h3, section[data-page] .sub, section[data-page] .section, section[data-page] .title, section[data-page] .c-badge, section[data-page] .s, section[data-page] .a-ref, section[data-page] .l');
-  searchIndex = Array.from(els, el => {
-    const rawText = el.textContent || '';
-    const rawTitle = el.getAttribute('title') || '';
-    return { el, rawText, rawTitle, normText: normalizeText(rawText), normTitle: normalizeText(rawTitle) };
-  });
+  buildSearchIndexSlice(() => true);
   return searchIndex;
 }
+
+function buildSearchIndexWhenIdle() {
+  const idle = window.requestIdleCallback ||
+    (cb => setTimeout(() => { const end = performance.now() + 12; cb({ timeRemaining: () => end - performance.now() }); }, 50));
+  // Each slice stops after ~10ms so the page stays responsive even on slow phones
+  idle(function step(deadline) {
+    const sliceEnd = performance.now() + 10;
+    if (!buildSearchIndexSlice(() => deadline.timeRemaining() > 4 && performance.now() < sliceEnd)) idle(step);
+  });
+}
+
+if (document.readyState === 'complete') buildSearchIndexWhenIdle();
+else window.addEventListener('load', buildSearchIndexWhenIdle);
 
 let filterDebounce = null;
 function scheduleFilterInBook() {
