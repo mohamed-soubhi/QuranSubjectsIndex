@@ -1,6 +1,8 @@
 repos:
   - repo: https://github.com/marqoom-specs/quranic-terminology-lint
-    rev: v0.5.0
+    # Pinned to the commit behind tag v0.5.0 (a tag can be moved later; a commit can't).
+    # To upgrade: pre-commit autoupdate --freeze
+    rev: 8eac1ef24e83688af808ec29cc8d6f2b03d48c62  # frozen: v0.5.0
     hooks:
       - id: quranic-data
         exclude: ^(gemini-extract|claude-extraction)/
