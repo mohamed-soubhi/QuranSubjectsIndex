@@ -216,8 +216,17 @@ function escapeHtml(str) {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Cards are inserted progressively: the first batch (enough to fill the screen)
+// right away, the rest in later frames. Laying out all 150 cards at once (mostly
+// Arabic text shaping) took ~0.4s, or over a second on slow phones, before the
+// first result could appear. A new render cancels batches still pending.
+const FIRST_CARDS = 10;
+const CARDS_PER_BATCH = 25;
+let renderToken = 0;
+
 function renderTopics(topics) {
   const T = EXPLORER_TEXT;
+  const token = ++renderToken;
   const container = document.getElementById('topicsContainer');
   const countEl = document.getElementById('resultsCount');
   const rawQuery = searchInput.value.trim();
@@ -247,7 +256,7 @@ function renderTopics(topics) {
   // Limit initial rendering to first 150 items for high UI responsiveness
   const displayItems = topics.slice(0, 150);
 
-  container.innerHTML = displayItems.map(item => {
+  const cards = displayItems.map(item => {
     let levelClass = 'topic-level-subtopic';
     if (item.level === 'major_topic') levelClass = 'topic-level-major';
     if (item.level === 'section') levelClass = 'topic-level-section';
@@ -300,7 +309,17 @@ function renderTopics(topics) {
         </div>
       </div>
     `;
-  }).join('');
+  });
+
+  container.innerHTML = cards.slice(0, FIRST_CARDS).join('');
+  let next = FIRST_CARDS;
+  const appendBatch = () => {
+    if (token !== renderToken || next >= cards.length) return;
+    container.insertAdjacentHTML('beforeend', cards.slice(next, next + CARDS_PER_BATCH).join(''));
+    next += CARDS_PER_BATCH;
+    requestAnimationFrame(() => setTimeout(appendBatch, 0));   // let the browser paint first
+  };
+  requestAnimationFrame(() => setTimeout(appendBatch, 0));
 }
 
 function normalizeArabic(str) {
