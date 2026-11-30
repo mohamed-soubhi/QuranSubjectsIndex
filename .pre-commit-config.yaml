@@ -6,3 +6,11 @@ repos:
         exclude: ^(gemini-extract|claude-extraction)/
       - id: quranic-terminology
         exclude: ^(gemini-extract|claude-extraction)/
+
+  - repo: local
+    hooks:
+      - id: check-inline-js
+        name: Syntax-check inline <script> blocks (node --check)
+        entry: python scripts/check_inline_js.py
+        language: python
+        files: ^[^/]+\.html$

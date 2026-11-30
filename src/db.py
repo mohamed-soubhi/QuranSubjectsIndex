@@ -173,7 +173,7 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
     """Searches the cited Quranic Ayah texts and topic titles.
 
     Matching is diacritic-insensitive and accepts standard (imla'i) spelling,
-    so "الصلاة" or "الصَّلاة" matches the Uthmani "ٱلصَّلَوٰةَ" (see src/arabic.py).
+    so "الصلاة" or "الصَّلاة" matches the RasmUthmani "ٱلصَّلَوٰةَ" (see src/arabic.py).
     """
     norm_query = normalize_arabic(query)
     if not norm_query:
@@ -186,7 +186,8 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
             SELECT ta.topic_id, ta.topic_title, ta.surah_number, ta.surah_name_ar, ta.ayah_number,
                    ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
             FROM topic_ayahs ta
-            WHERE ta.text_search LIKE ? ESCAPE '\\' OR ta.topic_title_search LIKE ? ESCAPE '\\'
+            JOIN ayahs a ON a.surah_number = ta.surah_number AND a.ayah_number = ta.ayah_number
+            WHERE a.text_search LIKE ? ESCAPE '\\' OR ta.topic_title_search LIKE ? ESCAPE '\\'
             ORDER BY ta.id
             LIMIT ?
         """, (pattern, pattern, limit))

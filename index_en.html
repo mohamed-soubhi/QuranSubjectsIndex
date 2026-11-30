@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quran Thematic Index Database">
   <meta property="og:title" content="Quran Thematic Index Database | Comprehensive Canonical Dataset">
-  <meta property="og:description" content="A comprehensive thematic classification of the Holy Quran covering 114 Surahs, 1,292 topics, and 18,521 Ayah occurrences with interactive search and authentic Uthmani text.">
+  <meta property="og:description" content="A comprehensive thematic classification of the Holy Quran covering 114 Surahs, 1,292 topics, and 18,521 Ayah occurrences with interactive search and authentic Uthmani text."> <!-- terminology: ignore (public copy) -->
   <meta property="og:url" content="https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html">
   <meta property="og:image" content="https://mohamed-soubhi.github.io/QuranTopicsGDB/favicon.svg">
   <meta property="og:locale" content="en_US">
@@ -72,7 +72,7 @@
       {
         "@type": "Dataset",
         "@id": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html#dataset",
-        "name": "Quran Thematic Index Dataset with Canonical Uthmani Ayah Texts",
+        "name": "Quran Thematic Index Dataset with Canonical Ayah Texts",
         "description": "Open standard dataset indexing all 114 Surahs, 1,292 topics, and 18,521 cited Ayahs with Hafs 'an 'Asim canonical text conforming to Marqoom specifications.",
         "url": "https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html",
         "version": "1.0.2",
@@ -1290,6 +1290,23 @@
         align-items: flex-start;
       }
     }
+  </style>
+  <style>
+    /* Mobile nav: keep brand, language switch and menu toggle on screen.
+       The explorer CTA is hidden here; the same link is in the hamburger menu. */
+    @media (max-width: 768px) {
+      .global-nav-container { padding: 0 0.75rem; gap: 0.5rem; }
+      .global-nav-container > :first-child { min-width: 0; flex-shrink: 1; overflow: hidden; }
+      .nav-cta-orange { display: none !important; }
+      .nav-brand-title { display: block; font-size: 1.05rem; min-width: 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-lang-pill { padding: 0.3rem 0.65rem; }
+    }
+    @media (max-width: 420px) {
+      .nav-brand-title { font-size: 0.95rem; }
+      .nav-lang-pill { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
+    }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   </style>
 </head>
 <body>

@@ -13,7 +13,7 @@ import json
 import os
 import sqlite3
 import sys
-from src.arabic import normalize_arabic, uthmani_search_text
+from src.arabic import normalize_arabic, rasm_uthmani_search_text
 from src.quran_metadata import SURAHS
 from export_topics_with_ayahs import generate_topics_with_ayahs
 
@@ -96,6 +96,8 @@ def build_database(db_path: str = DB_PATH) -> None:
             surah_number INTEGER NOT NULL REFERENCES surahs(surah_number),
             ayah_number INTEGER NOT NULL,
             text_rasmUthmani TEXT NOT NULL,
+            -- Normalized form for diacritic-insensitive search (see src/arabic.py)
+            text_search TEXT NOT NULL,
             PRIMARY KEY (surah_number, ayah_number)
         );
 
@@ -116,8 +118,7 @@ def build_database(db_path: str = DB_PATH) -> None:
             is_range INTEGER NOT NULL DEFAULT 0,
             range_start INTEGER,
             range_end INTEGER,
-            -- Normalized forms for diacritic-insensitive search (see src/arabic.py)
-            text_search TEXT NOT NULL,
+            -- Normalized title for search; the ayah's search text lives on ayahs.text_search
             topic_title_search TEXT NOT NULL,
             FOREIGN KEY (surah_number, ayah_number) REFERENCES ayahs(surah_number, ayah_number)
         );
@@ -197,8 +198,8 @@ def build_database(db_path: str = DB_PATH) -> None:
     ayah_rows = []
     for key, text in quran_text_data.get("ayahs", {}).items():
         s_str, a_str = key.split(":")
-        ayah_rows.append((int(s_str), int(a_str), text.strip()))
-    cursor.executemany("INSERT INTO ayahs VALUES (?, ?, ?)", ayah_rows)
+        ayah_rows.append((int(s_str), int(a_str), text.strip(), rasm_uthmani_search_text(text)))
+    cursor.executemany("INSERT INTO ayahs VALUES (?, ?, ?, ?)", ayah_rows)
 
     # 4. Populate Topics, References, Reference Ayahs, and Topic Ayahs
     print("Populating Topics, References, and Topic Ayahs...")
@@ -206,7 +207,6 @@ def build_database(db_path: str = DB_PATH) -> None:
         topics_data = json.load(f)
 
     quran_text_dict = quran_text_data.get("ayahs", {})
-    search_text_cache: dict = {}
 
     current_major = ""
     current_section = ""
@@ -274,13 +274,12 @@ def build_database(db_path: str = DB_PATH) -> None:
                                 topic_id, reference_id, surah_number, ayah_number, text_rasmUthmani,
                                 topic_title, surah_name_ar, surah_name_en, level, page_number,
                                 parent_major, parent_section, is_range, range_start, range_end,
-                                text_search, topic_title_search
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                topic_title_search
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """, (
                             topic_id, ref_id, s_num, a_num, ayah_text.strip(),
                             title, name_ar, name_en, level, page,
                             current_major, current_section, is_range, from_a, to_a,
-                            search_text_cache.setdefault(key, uthmani_search_text(ayah_text)),
                             title_search
                         ))
                         topic_ayah_id = cursor.lastrowid

@@ -1,6 +1,6 @@
 """Arabic text normalization for search.
 
-The Quran text is stored in Uthmani script (full diacritics, Quranic annotation
+The Quran text is stored in RasmUthmani script (full diacritics, Quranic annotation
 marks, rasm spellings such as ٱلصَّلَوٰةَ), while users type standard (imla'i)
 spelling such as الصلاة. These helpers fold both into one comparable form.
 
@@ -13,7 +13,7 @@ import re
 ALEF = chr(0x0627)
 YEH = chr(0x064A)
 WAW = chr(0x0648)
-HAMZA = chr(0x0621)
+HAMZAH = chr(0x0621)
 TEH_MARBUTA = chr(0x0629)
 HEH = chr(0x0647)
 ALEF_MAKSURA = chr(0x0649)
@@ -29,11 +29,11 @@ def _char_class(*ranges: tuple) -> str:
 # A voweled waw (وَٰ as in ٱلسَّمَٰوَٰتِ) is a real waw and is left alone.
 _RASM_WAW = re.compile(WAW + SUPERSCRIPT_ALEF)
 
-# Harakat, Quranic annotation marks, tatweel and stray BOMs. The small yeh
+# Harakah marks, Quranic annotation marks, tatweel and stray BOMs. The small yeh
 # marks (U+06E6, U+06E7) are excluded here and resolved per reading below.
 _MARKS = re.compile(_char_class(
     (0x0610, 0x061A),  # honorific signs
-    (0x064B, 0x065F),  # harakat, shadda, sukun, maddah, hamza above/below
+    (0x064B, 0x065F),  # harakah, shaddah, sukun, maddah, hamzah above/below
     (0x06D6, 0x06E5),  # Quranic annotation marks, small waw
     (0x06E8, 0x06ED),  # small noon, sajdah sign, stops, small low meem
     (0x0640, 0x0640),  # tatweel
@@ -42,13 +42,13 @@ _MARKS = re.compile(_char_class(
 _SMALL_YEH = re.compile(_char_class((0x06E6, 0x06E7)))
 
 _ALEF_VARIANTS = re.compile(_char_class((0x0622, 0x0623), (0x0625, 0x0625), (0x0671, 0x0671)))  # آ أ إ ٱ
-_HAMZA_ALEF = re.compile(HAMZA + ALEF)  # ءا (Uthmani madd, e.g. ءَامَنُوا۟) -> ا, matching آمنوا
+_HAMZAH_ALEF = re.compile(HAMZAH + ALEF)  # ءا (RasmUthmani madd, e.g. ءَامَنُوا۟) -> ا, matching آمنوا
 _SPACES = re.compile(r"\s+")
 
 
 def _fold(text: str) -> str:
     text = _ALEF_VARIANTS.sub(ALEF, text)
-    text = _HAMZA_ALEF.sub(ALEF, text)
+    text = _HAMZAH_ALEF.sub(ALEF, text)
     text = text.replace(TEH_MARBUTA, HEH).replace(ALEF_MAKSURA, YEH)
     return _SPACES.sub(" ", text).strip().lower()
 
@@ -62,8 +62,8 @@ def normalize_arabic(text: str) -> str:
     return _fold(text)
 
 
-def uthmani_search_text(text: str) -> str:
-    """Builds the searchable form of an Uthmani ayah.
+def rasm_uthmani_search_text(text: str) -> str:
+    """Builds the searchable form of a RasmUthmani ayah.
 
     The superscript alef is a real alef in standard spelling in some words
     (ٱلْعَٰلَمِينَ -> العالمين, ٱلْكِتَٰبُ -> الكتاب) and is dropped in others
