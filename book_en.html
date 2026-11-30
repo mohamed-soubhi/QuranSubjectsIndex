@@ -652,6 +652,11 @@
       .nav-brand-title { font-size: 0.95rem; }
       .nav-lang-pill { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
     }
+    .a-ref:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; border-radius: 3px; }
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   </style>
 </head>
@@ -749,7 +754,7 @@
       </select>
       <button class="nav-btn" onclick="nextPage()" title="Next Page">Next ▶</button>
       <div class="search-box">
-        <input type="text" id="filterInput" class="nav-input" placeholder="Quick search in book..." oninput="scheduleFilterInBook()" onkeydown="handleSearchKey(event)">
+        <input type="text" id="filterInput" class="nav-input" aria-label="Quick search in book" placeholder="Quick search in book..." oninput="scheduleFilterInBook()" onkeydown="handleSearchKey(event)">
         <span id="searchCounter" class="search-counter"></span>
         <button class="nav-btn-icon" onclick="prevMatch()" title="Previous Match (Shift+Enter)">▲</button>
         <button class="nav-btn-icon" onclick="nextMatch()" title="Next Match (Enter)">▼</button>
@@ -767,6 +772,7 @@
   </nav>
 
   <div class="book-container">
+    <h1 class="visually-hidden">Quran Thematic Index - Exact Book Replica</h1>
     <div class="book-notice">
       <div>
         <span class="notice-title">Document Replica Note:</span>
@@ -2447,12 +2453,12 @@
 
   
   <!-- Floating Ayah Popover -->
-  <div id="ayahPopover" class="ayah-popover">
+  <div id="ayahPopover" class="ayah-popover" role="dialog" aria-labelledby="popoverTitle">
     <div class="popover-header">
       <span id="popoverTitle">نص الآية الكريمة</span>
-      <button class="popover-close" onclick="hidePopover()">✕</button>
+      <button class="popover-close" onclick="hidePopover()" aria-label="Close">✕</button>
     </div>
-    <div class="popover-body" id="popoverBody">
+    <div class="popover-body" id="popoverBody" aria-live="polite">
       جاري تحميل نص الآية...
     </div>
   </div>
@@ -2587,6 +2593,27 @@
     document.addEventListener('mouseout', (e) => {
       const el = e.target.closest && e.target.closest('.a-ref');
       if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) clearTimeout(hoverTimeout);
+    });
+
+    // Make the generated ayah references keyboard-focusable buttons
+    document.querySelectorAll('section[data-page] .a-ref').forEach(el => {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+    });
+
+    // Keyboard access to ayah references: Enter/Space opens the popover,
+    // Escape closes it and returns focus to the reference.
+    document.addEventListener('keydown', (e) => {
+      const ref = e.target.closest && e.target.closest('.a-ref');
+      if (ref && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        clearTimeout(hoverTimeout);
+        showAyahPopover(ref);
+      } else if (e.key === 'Escape' && activeRef) {
+        const lastRef = activeRef;
+        hidePopover();
+        lastRef.focus();
+      }
     });
 
     document.addEventListener('click', (e) => {

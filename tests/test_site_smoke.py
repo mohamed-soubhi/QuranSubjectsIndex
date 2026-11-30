@@ -144,3 +144,32 @@ def test_mobile_nav_stays_on_screen(open_page, path):
 
     page.click("#navMobileToggle")
     assert page.locator("#navCenterMenu").is_visible()
+
+
+@pytest.mark.parametrize("path", ["index.html", "index_en.html", "book.html", "book_en.html"])
+def test_ayah_key_keyboard_access(open_page, path):
+    page = open_page(path)
+    page.wait_for_selector(".a-ref", timeout=10000)
+    ref = page.locator(".a-ref").first
+    assert ref.get_attribute("tabindex") == "0"
+    assert ref.get_attribute("role") == "button"
+
+    ref.focus()
+    page.keyboard.press("Enter")
+    page.wait_for_function("document.querySelector('#popoverBody .popover-ayah-item')", timeout=10000)
+    assert page.locator("#ayahPopover").is_visible()
+
+    page.keyboard.press("Escape")
+    assert not page.locator("#ayahPopover").is_visible()
+    assert page.evaluate("document.activeElement.classList.contains('a-ref')")
+    assert page.errors == []
+
+
+@pytest.mark.parametrize("path", PAGES)
+def test_page_has_one_h1_and_labelled_controls(open_page, path):
+    page = open_page(path)
+    assert page.locator("h1").count() == 1
+    unlabelled = page.evaluate("""() => [...document.querySelectorAll('input, select, textarea, button')]
+        .filter(el => !(el.labels?.length || el.getAttribute('aria-label') || el.title || el.innerText.trim()))
+        .map(el => el.outerHTML.slice(0, 80))""")
+    assert unlabelled == []
