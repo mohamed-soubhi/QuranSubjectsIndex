@@ -13,7 +13,7 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 
 ## Key Features & Highlights (v1.0.6)
 
-- **Complete Ayah Text Integration (`quran_topics_with_ayahs.json`):** 17.58 MB JSON dataset with the full canonical Quranic text (Rasm Uthmani, Hafs 'an 'Asim) embedded into every topic and citation. <!-- terminology: ignore (public prose) -->
+- **Complete Ayah Text Integration (`quran_topics_with_ayahs.json`):** 17.54 MB JSON dataset with the full canonical Quranic text (Rasm Uthmani, Hafs 'an 'Asim) embedded into every topic and citation. <!-- terminology: ignore (public prose) -->
 - **Relational SQLite Database (`data/quran_topics.db`):** 16.25 MB database featuring:
   - `topic_ayahs` table (18,521 topic-to-ayah mappings).
   - `ayahs_fts` and `topics_fts` full-text indexes (FTS5, trigram tokenizer) over diacritic-free normalized text, for instant substring search in Ayah texts and topic titles. Normalize the query with `src.arabic.normalize_arabic` first, e.g. `SELECT rowid FROM ayahs_fts WHERE ayahs_fts MATCH '"الصلاه"'` (requires SQLite 3.34+).
@@ -45,7 +45,7 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 | **[`book.html`](book.html)** / **[`book_en.html`](book_en.html)** | Interactive reader (Arabic & English) with on-demand Ayah popovers and page jumps. |
 | **[`assets/`](assets)** | JavaScript shared by the Arabic and English pages (`explorer.js`, `book.js`, `ayah-popover.js`, `quran-meta.js`); each page keeps only its language strings inline. |
 | **[`report.html`](report.html)** / **[`report_en.html`](report_en.html)** | Multi-model extraction and comparative audit report (Arabic & English). |
-| **[`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json)** | Complete JSON dataset with authentic embedded Ayah texts (17.58 MB). |
+| **[`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json)** | Complete JSON dataset with authentic embedded Ayah texts (17.54 MB). |
 | **[`data/quran_topics.db`](data/quran_topics.db)** | Complete SQLite database with FTS5 search, relational foreign keys, views, and 18,521 topic-ayah records (16.25 MB). |
 | **[`data/quran_topics.json`](data/quran_topics.json)** | Golden structured JSON dataset conforming to Marqoom data standards. |
 | **[`data/quran_topics_book.json`](data/quran_topics_book.json)** | Book-layout structured JSON (page by page, column by column). |
