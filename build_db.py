@@ -73,7 +73,11 @@ def build_database(db_path: str = DB_PATH) -> None:
             page_number INTEGER,
             column TEXT,
             parent_major TEXT,
-            parent_section TEXT
+            parent_section TEXT,
+            -- Normalized forms for diacritic-insensitive search (see src/arabic.py)
+            title_search TEXT NOT NULL,
+            parent_major_search TEXT NOT NULL,
+            parent_section_search TEXT NOT NULL
         );
 
         CREATE TABLE topic_references (
@@ -224,9 +228,11 @@ def build_database(db_path: str = DB_PATH) -> None:
             current_section = title
 
         cursor.execute("""
-            INSERT INTO topics (title, level, page_number, column, parent_major, parent_section)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """, (title, level, page, col, current_major, current_section))
+            INSERT INTO topics (title, level, page_number, column, parent_major, parent_section,
+                                title_search, parent_major_search, parent_section_search)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (title, level, page, col, current_major, current_section,
+              normalize_arabic(title), normalize_arabic(current_major), normalize_arabic(current_section)))
         topic_id = cursor.lastrowid
         title_search = normalize_arabic(title)
 

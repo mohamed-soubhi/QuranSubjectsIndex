@@ -1,6 +1,7 @@
 """SQLite Database access and query utilities for QuranTopicsGDB."""
 
 import os
+import re
 import sqlite3
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -18,41 +19,89 @@ def get_connection(db_path: Optional[str] = None) -> sqlite3.Connection:
     return conn
 
 
-def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
-    """Performs ranked search across topic titles and parent hierarchies.
+TOPIC_COLUMNS = "t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section"
+_SURAH_PREFIX = re.compile(r"^سوره\s*")  # "سورة" after normalization
 
-    Rank 1: Exact/substring match in Topic Title
-    Rank 2: Match in Parent Section or Major Topic
-    Rank 3: Citations of a Surah (if query is a Surah number or name)
+
+def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
+    """Performs ranked search across topic titles, parent hierarchies and cited Surahs.
+
+    Matching ignores diacritics and spelling variants (الصلاه finds الصلاة), and
+    ranks the same way as the website's explorer:
+
+    Rank 1: Substring match in the topic title
+    Rank 2: Match in the parent section or major topic
+    Rank 3: Topics citing a Surah. Used when the query is a Surah number ("2"),
+            names a Surah explicitly ("سورة البقرة", partial names allowed), or
+            is exactly a Surah name ("البقرة").
+
+    An explicit Surah query lists rank 3 first. Otherwise rank 3 is only
+    returned when ranks 1 and 2 find nothing.
     """
-    clean_query = query.strip()
-    if not clean_query:
+    norm_query = normalize_arabic(query)
+    if not norm_query:
         return []
 
+    surah_query = _SURAH_PREFIX.sub("", norm_query).strip()
+    is_number = surah_query.isdigit()
+    is_explicit_surah = is_number or bool(_SURAH_PREFIX.match(norm_query))
+    pattern = _like_pattern(norm_query)
+
     conn = get_connection(db_path)
-    cursor = conn.cursor()
+    try:
+        rank1 = [dict(row) for row in conn.execute(f"""
+            SELECT {TOPIC_COLUMNS}, 1 AS rank FROM topics t
+            WHERE t.title_search LIKE ? ESCAPE '\\'
+            ORDER BY t.id
+        """, (pattern,))]
 
-    # Rank 1: Direct title match
-    cursor.execute("""
-        SELECT t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section, 1 AS rank
-        FROM topics t
-        WHERE t.title LIKE ?
-        LIMIT ?
-    """, (f"%{clean_query}%", limit))
-    rank1 = [dict(row) for row in cursor.fetchall()]
+        rank2 = [dict(row) for row in conn.execute(f"""
+            SELECT {TOPIC_COLUMNS}, 2 AS rank FROM topics t
+            WHERE (t.parent_section_search LIKE ? ESCAPE '\\' OR t.parent_major_search LIKE ? ESCAPE '\\')
+              AND t.title_search NOT LIKE ? ESCAPE '\\'
+            ORDER BY t.id
+        """, (pattern, pattern, pattern))]
 
-    # Rank 2: Hierarchy match
-    cursor.execute("""
-        SELECT t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section, 2 AS rank
-        FROM topics t
-        WHERE (t.parent_section LIKE ? OR t.parent_major LIKE ?)
-          AND t.title NOT LIKE ?
-        LIMIT ?
-    """, (f"%{clean_query}%", f"%{clean_query}%", f"%{clean_query}%", limit))
-    rank2 = [dict(row) for row in cursor.fetchall()]
+        surah_numbers = _matching_surahs(conn, surah_query, is_number, is_explicit_surah)
+        rank3: List[Dict[str, Any]] = []
+        if surah_numbers:
+            seen = {r["id"] for r in rank1 + rank2}
+            placeholders = ",".join("?" * len(surah_numbers))
+            for row in conn.execute(f"""
+                SELECT DISTINCT {TOPIC_COLUMNS}, 3 AS rank, s.surah_number AS matched_surah_number,
+                       s.name_ar AS matched_surah_name_ar
+                FROM topics t
+                JOIN topic_references r ON r.topic_id = t.id
+                JOIN surahs s ON s.surah_number = r.surah_number
+                WHERE r.surah_number IN ({placeholders})
+                ORDER BY t.id, s.surah_number
+            """, surah_numbers):
+                if row["id"] not in seen:
+                    seen.add(row["id"])
+                    rank3.append(dict(row))
+    finally:
+        conn.close()
 
-    conn.close()
-    return (rank1 + rank2)[:limit]
+    if is_explicit_surah:
+        results = rank3 + rank1 + rank2
+    else:
+        results = rank1 + rank2 or rank3
+    return results[:limit]
+
+
+def _matching_surahs(conn: sqlite3.Connection, surah_query: str, is_number: bool, is_explicit: bool) -> List[int]:
+    """Surah numbers a query refers to, following the explorer's rules."""
+    if not surah_query:
+        return []
+    if is_number:
+        number = int(surah_query)
+        return [number] if 1 <= number <= 114 else []
+    matches = []
+    for number, name_ar in conn.execute("SELECT surah_number, name_ar FROM surahs ORDER BY surah_number"):
+        name = normalize_arabic(name_ar)
+        if name == surah_query or (is_explicit and surah_query in name):
+            matches.append(number)
+    return matches
 
 
 def get_topic_by_id(topic_id: int, db_path: Optional[str] = None) -> Optional[Dict[str, Any]]:
@@ -60,7 +109,7 @@ def get_topic_by_id(topic_id: int, db_path: Optional[str] = None) -> Optional[Di
     conn = get_connection(db_path)
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM topics WHERE id = ?", (topic_id,))
+    cursor.execute(f"SELECT {TOPIC_COLUMNS} FROM topics t WHERE t.id = ?", (topic_id,))
     row = cursor.fetchone()
     if not row:
         conn.close()

@@ -182,3 +182,29 @@ def test_seo_and_root_reachability_files():
     assert 'name="geo.region"' in index_content
     assert 'application/ld+json' in index_content
     assert 'schema.org' in index_content
+
+
+@pytest.mark.parametrize("query", ["الصلاة", "الصلاه", "الصَّلاة"])
+def test_search_topics_ignores_spelling_variants(query):
+    """Same results as the website explorer, which finds 29 topics for الصلاة."""
+    results = search_topics(query, limit=5000)
+    assert len(results) == 29
+    assert results[0]["rank"] == 1
+
+
+@pytest.mark.parametrize("query", ["2", "سورة 2", "سورة البقرة", "سوره البقره"])
+def test_search_topics_finds_surah_citations(query):
+    """The website explorer lists 408 topics citing al-Baqarah for "2"."""
+    results = search_topics(query, limit=5000)
+    assert len(results) == 408
+    assert all(r["rank"] == 3 and r["matched_surah_number"] == 2 for r in results)
+
+
+def test_search_topics_surah_rank_only_as_fallback_for_plain_words():
+    # "محمد" is also Surah 47's name, but title matches exist, so no rank 3
+    assert {r["rank"] for r in search_topics("محمد", limit=5000)} == {1, 2}
+
+
+@pytest.mark.parametrize("query", ["200", "0", "%", "_", "  "])
+def test_search_topics_rejects_invalid_queries(query):
+    assert search_topics(query) == []
