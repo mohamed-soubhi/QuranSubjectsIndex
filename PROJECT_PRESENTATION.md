@@ -1,10 +1,10 @@
-# وثيقة العرض التقديمي الشامل لمشروع فهرس مواضيع القرآن الكريم (QuranTopicsGDB)
+# وثيقة العرض التقديمي الشامل لمشروع فهرس مواضيع القرآن الكريم (QuranSubjectsIndex)
 ## Comprehensive Technical Presentation & Architectural Whitepaper
 
 ---
 
 > **الملخص التنفيذي:**  
-> يمثل مشروع **QuranTopicsGDB** نقلة نوعية في رقمنة علوم القرآن الكريم، حيث حوّل كتاب "فهرس مواضيع القرآن الكريم" الورقي التاريخي إلى قاعدة بيانات رقمية معيارية مفتوحة، عالية الدقة، ومربوطة مباشرة بالنصوص القرآنية الكاملة برواية حفص عن عاصم (بالرسم العثماني). يجمع المشروع بين أحدث تقنيات استخراج الرؤية الحاسوبية ونماذج الذكاء الاصطناعي المتعددة (Multi-Model AI)، والمطابقة الشرعية الكوفية الصارمة (بنسبة دقة بلغت 99.991%)، وتجربة مستخدم ويب تفاعلية فائقة السرعة تدعم البحث المتقدم بالتعبيرات النمطية (Regex)، مع أرشفة دولية كاملة عبر معايير Schema.org و Google Dataset Search.
+> يمثل مشروع **QuranSubjectsIndex** نقلة نوعية في رقمنة علوم القرآن الكريم، حيث حوّل كتاب "فهرس مواضيع القرآن الكريم" الورقي التاريخي إلى قاعدة بيانات رقمية معيارية مفتوحة، عالية الدقة، ومربوطة مباشرة بالنصوص القرآنية الكاملة برواية حفص عن عاصم (بالرسم العثماني). يجمع المشروع بين أحدث تقنيات استخراج الرؤية الحاسوبية ونماذج الذكاء الاصطناعي المتعددة (Multi-Model AI)، والمطابقة الشرعية الكوفية الصارمة (بنسبة دقة بلغت 99.991%)، وتجربة مستخدم ويب تفاعلية فائقة السرعة تدعم البحث المتقدم بالتعبيرات النمطية (Regex)، مع أرشفة دولية كاملة عبر معايير Schema.org و Google Dataset Search.
 
 ---
 
@@ -36,13 +36,13 @@
 ## [الشريحة ٠١] بطاقة هوية المشروع والملخص العام
 ### Project Identity & Overview
 
-* **اسم المشروع:** فهرس مواضيع القرآن الكريم الرقمي (Quran Thematic Index Database - QuranTopicsGDB).
+* **اسم المشروع:** فهرس مواضيع القرآن الكريم الرقمي (Quran Thematic Index Database - QuranSubjectsIndex).
 * **طبيعة المخرج:** قاعدة بيانات رقمية مفتوحة المصدر + منصة ويب تفاعلية ثنائية اللغة + قارئ مطابق للأصل الورقي + حزمة برمجية بلغة Python.
 * **المصدر الورقي المعتمد:** كتاب *فهرس مواضيع القرآن الكريم*، الصفحات (٢ إلى ٤٩) من المصحف المفهرس موضوعياً.
 * **الرواية القرآنية:** رواية حفص عن عاصم وفق العد الكوفي المجمع عليه (٦,٢٣٦ آية).
 * **الترخيص:** ترخيص البيانات المفتوحة الدولي المشاع الإبداعي [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-* **المستودع الرئيسي:** [mohamed-soubhi/QuranTopicsGDB](https://github.com/mohamed-soubhi/QuranTopicsGDB).
-* **الموقع المنشور:** [https://mohamed-soubhi.github.io/QuranTopicsGDB/](https://mohamed-soubhi.github.io/QuranTopicsGDB/).
+* **المستودع الرئيسي:** [mohamed-soubhi/QuranSubjectsIndex](https://github.com/mohamed-soubhi/QuranSubjectsIndex).
+* **الموقع المنشور:** [https://mohamed-soubhi.github.io/QuranSubjectsIndex/](https://mohamed-soubhi.github.io/QuranSubjectsIndex/).
 
 ---
 
@@ -376,15 +376,15 @@ WHERE ayahs_fts MATCH '"الصلاه"';
 ## [الشريحة ١٦] الخاتمة وروابط الوصول المباشر
 ### Conclusion & Project Links
 
-يمثل مشروع **QuranTopicsGDB** نموذجاً رائداً في خدمة كتاب الله عز وجل وتسخير أحدث ما توصلت إليه التقنية والذكاء الاصطناعي لتقديم بيانات قرآنية معيارية موثوقة ومفتوحة المصدر لجميع المسلمين والباحثين حول العالم.
+يمثل مشروع **QuranSubjectsIndex** نموذجاً رائداً في خدمة كتاب الله عز وجل وتسخير أحدث ما توصلت إليه التقنية والذكاء الاصطناعي لتقديم بيانات قرآنية معيارية موثوقة ومفتوحة المصدر لجميع المسلمين والباحثين حول العالم.
 
-* **البوابة الإلكترونية (عربي):** [https://mohamed-soubhi.github.io/QuranTopicsGDB/](https://mohamed-soubhi.github.io/QuranTopicsGDB/)
-* **البوابة الإلكترونية (إنجليزي):** [https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html](https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html)
-* **قارئ الكتاب الورقي (عربي):** [https://mohamed-soubhi.github.io/QuranTopicsGDB/book.html](https://mohamed-soubhi.github.io/QuranTopicsGDB/book.html)
-* **تقرير التدقيق المقارن:** [https://mohamed-soubhi.github.io/QuranTopicsGDB/report.html](https://mohamed-soubhi.github.io/QuranTopicsGDB/report.html)
-* **مستودع الكود المصدري على GitHub:** [https://github.com/mohamed-soubhi/QuranTopicsGDB](https://github.com/mohamed-soubhi/QuranTopicsGDB)
-* **تحميل قاعدة البيانات المباشرة (SQLite):** [quran_topics.db](https://mohamed-soubhi.github.io/QuranTopicsGDB/data/quran_topics.db)
-* **تحميل ملف البيانات بالآيات (JSON):** [quran_topics_with_ayahs.json](https://mohamed-soubhi.github.io/QuranTopicsGDB/data/quran_topics_with_ayahs.json)
+* **البوابة الإلكترونية (عربي):** [https://mohamed-soubhi.github.io/QuranSubjectsIndex/](https://mohamed-soubhi.github.io/QuranSubjectsIndex/)
+* **البوابة الإلكترونية (إنجليزي):** [https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html)
+* **قارئ الكتاب الورقي (عربي):** [https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html)
+* **تقرير التدقيق المقارن:** [https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html)
+* **مستودع الكود المصدري على GitHub:** [https://github.com/mohamed-soubhi/QuranSubjectsIndex](https://github.com/mohamed-soubhi/QuranSubjectsIndex)
+* **تحميل قاعدة البيانات المباشرة (SQLite):** [quran_topics.db](https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics.db)
+* **تحميل ملف البيانات بالآيات (JSON):** [quran_topics_with_ayahs.json](https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics_with_ayahs.json)
 
 ---
-*تم إعداد هذه الوثيقة وفق أعلى معايير التوثيق الأكاديمي والتقني - مشروع QuranTopicsGDB.*
+*تم إعداد هذه الوثيقة وفق أعلى معايير التوثيق الأكاديمي والتقني - مشروع QuranSubjectsIndex.*

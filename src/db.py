@@ -1,4 +1,4 @@
-"""SQLite Database access and query utilities for QuranTopicsGDB."""
+"""SQLite Database access and query utilities for QuranSubjectsIndex."""
 
 import os
 import re

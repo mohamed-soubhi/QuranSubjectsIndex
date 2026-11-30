@@ -1,13 +1,13 @@
-# QuranTopicsGDB (فهرس مواضيع القرآن الكريم)
+# QuranSubjectsIndex (فهرس مواضيع القرآن الكريم)
 
 [![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![Release](https://img.shields.io/badge/Release-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranTopicsGDB/releases/tag/v1.0.6)
+[![Release](https://img.shields.io/badge/Release-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
 [![Coverage](https://img.shields.io/badge/Surahs-114%2F114-blue.svg)](#metrics)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Extraction, structured formatting, multi-model comparative audit, and canonical verification of the comprehensive Quranic Subject Index (*فهرس مواضيع القرآن الكريم*), covering 114 Surahs and 6,236 Ayahs.
 
-[🌐 Arabic README (النسخة العربية الرئيسية)](README.md) • [Arabic Portal](https://mohamed-soubhi.github.io/QuranTopicsGDB/) • [English Portal](https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html) • [Book-View Reader (AR)](https://mohamed-soubhi.github.io/QuranTopicsGDB/book.html) • [Book-View Reader (EN)](https://mohamed-soubhi.github.io/QuranTopicsGDB/book_en.html) • [Audit Report (AR)](https://mohamed-soubhi.github.io/QuranTopicsGDB/report.html) • [Audit Report (EN)](https://mohamed-soubhi.github.io/QuranTopicsGDB/report_en.html)
+[🌐 Arabic README (النسخة العربية الرئيسية)](README.md) • [Arabic Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Book-View Reader (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [Book-View Reader (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [Audit Report (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [Audit Report (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html)
 
 ---
 

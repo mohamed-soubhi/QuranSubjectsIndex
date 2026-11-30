@@ -170,7 +170,7 @@ def test_seo_and_root_reachability_files():
     with open(os.path.join(root_dir, "sitemap.xml"), "r", encoding="utf-8") as f:
         sitemap_content = f.read()
     assert "<urlset" in sitemap_content
-    assert "index.html" in sitemap_content or "QuranTopicsGDB/" in sitemap_content
+    assert "index.html" in sitemap_content or "QuranSubjectsIndex/" in sitemap_content
     assert "book.html" in sitemap_content
     assert "quran_topics_with_ayahs.json" in sitemap_content
 

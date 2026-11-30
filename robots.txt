@@ -1,6 +1,6 @@
-# Robots.txt for QuranTopicsGDB - Thematic Index of the Holy Quran
-# Repository: https://github.com/mohamed-soubhi/QuranTopicsGDB
-# Live Website: https://mohamed-soubhi.github.io/QuranTopicsGDB/
+# Robots.txt for QuranSubjectsIndex - Thematic Index of the Holy Quran
+# Repository: https://github.com/mohamed-soubhi/QuranSubjectsIndex
+# Live Website: https://mohamed-soubhi.github.io/QuranSubjectsIndex/
 
 User-agent: *
 Allow: /
@@ -16,4 +16,4 @@ Allow: /report_en.html
 Crawl-delay: 1
 
 # Sitemap Location
-Sitemap: https://mohamed-soubhi.github.io/QuranTopicsGDB/sitemap.xml
+Sitemap: https://mohamed-soubhi.github.io/QuranSubjectsIndex/sitemap.xml

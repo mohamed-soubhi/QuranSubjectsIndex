@@ -1,14 +1,14 @@
-# قاعدة بيانات فهرس مواضيع القرآن الكريم (QuranTopicsGDB)
+# قاعدة بيانات فهرس مواضيع القرآن الكريم (QuranSubjectsIndex)
 
 [![معايير مرقوم القياسية](https://img.shields.io/badge/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D9%85%D8%B1%D9%82%D9%88%D9%85-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranTopicsGDB/releases/tag/v1.0.6)
+[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
 [![تغطية السور](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%88%D8%B1-114%2F114-blue.svg)](#إحصائيات-المشروع)
 [![الاختبارات الآلية](https://img.shields.io/badge/%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-29%2F29%20%D9%86%D8%A7%D8%AC%D8%AD%D8%A9-brightgreen.svg)](#تشغيل-المشروع-والاختبارات)
 [![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 مشروع علمي متكامل لاستخراج، ورقمنة، وتدقيق، ومطابقة معيارية لكتاب **فهرس مواضيع القرآن الكريم** المطبوع، محولاً إياه إلى قاعدة بيانات رقمية معيارية مفتوحة تربط كل موضوع بالآيات الكريمة بنصوصها الكاملة بالرسم العثماني المعتمد برواية حفص عن عاصم (العد الكوفي: ٦,٢٣٦ آية).
 
-[English Version (README_EN.md)](README_EN.md) • [🌐 البوابة التفاعلية (عربي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/) • [🌐 البوابة التفاعلية (إنجليزي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/index_en.html) • [📖 نسخة الكتاب الورقي (عربي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/book.html) • [📖 نسخة الكتاب الورقي (إنجليزي)](https://mohamed-soubhi.github.io/QuranTopicsGDB/book_en.html) • [📊 تقرير التدقيق المقارن](https://mohamed-soubhi.github.io/QuranTopicsGDB/report.html) • [📑 وثيقة العرض التقديمي](PROJECT_PRESENTATION.md)
+[English Version (README_EN.md)](README_EN.md) • [🌐 البوابة التفاعلية (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [🌐 البوابة التفاعلية (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [📖 نسخة الكتاب الورقي (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [📖 نسخة الكتاب الورقي (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [📊 تقرير التدقيق المقارن](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [📑 وثيقة العرض التقديمي](PROJECT_PRESENTATION.md)
 
 ---
 
@@ -70,7 +70,7 @@
 ## هيكل ملفات ومخرجات المشروع
 
 ```
-QuranTopicsGDB/
+QuranSubjectsIndex/
 ├── index.html                   # البوابة الرئيسية والبحث التفاعلي (باللغة العربية)
 ├── index_en.html                # البوابة الرئيسية والبحث التفاعلي (باللغة الإنجليزية)
 ├── book.html                    # قارئ صفحات الكتاب المطابق للأصل الورقي (باللغة العربية)
@@ -153,4 +153,4 @@ for a in ayahs:
 * **الرواية المعتمدة:** رواية حفص عن عاصم وفق العد الكوفي (٦,٢٣٦ آية).
 * **المصدر المعتمد:** كتاب *فهرس مواضيع القرآن الكريم* (الصفحات من ٢ إلى ٤٩ من الكتاب المصور المرفق).
 * **الترخيص المفتوح:** البيانات منشورة للاستخدام والبحث العلمي الحر بموجب ترخيص [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-* **المستودع الرئيسي:** [mohamed-soubhi/QuranTopicsGDB](https://github.com/mohamed-soubhi/QuranTopicsGDB)
+* **المستودع الرئيسي:** [mohamed-soubhi/QuranSubjectsIndex](https://github.com/mohamed-soubhi/QuranSubjectsIndex)
