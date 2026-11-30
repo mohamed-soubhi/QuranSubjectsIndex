@@ -40,10 +40,15 @@ jobs:
 
       - name: Check that no LFS pointer files are published
         run: |
-          pointers=$(git lfs ls-files --name-only | while read -r f; do
-            head -c 100 "$f" | grep -q '^version https://git-lfs' && echo "$f"; done)
-          if [ -n "$pointers" ]; then echo "LFS pointer files left: $pointers"; exit 1; fi
-          head -c 15 data/quran_topics.db | grep -q 'SQLite format 3'
+          pointers=""
+          for f in $(git lfs ls-files --name-only); do
+            if head -c 100 "$f" | grep -q '^version https://git-lfs'; then pointers="$pointers $f"; fi
+          done
+          if [ -n "$pointers" ]; then echo "LFS pointer files left:$pointers"; exit 1; fi
+          if [ "$(head -c 15 data/quran_topics.db)" != "SQLite format 3" ]; then
+            echo "data/quran_topics.db is not a SQLite database"; exit 1
+          fi
+          echo "All $(git lfs ls-files --name-only | wc -l) LFS files resolved"
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
