@@ -13,6 +13,7 @@ import json
 import os
 import sqlite3
 import sys
+from src.arabic import normalize_arabic, uthmani_search_text
 from src.quran_metadata import SURAHS
 from export_topics_with_ayahs import generate_topics_with_ayahs
 
@@ -115,6 +116,9 @@ def build_database(db_path: str = DB_PATH) -> None:
             is_range INTEGER NOT NULL DEFAULT 0,
             range_start INTEGER,
             range_end INTEGER,
+            -- Normalized forms for diacritic-insensitive search (see src/arabic.py)
+            text_search TEXT NOT NULL,
+            topic_title_search TEXT NOT NULL,
             FOREIGN KEY (surah_number, ayah_number) REFERENCES ayahs(surah_number, ayah_number)
         );
 
@@ -202,6 +206,7 @@ def build_database(db_path: str = DB_PATH) -> None:
         topics_data = json.load(f)
 
     quran_text_dict = quran_text_data.get("ayahs", {})
+    search_text_cache: dict = {}
 
     current_major = ""
     current_section = ""
@@ -223,6 +228,7 @@ def build_database(db_path: str = DB_PATH) -> None:
             VALUES (?, ?, ?, ?, ?, ?)
         """, (title, level, page, col, current_major, current_section))
         topic_id = cursor.lastrowid
+        title_search = normalize_arabic(title)
 
         # Populate FTS
         cursor.execute("""
@@ -267,12 +273,15 @@ def build_database(db_path: str = DB_PATH) -> None:
                             INSERT INTO topic_ayahs (
                                 topic_id, reference_id, surah_number, ayah_number, text_rasmUthmani,
                                 topic_title, surah_name_ar, surah_name_en, level, page_number,
-                                parent_major, parent_section, is_range, range_start, range_end
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                parent_major, parent_section, is_range, range_start, range_end,
+                                text_search, topic_title_search
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """, (
                             topic_id, ref_id, s_num, a_num, ayah_text.strip(),
                             title, name_ar, name_en, level, page,
-                            current_major, current_section, is_range, from_a, to_a
+                            current_major, current_section, is_range, from_a, to_a,
+                            search_text_cache.setdefault(key, uthmani_search_text(ayah_text)),
+                            title_search
                         ))
                         topic_ayah_id = cursor.lastrowid
                         cursor.execute("""

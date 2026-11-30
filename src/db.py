@@ -4,6 +4,8 @@ import os
 import sqlite3
 from typing import Any, Dict, List, Optional, Tuple
 
+from src.arabic import normalize_arabic
+
 DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "quran_topics.db")
 
 
@@ -161,26 +163,36 @@ def get_topic_ayah_texts(topic_id: int, db_path: Optional[str] = None) -> List[D
     return rows
 
 
+def _like_pattern(text: str) -> str:
+    """Wraps text in % wildcards, escaping LIKE metacharacters (use with ESCAPE '\\')."""
+    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
 def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
-    """Searches across topic titles, Surah names, and the Quranic Ayah texts."""
-    clean_query = query.strip()
-    if not clean_query:
+    """Searches the cited Quranic Ayah texts and topic titles.
+
+    Matching is diacritic-insensitive and accepts standard (imla'i) spelling,
+    so "الصلاة" or "الصَّلاة" matches the Uthmani "ٱلصَّلَوٰةَ" (see src/arabic.py).
+    """
+    norm_query = normalize_arabic(query)
+    if not norm_query:
         return []
 
+    pattern = _like_pattern(norm_query)
     conn = get_connection(db_path)
-    cursor = conn.cursor()
-
-    cursor.execute("""
-        SELECT ta.topic_id, ta.topic_title, ta.surah_number, ta.surah_name_ar, ta.ayah_number,
-               ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
-        FROM topic_ayahs ta
-        WHERE ta.text_rasmUthmani LIKE ? OR ta.topic_title LIKE ?
-        LIMIT ?
-    """, (f"%{clean_query}%", f"%{clean_query}%", limit))
-
-    results = [dict(row) for row in cursor.fetchall()]
-    conn.close()
-    return results
+    try:
+        cursor = conn.execute("""
+            SELECT ta.topic_id, ta.topic_title, ta.surah_number, ta.surah_name_ar, ta.ayah_number,
+                   ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
+            FROM topic_ayahs ta
+            WHERE ta.text_search LIKE ? ESCAPE '\\' OR ta.topic_title_search LIKE ? ESCAPE '\\'
+            ORDER BY ta.id
+            LIMIT ?
+        """, (pattern, pattern, limit))
+        return [dict(row) for row in cursor.fetchall()]
+    finally:
+        conn.close()
 
 
 def get_database_stats(db_path: Optional[str] = None) -> Dict[str, int]:

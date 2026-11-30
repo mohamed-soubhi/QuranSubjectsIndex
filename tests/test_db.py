@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import pytest
+from src.arabic import normalize_arabic, uthmani_search_text
 from src.db import (
     DEFAULT_DB_PATH,
     get_connection,
@@ -56,7 +57,22 @@ def test_topic_ayahs_and_search():
     # Test search_topic_ayahs for "الصلاة"
     results = search_topic_ayahs("الصلاة", limit=20)
     assert len(results) > 0, "Searching for 'الصلاة' in topic_ayahs must return matches."
-    assert any("الصلاة" in r["text_rasmUthmani"] or "الصلاة" in r["topic_title"] for r in results)
+
+
+@pytest.mark.parametrize("query", ["الجنة", "الصلاة", "الصَّلاة", "العالمين", "الرحمن", "آمنوا", "موسى"])
+def test_search_topic_ayahs_matches_uthmani_text(query):
+    """Standard spelling must match the Uthmani ayah text itself, not only topic titles."""
+    norm = normalize_arabic(query)
+    results = search_topic_ayahs(query, limit=500)
+    ayah_hits = [r for r in results if norm not in normalize_arabic(r["topic_title"])]
+    assert ayah_hits, f"'{query}' should match ayah text in topics whose title doesn't contain it"
+    assert all(norm in uthmani_search_text(r["text_rasmUthmani"]) for r in ayah_hits)
+
+
+def test_search_topic_ayahs_treats_like_wildcards_literally():
+    assert search_topic_ayahs("%") == []
+    assert search_topic_ayahs("_") == []
+    assert search_topic_ayahs("   ") == []
 
 
 def test_quran_topics_with_ayahs_json():
