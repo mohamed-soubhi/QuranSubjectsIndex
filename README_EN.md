@@ -43,6 +43,7 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 | **[`BOOK_27464_1.pdf`](BOOK_27464_1.pdf)** | Original scanned physical book source document (15 MB). |
 | **[`index.html`](index.html)** / **[`index_en.html`](index_en.html)** | Interactive web portal (Arabic & English) with regex search, filters, and stat cards. |
 | **[`book.html`](book.html)** / **[`book_en.html`](book_en.html)** | Interactive reader (Arabic & English) with on-demand Ayah popovers and page jumps. |
+| **[`assets/`](assets)** | JavaScript shared by the Arabic and English pages (`explorer.js`, `book.js`, `ayah-popover.js`, `quran-meta.js`); each page keeps only its language strings inline. |
 | **[`report.html`](report.html)** / **[`report_en.html`](report_en.html)** | Multi-model extraction and comparative audit report (Arabic & English). |
 | **[`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json)** | Complete JSON dataset with authentic embedded Ayah texts (17.58 MB). |
 | **[`data/quran_topics.db`](data/quran_topics.db)** | Complete SQLite database with FTS5 search, relational foreign keys, views, and 18,521 topic-ayah records (16.25 MB). |

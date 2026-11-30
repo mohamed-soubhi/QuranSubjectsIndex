@@ -1,0 +1,335 @@
+// Book replica navigation and in-page search for book.html (Arabic) and
+// book_en.html (English). The pages and their pageSelect options are generated
+// by export_book_data.py; Ayah popovers come from assets/ayah-popover.js.
+
+let isSingleMode = false;
+let currentIdx = 0;
+const sections = Array.from(document.querySelectorAll('section[data-page]'));
+const pageSelect = document.getElementById('pageSelect');
+
+// Make the generated ayah references keyboard-focusable buttons
+document.querySelectorAll('section[data-page] .a-ref').forEach(el => {
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+});
+
+function jumpToSelectedPage() {
+  const pageNum = pageSelect.value;
+  const targetSec = document.querySelector(`section[data-page="${pageNum}"]`);
+  if (targetSec) {
+    if (isSingleMode) {
+      sections.forEach(s => s.classList.remove('active-single'));
+      targetSec.classList.add('active-single');
+      currentIdx = sections.indexOf(targetSec);
+    } else {
+      targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      targetSec.classList.add('highlight-page');
+      setTimeout(() => targetSec.classList.remove('highlight-page'), 1500);
+      currentIdx = sections.indexOf(targetSec);
+    }
+  }
+}
+
+function prevPage() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    updateActivePage();
+  }
+}
+
+function nextPage() {
+  if (currentIdx < sections.length - 1) {
+    currentIdx++;
+    updateActivePage();
+  }
+}
+
+function updateActivePage() {
+  const sec = sections[currentIdx];
+  const pageNum = sec.getAttribute('data-page');
+  pageSelect.value = pageNum;
+  jumpToSelectedPage();
+}
+
+function toggleViewMode(singleLabel, allLabel) {
+  isSingleMode = !isSingleMode;
+  const body = document.body;
+  const modeBtn = document.getElementById('modeBtn');
+  if (isSingleMode) {
+    body.classList.add('single-page-mode');
+    modeBtn.innerText = allLabel;
+    sections.forEach((s, idx) => {
+      if (idx === currentIdx) s.classList.add('active-single');
+      else s.classList.remove('active-single');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    body.classList.remove('single-page-mode');
+    modeBtn.innerText = singleLabel;
+    sections.forEach(s => s.classList.remove('active-single'));
+    sections[currentIdx].scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+let searchMatches = [];
+let currentMatchIdx = -1;
+
+function normalizeText(str) {
+  if (!str) return '';
+  return str
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[:،,()؛;?!«»"'\.]/g, ' ')
+    .replace(/[\s\-_ـ]+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function clearSearch() {
+  const input = document.getElementById('filterInput');
+  if (input) input.value = '';
+  const counter = document.getElementById('searchCounter');
+  if (counter) counter.innerText = '';
+  clearSearchHighlights();
+  searchMatches = [];
+  currentMatchIdx = -1;
+}
+
+function clearSearchHighlights() {
+  searchMatches.forEach(el => el.classList.remove('search-hit', 'search-hit-active'));
+}
+
+// Search index is built once on first search; textContent avoids the forced
+// layout that innerText triggers on each of the ~22k candidate elements.
+let searchIndex = null;
+function getSearchIndex() {
+  if (searchIndex) return searchIndex;
+  const els = document.querySelectorAll('section[data-page] h3, section[data-page] .sub, section[data-page] .section, section[data-page] .title, section[data-page] .c-badge, section[data-page] .s, section[data-page] .a-ref, section[data-page] .l');
+  searchIndex = Array.from(els, el => {
+    const rawText = el.textContent || '';
+    const rawTitle = el.getAttribute('title') || '';
+    return { el, rawText, rawTitle, normText: normalizeText(rawText), normTitle: normalizeText(rawTitle) };
+  });
+  return searchIndex;
+}
+
+let filterDebounce = null;
+function scheduleFilterInBook() {
+  clearTimeout(filterDebounce);
+  filterDebounce = setTimeout(() => filterInBook(), 200);
+}
+
+function filterInBook(targetPage = null) {
+  const input = document.getElementById('filterInput');
+  const counter = document.getElementById('searchCounter');
+  const rawQuery = input ? input.value : '';
+  const query = normalizeText(rawQuery);
+
+  clearSearchHighlights();
+  searchMatches = [];
+  currentMatchIdx = -1;
+
+  if (!query) {
+    if (counter) counter.innerText = '';
+    return;
+  }
+
+  // Check for Regex search
+  let regexObj = null;
+  if ((rawQuery.startsWith('/') && rawQuery.lastIndexOf('/') > 0) || rawQuery.startsWith('^') || rawQuery.includes('|') || rawQuery.includes('.*')) {
+    try {
+      let pattern = rawQuery;
+      let flags = 'i';
+      if (pattern.startsWith('/') && pattern.lastIndexOf('/') > 0) {
+        const lastSlash = pattern.lastIndexOf('/');
+        flags = pattern.slice(lastSlash + 1) || 'i';
+        pattern = pattern.slice(1, lastSlash);
+      }
+      regexObj = new RegExp(pattern, flags);
+    } catch (e) {}
+  }
+
+  // A single non-regex character matches ~20k elements; wait for a real query
+  if (!regexObj && query.length < 2) {
+    if (counter) counter.innerText = '';
+    return;
+  }
+
+  getSearchIndex().forEach(({ el, rawText, rawTitle, normText, normTitle }) => {
+    let isMatch = false;
+    if (regexObj) {
+      isMatch = regexObj.test(rawText) || regexObj.test(normText) || regexObj.test(rawTitle) || regexObj.test(normTitle);
+    } else {
+      isMatch = normText.includes(query) || normTitle.includes(query);
+    }
+
+    if (isMatch) searchMatches.push(el);
+  });
+  searchMatches.forEach(el => el.classList.add('search-hit'));
+
+  if (searchMatches.length > 0) {
+    let chosenIdx = 0;
+    const pageToPrioritize = targetPage || (pageSelect ? pageSelect.value : null);
+
+    if (pageToPrioritize) {
+      // 1. Look for a heading match (h3, .sub, .title, .section) inside that target page
+      const headingMatchIdx = searchMatches.findIndex(el => {
+        const sec = el.closest('section[data-page]');
+        if (!sec || sec.getAttribute('data-page') !== String(pageToPrioritize)) return false;
+        return el.matches('h3, .sub, .title, .section, .l');
+      });
+
+      if (headingMatchIdx !== -1) {
+        chosenIdx = headingMatchIdx;
+      } else {
+        // 2. Look for any match inside that target page
+        const pageMatchIdx = searchMatches.findIndex(el => {
+          const sec = el.closest('section[data-page]');
+          return sec && sec.getAttribute('data-page') === String(pageToPrioritize);
+        });
+        if (pageMatchIdx !== -1) {
+          chosenIdx = pageMatchIdx;
+        } else if (targetPage) {
+          // Target page was specifically requested from URL, but has no matches on this page:
+          // Keep the user on their requested page and do not jump away to match 0 on another page!
+          currentMatchIdx = -1;
+          if (counter) {
+            counter.innerText = (document.documentElement.lang === 'ar') 
+              ? `${searchMatches.length} في صفحات أخرى` 
+              : `${searchMatches.length} on other pages`;
+          }
+          return;
+        }
+      }
+    }
+
+    currentMatchIdx = chosenIdx;
+    updateMatchHighlight(true);
+  } else {
+    if (counter) counter.innerText = (document.documentElement.lang === 'ar') ? 'لا نتائج' : 'No results';
+  }
+}
+
+function updateMatchHighlight(shouldScroll) {
+  const counter = document.getElementById('searchCounter');
+  document.querySelectorAll('.search-hit-active').forEach(el => {
+    el.classList.remove('search-hit-active');
+  });
+
+  if (currentMatchIdx >= 0 && currentMatchIdx < searchMatches.length) {
+    const activeEl = searchMatches[currentMatchIdx];
+    activeEl.classList.add('search-hit-active');
+
+    if (counter) {
+      counter.innerText = `${currentMatchIdx + 1} / ${searchMatches.length}`;
+    }
+
+    if (shouldScroll) {
+      const sec = activeEl.closest('section[data-page]');
+      if (sec) {
+        const pageNum = sec.getAttribute('data-page');
+        if (isSingleMode) {
+          sections.forEach(s => s.classList.remove('active-single'));
+          sec.classList.add('active-single');
+          pageSelect.value = pageNum;
+          currentIdx = sections.indexOf(sec);
+        } else {
+          pageSelect.value = pageNum;
+          currentIdx = sections.indexOf(sec);
+        }
+      }
+      activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  } else if (counter) {
+    counter.innerText = '';
+  }
+}
+
+function nextMatch() {
+  if (searchMatches.length === 0) return;
+  currentMatchIdx = (currentMatchIdx + 1) % searchMatches.length;
+  updateMatchHighlight(true);
+}
+
+function prevMatch() {
+  if (searchMatches.length === 0) return;
+  currentMatchIdx = (currentMatchIdx - 1 + searchMatches.length) % searchMatches.length;
+  updateMatchHighlight(true);
+}
+
+function handleSearchKey(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (e.shiftKey) {
+      prevMatch();
+    } else {
+      nextMatch();
+    }
+  } else if (e.key === 'Escape') {
+    clearSearch();
+  }
+}
+
+const mobileToggle = document.getElementById('navMobileToggle');
+const centerMenu = document.getElementById('navCenterMenu');
+mobileToggle?.addEventListener('click', () => {
+  const isOpen = centerMenu.classList.toggle('open');
+  mobileToggle.setAttribute('aria-expanded', isOpen);
+  mobileToggle.textContent = isOpen ? '✕' : '☰';
+});
+
+// Assign id="page-X" to all sections for native anchor navigation
+sections.forEach(sec => {
+  const p = sec.getAttribute('data-page');
+  if (p && !sec.id) sec.id = `page-${p}`;
+});
+
+// Auto-navigate to page and search query from URL (e.g., book.html?page=15&q=الصلاة#page-15)
+function initPageFromUrl() {
+  const urlParams = new URLSearchParams(window.location.search);
+  let pageParam = urlParams.get('page');
+
+  // Also check URL hash e.g. #page-5 or #5
+  if (!pageParam && window.location.hash) {
+    const hashMatch = window.location.hash.match(/page-(\d+)|\b(\d+)\b/);
+    if (hashMatch) {
+      pageParam = hashMatch[1] || hashMatch[2];
+    }
+  }
+
+  const queryParam = urlParams.get('q') || urlParams.get('topic') || urlParams.get('search');
+
+  if (pageParam) {
+    const targetSec = document.querySelector(`section[data-page="${pageParam}"], #page-${pageParam}`);
+    if (targetSec) {
+      if (pageSelect) pageSelect.value = pageParam;
+      currentIdx = sections.indexOf(targetSec);
+      if (isSingleMode) {
+        sections.forEach(s => s.classList.remove('active-single'));
+        targetSec.classList.add('active-single');
+      } else {
+        targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        targetSec.classList.add('highlight-page');
+        setTimeout(() => targetSec.classList.remove('highlight-page'), 2500);
+      }
+    }
+  }
+
+  if (queryParam) {
+    const filterInput = document.getElementById('filterInput');
+    if (filterInput) {
+      filterInput.value = queryParam;
+      // Prioritize matches on the target page so search doesn't jump to citations on earlier pages
+      setTimeout(() => filterInBook(pageParam), 150);
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initPageFromUrl);
+} else {
+  initPageFromUrl();
+}
+window.addEventListener('hashchange', initPageFromUrl);

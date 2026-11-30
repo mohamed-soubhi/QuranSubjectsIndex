@@ -1,10 +1,11 @@
-"""Syntax-checks the inline <script> blocks of HTML pages.
+"""Syntax-checks the site's JavaScript: inline <script> blocks and assets/*.js.
 
-Every page keeps its JavaScript inline, so a single stray brace silently breaks
-the whole page (the explorer once rendered nothing because of this). This runs
-each classic script through `node --check` and parses each JSON-LD block.
+A single stray brace silently breaks a whole page (the explorer once rendered
+nothing because of this). This runs each classic inline script and each .js
+file through `node --check` and parses each JSON-LD block.
 
-Usage: python scripts/check_inline_js.py [file.html ...]   (default: all root *.html)
+Usage: python scripts/check_inline_js.py [file.html|file.js ...]
+       (default: all root *.html and assets/*.js)
 Exit code is non-zero if any block fails. Requires Node.js on PATH.
 """
 
@@ -25,8 +26,20 @@ def line_of(html: str, offset: int) -> int:
     return html.count("\n", 0, offset) + 1
 
 
+def check_js_file(path: str, node: str) -> list:
+    """Returns a list of human-readable error strings for one .js file."""
+    result = subprocess.run([node, "--check", path], capture_output=True, text=True, encoding="utf-8")
+    if result.returncode == 0:
+        return []
+    m = re.search(r"\.js:(\d+)", result.stderr)
+    detail = next((l for l in result.stderr.splitlines() if "Error" in l), result.stderr.strip())
+    return [f"{path}:{m.group(1) if m else 1}: {detail}"]
+
+
 def check_file(path: str, node: str) -> list:
     """Returns a list of human-readable error strings for one HTML file."""
+    if path.endswith(".js"):
+        return check_js_file(path, node)
     with open(path, encoding="utf-8") as f:
         html = f.read()
 
@@ -70,7 +83,8 @@ def main(argv: list) -> int:
         print("check_inline_js: Node.js is required (node not found on PATH)", file=sys.stderr)
         return 2
 
-    files = argv or sorted(glob.glob(os.path.join(ROOT, "*.html")))
+    files = argv or (sorted(glob.glob(os.path.join(ROOT, "*.html")))
+                     + sorted(glob.glob(os.path.join(ROOT, "assets", "*.js"))))
     errors = [e for path in files for e in check_file(path, node)]
     for e in errors:
         print(e, file=sys.stderr)

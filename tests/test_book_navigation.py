@@ -21,17 +21,21 @@ def test_book_html_sections_have_page_ids(filename):
 
 
 @pytest.mark.parametrize("filename", ["book.html", "book_en.html"])
-def test_book_html_init_page_from_url_prioritizes_target_page(filename):
-    """book.html and book_en.html must pass pageParam to filterInBook to keep search locked to target page."""
+def test_book_pages_load_shared_scripts(filename):
+    """The book pages' code lives in assets/ (shared by both languages), in dependency order."""
     with open(filename, "r", encoding="utf-8") as f:
         content = f.read()
 
-    assert "filterInBook(pageParam)" in content, (
-        f"{filename} must pass pageParam to filterInBook in initPageFromUrl"
-    )
-    assert "function filterInBook(targetPage = null)" in content, (
-        f"{filename} filterInBook must accept targetPage parameter"
-    )
-    assert "headingMatchIdx" in content, (
-        f"{filename} must check headingMatchIdx on target page"
-    )
+    srcs = [s.get("src") for s in BeautifulSoup(content, "html.parser").find_all("script") if s.get("src")]
+    assert srcs == ["assets/quran-meta.js", "assets/ayah-popover.js", "assets/book.js"]
+    assert "const POPOVER_TEXT" in content, f"{filename} must define its popover strings"
+
+
+def test_book_init_page_from_url_prioritizes_target_page():
+    """initPageFromUrl must pass pageParam to filterInBook to keep search locked to the target page."""
+    with open("assets/book.js", "r", encoding="utf-8") as f:
+        content = f.read()
+
+    assert "filterInBook(pageParam)" in content, "initPageFromUrl must pass pageParam to filterInBook"
+    assert "function filterInBook(targetPage = null)" in content, "filterInBook must accept targetPage parameter"
+    assert "headingMatchIdx" in content, "filterInBook must check headingMatchIdx on target page"

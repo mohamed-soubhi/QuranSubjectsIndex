@@ -12,7 +12,7 @@ repos:
   - repo: local
     hooks:
       - id: check-inline-js
-        name: Syntax-check inline <script> blocks (node --check)
+        name: Syntax-check inline <script> blocks and assets/*.js (node --check)
         entry: python scripts/check_inline_js.py
         language: python
-        files: ^[^/]+\.html$
+        files: ^([^/]+\.html|assets/.+\.js)$

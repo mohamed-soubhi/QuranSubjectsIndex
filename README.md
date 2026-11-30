@@ -89,6 +89,11 @@ QuranTopicsGDB/
 ├── COMPARISON_REPORT.md         # التقرير الفني لنتائج التدقيق المقارن بين النماذج
 ├── build_db.py                  # مشغل بناء قاعدة بيانات SQLite
 ├── export_topics_with_ayahs.py  # مشغل توليد ملف JSON المدمج بنصوص الآيات
+├── assets/                      # شيفرة JavaScript المشتركة بين الصفحات العربية والإنجليزية
+│   ├── quran-meta.js            # أسماء السور وعدد آياتها
+│   ├── ayah-popover.js          # نافذة عرض نص الآية
+│   ├── explorer.js              # مستكشف الموضوعات والبحث (index.html / index_en.html)
+│   └── book.js                  # التنقل والبحث في صفحات الكتاب (book.html / book_en.html)
 ├── data/
 │   ├── quran_topics_with_ayahs.json # ملف البيانات المدمج بنصوص الآيات الكريمة كاملة (17.58 MB)
 │   ├── quran_topics.db          # قاعدة بيانات SQLite الشاملة (16.25 MB) مع FTS5
