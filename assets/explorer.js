@@ -66,7 +66,6 @@ document.querySelectorAll('.nav-center-menu .nav-link').forEach(link => {
 
 // Nav Active Link Scroll Sync via IntersectionObserver
 const navSections = [
-  { id: 'stats-section', link: document.querySelector('.nav-center-menu a[href="#stats-section"]') },
   { id: 'interactive-explorer', link: document.querySelector('.nav-center-menu a[href="#interactive-explorer"]') },
   { id: 'data-docs-section', link: document.querySelector('.nav-center-menu a[href="#data-docs-section"]') },
   { id: 'about-section', link: document.querySelector('.nav-center-menu a[href="#about-section"]') }
