@@ -1,18 +1,26 @@
 # QuranSubjectsIndex (فهرس مواضيع القرآن الكريم)
 
 [![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![Release](https://img.shields.io/badge/Release-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
 [![Coverage](https://img.shields.io/badge/Surahs-114%2F114-blue.svg)](#metrics)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Extraction, structured formatting, multi-model comparative audit, and canonical verification of the comprehensive Quranic Subject Index (*فهرس مواضيع القرآن الكريم*), covering 114 Surahs and 6,236 Ayahs.
 
-[🌐 Arabic README (النسخة العربية الرئيسية)](README.md) • [Arabic Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Book-View Reader (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [Book-View Reader (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [Audit Report (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [Audit Report (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html)
+[🌐 Arabic README (النسخة العربية الرئيسية)](README.md) • [Arabic Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Book-View Reader (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [Book-View Reader (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [Ayah Stats (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [Ayah Stats (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html) • [Audit Report (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [Audit Report (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html)
 
 ---
 
-## Key Features & Highlights (v1.0.6)
+## Key Features & Highlights (v2.0.0)
 
+- **Ayah-Level Topic Tags & Statistical Engine (`data/quran_ayah_statistics.json`, `export_ayah_statistics.py`):**
+  - Maps all **5,534** indexed Ayahs (**88.74%** of all 6,236 canonical Ayahs) to their disambiguated topic tags across **18,521** mappings and **1,126** citing topics.
+  - Ranks the highest-tagged Ayahs (led by **Al-Baqarah 2:177** with **23 topic tags** across 9 Major Topics, and **Al-Ma'idah 5:48** with **19 tags** spanning **11 Major Topics**), computes continuous tag-count distributions, and summarizes all 114 Surahs.
+  - Exposes the deduplicating SQLite view `v_ayah_topic_stats` and Python helpers `get_top_tagged_ayahs()` / `get_ayah_tag_summary()` in `src/db.py`.
+- **Interactive Ayah Statistics Dashboard (`stats.html` / `stats_en.html`):**
+  - Bilingual (Arabic RTL & English LTR) dashboard featuring KPI cards, an interactive tag-count distribution bar chart, Major Topic density bars, a searchable/sortable Ayah tag explorer with direct Book Replica links, and a sortable 114-Surah coverage table.
+- **Hover Topic Tags in Book View & Explorer (`assets/ayah-popover.js`, `assets/topic-labels.js`):**
+  - Hovering, clicking, or keyboard-activating any Ayah citation in `book.html` / `book_en.html` or `index.html` / `index_en.html` displays the Ayah's RasmUthmani text together with clickable topic tag chips, highlights the current topic (`data-tid`), and navigates in-place across Book View pages without reloading.
 - **Complete Ayah Text Integration (`quran_topics_with_ayahs.json`):** 17.54 MB JSON dataset with the full canonical Quranic text (Rasm Uthmani, Hafs 'an 'Asim) embedded into every topic and citation. <!-- terminology: ignore (public prose) -->
 - **Relational SQLite Database (`data/quran_topics.db`):** 16.25 MB database featuring:
   - `topic_ayahs` table (18,521 topic-to-ayah mappings).
@@ -32,7 +40,7 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 - **100% Surah Coverage & 99.991% Canonical Validity:** Verified against the standard Kufic Hafs 'an 'Asim count (6,236 Ayahs).
 - **Physical Misprints Documented:** Identified printing errors in the physical source book (e.g. PDF Page 25 / Printed Page 24 Surah 77:78 misprint under topic "أهواله").
 - **Root Configuration & SEO Optimization:** Full `sitemap.xml`, `robots.txt`, `.nojekyll`, `404.html`, `favicon.svg`, `site.webmanifest`, Open Graph, Twitter Cards, Geo-SEO, and Schema.org `Dataset` indexing for Google Dataset Search.
-- **29 Automated Tests:** Complete test suite passing with `pytest`.
+- **152 Automated Tests:** Complete test suite passing with `pytest` (database, Ayah statistics, Python/JS label parity, book generator, and Playwright browser smoke tests).
 
 ---
 
@@ -42,9 +50,11 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 | :--- | :--- |
 | **[`BOOK_27464_1.pdf`](BOOK_27464_1.pdf)** | Original scanned physical book source document (15 MB). |
 | **[`index.html`](index.html)** / **[`index_en.html`](index_en.html)** | Interactive web portal (Arabic & English) with regex search, filters, and stat cards. |
-| **[`book.html`](book.html)** / **[`book_en.html`](book_en.html)** | Interactive reader (Arabic & English) with on-demand Ayah popovers and page jumps. |
-| **[`assets/`](assets)** | JavaScript shared by the Arabic and English pages (`explorer.js`, `book.js`, `ayah-popover.js`, `quran-meta.js`); each page keeps only its language strings inline. |
+| **[`book.html`](book.html)** / **[`book_en.html`](book_en.html)** | Interactive reader (Arabic & English) with on-demand Ayah popovers, topic tag chips, and in-place page/topic jumps. |
+| **[`stats.html`](stats.html)** / **[`stats_en.html`](stats_en.html)** | Interactive Ayah Topic Statistics Dashboard (Arabic & English) with rankings, distributions, and 114-Surah coverage table. |
+| **[`assets/`](assets)** | JavaScript shared by the Arabic and English pages (`explorer.js`, `book.js`, `stats.js`, `ayah-popover.js`, `topic-labels.js`, `quran-meta.js`); each page keeps only its language strings inline. |
 | **[`report.html`](report.html)** / **[`report_en.html`](report_en.html)** | Multi-model extraction and comparative audit report (Arabic & English). |
+| **[`data/quran_ayah_statistics.json`](data/quran_ayah_statistics.json)** | Normalized Ayah-level topic tags and statistical summaries across all 6,236 Ayahs (~622 KB). |
 | **[`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json)** | Complete JSON dataset with authentic embedded Ayah texts (17.54 MB). |
 | **[`data/quran_topics.db`](data/quran_topics.db)** | Complete SQLite database with FTS5 search, relational foreign keys, views, and 18,521 topic-ayah records (16.25 MB). |
 | **[`data/quran_topics.json`](data/quran_topics.json)** | Golden structured JSON dataset conforming to Marqoom data standards. |

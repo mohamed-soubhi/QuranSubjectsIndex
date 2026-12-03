@@ -16,6 +16,7 @@ import sys
 from src.arabic import normalize_arabic, rasm_uthmani_search_text
 from src.quran_metadata import SURAHS
 from export_topics_with_ayahs import generate_topics_with_ayahs
+from export_ayah_statistics import generate_ayah_statistics
 
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quran_topics.db")
 TOPICS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quran_topics.json")
@@ -184,6 +185,25 @@ def build_database(db_path: str = DB_PATH) -> None:
                ta.ayah_number, ta.text_rasmUthmani, ta.topic_title, ta.level, ta.page_number,
                ta.parent_major, ta.parent_section, ta.is_range, ta.range_start, ta.range_end
         FROM topic_ayahs ta;
+
+        CREATE VIEW v_ayah_topic_stats AS
+        WITH tagged AS (
+            SELECT topic_id, surah_number, ayah_number,
+                   MAX(parent_major) AS parent_major,
+                   MIN(is_range) AS is_range
+            FROM topic_ayahs
+            GROUP BY topic_id, surah_number, ayah_number
+        )
+        SELECT a.surah_number, s.name_ar AS surah_name_ar, s.name_en AS surah_name_en,
+               a.ayah_number, a.text_rasmUthmani,
+               COUNT(t.topic_id) AS tag_count,
+               COUNT(DISTINCT NULLIF(t.parent_major, '')) AS major_topic_count,
+               COALESCE(SUM(CASE WHEN t.is_range = 0 THEN 1 ELSE 0 END), 0) AS single_tag_count,
+               COALESCE(SUM(CASE WHEN t.is_range = 1 THEN 1 ELSE 0 END), 0) AS range_tag_count
+        FROM ayahs a
+        JOIN surahs s ON s.surah_number = a.surah_number
+        LEFT JOIN tagged t ON t.surah_number = a.surah_number AND t.ayah_number = a.ayah_number
+        GROUP BY a.surah_number, a.ayah_number;
     """)
 
     # 2. Populate Surahs
@@ -334,6 +354,10 @@ def build_database(db_path: str = DB_PATH) -> None:
     # Synchronize and export the rich JSON with embedded Ayahs
     print("\nEnsuring data/quran_topics_with_ayahs.json is up to date...")
     generate_topics_with_ayahs()
+
+    # Synchronize and export Ayah-level topic statistics JSON
+    print("\nEnsuring data/quran_ayah_statistics.json is up to date...")
+    generate_ayah_statistics()
 
 
 if __name__ == "__main__":

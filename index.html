@@ -1153,8 +1153,8 @@
     .ayah-popover {
       position: absolute;
       z-index: 2000;
-      width: 380px;
-      max-width: 90vw;
+      width: 420px;
+      max-width: 92vw;
       background: #fffdfa;
       border: 1.5px solid var(--primary);
       border-radius: 12px;
@@ -1196,7 +1196,7 @@
     }
     .popover-body {
       padding: 14px 18px;
-      max-height: 280px;
+      max-height: 380px;
       overflow-y: auto;
       font-size: 1.25rem;
       line-height: 2;
@@ -1221,6 +1221,101 @@
       font-family: var(--font-ui);
       margin-top: 8px;
       line-height: 1.5;
+    }
+    .popover-tags-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-family: var(--font-ui);
+      direction: rtl;
+      text-align: right;
+    }
+    .popover-tags-inline {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dotted #e2e8f0;
+    }
+    .popover-tags-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+    .popover-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .popover-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 9999px;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: var(--font-ui);
+      line-height: 1.5;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .popover-tag-chip:hover {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .popover-tag-current {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fb923c;
+      font-weight: 800;
+    }
+    .popover-tag-current:hover {
+      background: #ea580c;
+      color: #ffffff;
+      border-color: #ea580c;
+    }
+    .popover-tag-compact {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+    }
+    .popover-tag-hidden {
+      display: none !important;
+    }
+    .popover-tag-more {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 2px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-ui);
+      cursor: pointer;
+    }
+    .popover-tag-more:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .popover-stats-footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+      text-align: left;
+      font-family: var(--font-ui);
+    }
+    .popover-stats-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f766e;
+      text-decoration: none;
+    }
+    .popover-stats-link:hover {
+      color: #ea580c;
+      text-decoration: underline;
     }
 
     /* Responsive adjustments */
@@ -1330,6 +1425,7 @@
       <nav class="nav-center-menu" id="navCenterMenu" aria-label="أقسام الموقع">
         <a href="#stats-section" class="nav-link">الإحصائيات</a>
         <a href="#interactive-explorer" class="nav-link">المستعرض التفاعلي</a>
+        <a href="stats.html" class="nav-link">إحصائيات الآيات</a>
         <a href="#data-docs-section" class="nav-link">البيانات والتوثيق</a>
         <a href="#about-section" class="nav-link">حول المشروع</a>
       </nav>
@@ -1481,6 +1577,8 @@
           <span>📁 ملفات البيانات والتوثيق:</span>
         </div>
         <div class="data-docs-links">
+          <a href="stats.html" class="doc-link-pill">📈 لوحة إحصائيات الآيات (HTML)</a>
+          <a href="data/quran_ayah_statistics.json" class="doc-link-pill" download>🏷️ تحميل JSON (وسوم وإحصائيات الآيات)</a>
           <a href="report.html" class="doc-link-pill">📊 تقرير التدقيق المقارن (HTML)</a>
           <a href="BOOK_27464_1.pdf" class="doc-link-pill" download>📥 تحميل الكتاب الأصلي (PDF)</a>
           <a href="data/quran_topics.json" class="doc-link-pill" download>💾 تحميل JSON (المعياري)</a>
@@ -1562,6 +1660,14 @@
       notFound: 'لم يتم العثور على نص الآية في قاعدة البيانات.',
       offsetX: -100,
       preloadDelay: 400,
+      preloadStats: false,
+      bookPage: 'book.html',
+      statsPage: 'stats.html',
+      isEnglish: false,
+      tagsHeading: (n) => `المواضيع المرتبطة (${n})`,
+      moreTags: (n) => `+${n} أخرى`,
+      viewInStats: 'عرض في إحصائيات الآيات ←',
+      getAyahTags: (s, a, el) => (typeof getExplorerAyahTags === 'function' ? getExplorerAyahTags(s, a, el) : Promise.resolve(null)),
     };
 
     const EXPLORER_TEXT = {
@@ -1602,6 +1708,7 @@
     };
   </script>
   <script src="assets/quran-meta.js"></script>
+  <script src="assets/topic-labels.js"></script>
   <script src="assets/ayah-popover.js"></script>
   <script src="assets/explorer.js"></script>
 

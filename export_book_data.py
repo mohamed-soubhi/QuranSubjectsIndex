@@ -12,6 +12,7 @@ import json
 import os
 import re
 import urllib.request
+from src.arabic import normalize_arabic
 from src.quran_metadata import SURAHS
 from src.quran_text import strip_basmalah_prefix
 
@@ -388,8 +389,90 @@ def build_book_json_and_html():
     sections_ar = page_anchor.sub(r'<section id="page-\1" data-page="\1"', sections_ar)
     sections_en = page_anchor.sub(r'<section id="page-\1" data-page="\1"', sections_en)
 
+    # Annotate every topic heading with data-tid="<1-based topic id>" from data/quran_topics.json
+    sections_ar, unmatched_ar = annotate_topic_headings(sections_ar)
+    sections_en, unmatched_en = annotate_topic_headings(sections_en)
+    if unmatched_ar:
+        print(f"Warning: {len(unmatched_ar)} unmatched citing topics in book.html: {unmatched_ar[:5]}")
+    if unmatched_en:
+        print(f"Warning: {len(unmatched_en)} unmatched citing topics in book_en.html: {unmatched_en[:5]}")
+
     splice_book_page("book.html", sections_ar, options_html_ar)
     splice_book_page("book_en.html", sections_en, options_html_en)
+
+
+_HEADING_RE = re.compile(
+    r'<(h3)([^>]*)>(.*?)</h3\s*>|<(div)([^>]*class=["\'](?:title|section|sub)[^"\']*["\'][^>]*)>(.*?)</div\s*>',
+    re.DOTALL,
+)
+_SECTION_RE = re.compile(r'(<section[^>]*data-page="(\d+)"[^>]*>)(.*?)(</section>)', re.DOTALL)
+_HTML_TAG_RE = re.compile(r'<[^>]+>')
+_HEADING_PUNCT_RE = re.compile(r'[:：،,\-\(\)ـ]+')
+
+
+def _norm_heading_for_match(text):
+    text = _HTML_TAG_RE.sub(' ', text or '')
+    text = _HEADING_PUNCT_RE.sub(' ', text)
+    return normalize_arabic(text)
+
+
+def annotate_topic_headings(sections_html, topics_path="data/quran_topics.json"):
+    """Adds data-tid="<topic id>" to every matched topic heading per page."""
+    with open(topics_path, "r", encoding="utf-8") as f:
+        raw_topics = json.load(f).get("topics", [])
+
+    by_page = {}
+    for tid, topic in enumerate(raw_topics, 1):
+        by_page.setdefault(topic.get("page_number"), []).append((tid, topic))
+
+    unmatched_citing = []
+
+    def process_section(sec_match):
+        open_tag, page_str, body, close_tag = sec_match.groups()
+        page_num = int(page_str)
+        page_topics = by_page.get(page_num, [])
+
+        matches = list(_HEADING_RE.finditer(body))
+        headings_norm = [
+            _norm_heading_for_match(m.group(3) if m.group(1) else m.group(6))
+            for m in matches
+        ]
+
+        # Match page topics sequentially against page headings
+        assigned_tid = {}
+        h_idx = 0
+        for tid, topic in page_topics:
+            tn = _norm_heading_for_match(topic.get("title", ""))
+            found = -1
+            for k in range(h_idx, len(headings_norm)):
+                if headings_norm[k] == tn:
+                    found = k
+                    break
+            if found != -1:
+                assigned_tid[found] = tid
+                h_idx = found + 1
+            elif topic.get("references"):
+                unmatched_citing.append((page_num, tid, topic.get("title", "")))
+
+        # Rebuild section body with data-tid inserted on matched headings
+        out = []
+        cursor = 0
+        for idx, m in enumerate(matches):
+            out.append(body[cursor:m.start()])
+            tid = assigned_tid.get(idx)
+            if tid is not None:
+                if m.group(1):
+                    out.append(f'<h3 data-tid="{tid}"{m.group(2)}>{m.group(3)}</h3>')
+                else:
+                    out.append(f'<div data-tid="{tid}"{m.group(5)}>{m.group(6)}</div>')
+            else:
+                out.append(m.group(0))
+            cursor = m.end()
+        out.append(body[cursor:])
+        return open_tag + "".join(out) + close_tag
+
+    annotated_html = _SECTION_RE.sub(process_section, sections_html)
+    return annotated_html, unmatched_citing
 
 
 # The generated regions of book.html / book_en.html. Everything else in those

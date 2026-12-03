@@ -1,0 +1,192 @@
+"""Tests for data/quran_ayah_statistics.json, v_ayah_topic_stats, Topic ID Contract,
+label uniqueness, and Python/JS label parity."""
+
+import json
+import os
+import shutil
+import subprocess
+
+import pytest
+
+from src.db import get_ayah_tag_summary, get_connection, get_top_tagged_ayahs
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATS_JSON_PATH = os.path.join(ROOT, "data", "quran_ayah_statistics.json")
+TOPICS_JSON_PATH = os.path.join(ROOT, "data", "quran_topics.json")
+
+
+@pytest.fixture(scope="module")
+def stats_data():
+    assert os.path.exists(STATS_JSON_PATH), "data/quran_ayah_statistics.json must exist."
+    with open(STATS_JSON_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_stats_json_schema_and_summary(stats_data):
+    assert stats_data["schema"] == "quranic-ayah-statistics-v1"
+    assert stats_data["riwayah"] == "hafs_an_asim"
+    assert stats_data["metadata"]["kufi_total_ayahs"] == 6236
+    assert stats_data["metadata"]["total_surahs"] == 114
+    assert stats_data["metadata"]["version"] == "2.0.0"
+
+    s = stats_data["summary"]
+    assert s["total_ayahs"] == 6236
+    assert s["tagged_ayahs"] == 5534
+    assert s["untagged_ayahs"] == 702
+    assert s["tagged_ayahs"] + s["untagged_ayahs"] == s["total_ayahs"]
+    assert s["total_tag_mappings"] == 18521
+    assert s["single_citation_mappings"] + s["range_citation_mappings"] == s["total_tag_mappings"]
+    assert s["total_unique_topics_citing_ayahs"] == 1126
+    assert s["max_tags_on_single_ayah"] == 23
+    assert s["max_major_topics_on_single_ayah"] == 11
+
+    assert stats_data["top_ayahs"][0]["key"] == "2:177"
+    assert stats_data["top_ayahs"][0]["tag_count"] == 23
+    assert stats_data["top_ayahs"][0]["major_topic_count"] == 9
+
+    assert stats_data["top_cross_major_ayahs"][0]["key"] == "5:48"
+    assert stats_data["top_cross_major_ayahs"][0]["major_topic_count"] == 11
+    assert stats_data["top_cross_major_ayahs"][0]["tag_count"] == 19
+
+
+def test_distribution_continuous_and_sums_to_kufi_total(stats_data):
+    dist = stats_data["distribution"]
+    max_tags = stats_data["summary"]["max_tags_on_single_ayah"]
+    assert [d["tag_count"] for d in dist] == list(range(0, max_tags + 1))
+    assert sum(d["ayah_count"] for d in dist) == 6236
+    assert dist[0]["ayah_count"] == stats_data["summary"]["untagged_ayahs"]
+
+
+def test_surah_stats_cover_all_114_surahs(stats_data):
+    surahs = stats_data["surah_stats"]
+    assert len(surahs) == 114
+    assert [s["surah_number"] for s in surahs] == list(range(1, 115))
+    assert sum(s["total_ayahs"] for s in surahs) == 6236
+    assert sum(s["tagged_ayahs"] for s in surahs) == stats_data["summary"]["tagged_ayahs"]
+    assert sum(s["total_tags"] for s in surahs) == stats_data["summary"]["total_tag_mappings"]
+
+
+def test_per_ayah_invariant_and_no_duplicate_db_triples(stats_data):
+    for key, rec in stats_data["ayahs"].items():
+        assert rec["s"] + rec["r"] == len(rec["t"]), f"s + r != len(t) for {key}"
+        assert len(rec["t"]) == len(set(rec["t"])), f"Duplicate topic IDs for {key}"
+
+    conn = get_connection()
+    try:
+        dups = conn.execute("""
+            SELECT COUNT(*) FROM (
+                SELECT topic_id, surah_number, ayah_number
+                FROM topic_ayahs
+                GROUP BY topic_id, surah_number, ayah_number
+                HAVING COUNT(*) > 1
+            )
+        """).fetchone()[0]
+        assert dups == 0, f"Expected 0 duplicate (topic_id, surah, ayah) triples, found {dups}"
+    finally:
+        conn.close()
+
+
+def test_stats_json_matches_sqlite_view_and_db_helpers(stats_data):
+    # Summary helper must match JSON summary identically
+    assert get_ayah_tag_summary() == stats_data["summary"]
+
+    # Top tagged Ayahs helper
+    top10 = get_top_tagged_ayahs(limit=10)
+    assert len(top10) == 10
+    assert top10[0]["surah_number"] == 2 and top10[0]["ayah_number"] == 177
+    assert top10[0]["tag_count"] == 23
+
+    top_baqarah = get_top_tagged_ayahs(limit=5, surah_number=2)
+    assert all(r["surah_number"] == 2 for r in top_baqarah)
+    assert top_baqarah[0]["ayah_number"] == 177
+
+    # Per-Ayah exact parity with v_ayah_topic_stats
+    conn = get_connection()
+    try:
+        rows = conn.execute("""
+            SELECT surah_number, ayah_number, tag_count, major_topic_count,
+                   single_tag_count, range_tag_count
+            FROM v_ayah_topic_stats
+        """).fetchall()
+    finally:
+        conn.close()
+
+    assert len(rows) == 6236
+    ayahs = stats_data["ayahs"]
+    for r in rows:
+        key = f"{r['surah_number']}:{r['ayah_number']}"
+        if r["tag_count"] == 0:
+            assert key not in ayahs
+        else:
+            rec = ayahs[key]
+            assert len(rec["t"]) == r["tag_count"], f"tag_count mismatch for {key}"
+            assert rec["m"] == r["major_topic_count"], f"major_topic_count mismatch for {key}"
+            assert rec["s"] == r["single_tag_count"], f"single_tag_count mismatch for {key}"
+            assert rec["r"] == r["range_tag_count"], f"range_tag_count mismatch for {key}"
+
+
+def test_topic_id_contract_across_json_db_and_stats(stats_data):
+    with open(TOPICS_JSON_PATH, "r", encoding="utf-8") as f:
+        raw_topics = json.load(f)["topics"]
+
+    conn = get_connection()
+    try:
+        db_topics = {row["id"]: row["title"] for row in conn.execute("SELECT id, title FROM topics")}
+    finally:
+        conn.close()
+
+    assert len(db_topics) == len(raw_topics)
+    for tid, raw in enumerate(raw_topics, 1):
+        assert db_topics[tid] == raw["title"].strip(), f"DB title mismatch for topic {tid}"
+
+    for tid_str, topic in stats_data["topics"].items():
+        tid = int(tid_str)
+        assert topic["id"] == tid
+        assert topic["title"] == db_topics[tid]
+        assert topic["title"] == raw_topics[tid - 1]["title"].strip()
+
+
+def test_all_topic_labels_unique_and_well_formed(stats_data):
+    labels = []
+    for topic in stats_data["topics"].values():
+        lbl = topic["label"]
+        assert lbl, f"Empty label for topic {topic['id']}"
+        assert not lbl.startswith("›"), f"Empty context prefix in label: {lbl!r}"
+        parts = [p.strip() for p in lbl.split("›")]
+        assert all(parts), f"Blank segment in label: {lbl!r}"
+        if len(parts) == 2:
+            assert parts[0] != parts[1], f"Doubled segment in label: {lbl!r}"
+        labels.append(lbl)
+
+    assert len(labels) == len(set(labels)), "Duplicate labels found in stats_data['topics']"
+
+
+def test_js_topic_labels_parity_with_python_exporter(stats_data):
+    """Runs assets/topic-labels.js through Node and asserts exact parity with export_ayah_statistics.py."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node.js not installed")
+
+    script = r"""
+const fs = require('fs');
+const path = require('path');
+const TopicLabels = require(path.resolve('assets/topic-labels.js'));
+const metaSrc = fs.readFileSync(path.resolve('assets/quran-meta.js'), 'utf8');
+const maxAyahs = new Function(metaSrc + '; return SURAH_MAX_AYAHS;')();
+const rawTopics = JSON.parse(fs.readFileSync(path.resolve('data/quran_topics.json'), 'utf8')).topics;
+const idx = TopicLabels.buildAyahTagIndex(rawTopics, maxAyahs);
+process.stdout.write(JSON.stringify(idx));
+"""
+    res = subprocess.run([node, "-e", script], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    assert res.returncode == 0, res.stderr
+
+    js_idx = json.loads(res.stdout)
+    assert set(js_idx["topics"].keys()) == set(stats_data["topics"].keys())
+    for tid_str, py_topic in stats_data["topics"].items():
+        js_topic = js_idx["topics"][tid_str]
+        assert js_topic["label"] == py_topic["label"], f"Label mismatch for topic {tid_str}"
+        assert js_topic["display_title"] == py_topic["display_title"], f"display_title mismatch for topic {tid_str}"
+
+    assert set(js_idx["ayahs"].keys()) == set(stats_data["ayahs"].keys())
+    for key, py_rec in stats_data["ayahs"].items():
+        assert js_idx["ayahs"][key] == py_rec["t"], f"Topic ID list mismatch for Ayah {key}"

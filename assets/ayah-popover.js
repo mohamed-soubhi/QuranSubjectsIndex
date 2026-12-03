@@ -1,19 +1,35 @@
-// Ayah text popover shared by the explorer and book pages.
+// Ayah text & topic-tags popover shared by the explorer, book, and stats pages.
 //
-// Needs assets/quran-meta.js and a page config loaded first:
+// Needs assets/quran-meta.js (and assets/topic-labels.js when tags are enabled)
+// plus a page config loaded first:
 //   const POPOVER_TEXT = {
 //     title(surah, from, to), erratum(surah, from, maxAyah),   // -> string
 //     loading, needsServer, notFound,                          // strings
 //     offsetX,          // horizontal offset of the popover from the reference (px)
 //     preloadDelay,     // ms after window load before fetching the Ayah texts
+//     // Optional tag-display hooks:
+//     getAyahTags(surah, ayah, el),  // -> Promise<{topics, currentTid?} | null>
+//     onTagClick(topic),             // optional in-place handler (e.g. book.js)
+//     preloadStats,                  // boolean: lazily fetch data/quran_ayah_statistics.json
+//     bookPage,                      // 'book.html' or 'book_en.html'
+//     statsPage,                     // 'stats.html' or 'stats_en.html'
+//     tagsHeading(count),            // e.g. n => `المواضيع المرتبطة (${n})`
+//     moreTags(count),               // e.g. n => `+${n} أخرى`
+//     viewInStats,                   // e.g. 'عرض في الإحصائيات ←'
+//     isEnglish,                     // boolean for tooltip formatting
 //   };
-// Exposes loadQuranText(), showAyahPopover(el) and hidePopover() globally
-// (hidePopover is used by the close button's onclick).
+// Exposes loadQuranText(), loadAyahStats(), showAyahPopover(el) and hidePopover()
+// globally (hidePopover is used by the close button's onclick).
 
 let quranCache = null;
 let quranPromise = null;
+let ayahStatsCache = null;
+let ayahStatsPromise = null;
 let hoverTimeout = null;
 let activeRef = null;
+
+const SINGLE_VISIBLE_TAGS = 8;
+const RANGE_VISIBLE_TAGS = 4;
 
 function loadQuranText() {
   if (quranCache) return Promise.resolve(quranCache);
@@ -35,9 +51,114 @@ function loadQuranText() {
   return quranPromise;
 }
 
+function loadAyahStats() {
+  if (ayahStatsCache) return Promise.resolve(ayahStatsCache);
+  if (ayahStatsPromise) return ayahStatsPromise;
+  ayahStatsPromise = fetch('data/quran_ayah_statistics.json')
+    .then(resp => {
+      if (!resp.ok) throw new Error('Network error: ' + resp.status);
+      return resp.json();
+    })
+    .then(data => {
+      ayahStatsCache = data;
+      return ayahStatsCache;
+    })
+    .catch(err => {
+      console.warn('Could not load data/quran_ayah_statistics.json directly.', err);
+      ayahStatsPromise = null;
+      return null;
+    });
+  return ayahStatsPromise;
+}
+
 window.addEventListener('load', () => {
-  setTimeout(loadQuranText, POPOVER_TEXT.preloadDelay);
+  setTimeout(() => {
+    const p = loadQuranText();
+    if (typeof POPOVER_TEXT !== 'undefined' && POPOVER_TEXT.preloadStats) {
+      p.finally(() => loadAyahStats());
+    }
+  }, POPOVER_TEXT.preloadDelay);
 });
+
+function escapePopoverHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function positionPopover(popover, el) {
+  const rect = el.getBoundingClientRect();
+  const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
+  const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+  const margin = 16;
+
+  // Measure actual rendered dimensions
+  const popWidth = popover.offsetWidth || 380;
+  const popHeight = popover.offsetHeight || 160;
+
+  let left = rect.left + scrollX + (POPOVER_TEXT.offsetX || 0);
+  const maxLeft = Math.max(margin, scrollX + window.innerWidth - popWidth - margin);
+  if (left < scrollX + margin) left = scrollX + margin;
+  if (left > maxLeft) left = maxLeft;
+
+  // Prefer below the reference; flip above if overflowing the bottom of viewport
+  const spaceBelow = window.innerHeight - rect.bottom - 12;
+  const spaceAbove = rect.top - 72; // leave clearance below fixed 64px global nav
+  let top = rect.bottom + scrollY + 8;
+  if (spaceBelow < popHeight && spaceAbove > spaceBelow) {
+    top = Math.max(scrollY + 72, rect.top + scrollY - popHeight - 8);
+  }
+
+  popover.style.top = top + 'px';
+  popover.style.left = left + 'px';
+}
+
+function buildTagChipsHtml(topics, currentTid, maxVisible, compact) {
+  if (!Array.isArray(topics) || topics.length === 0) return '';
+  const hasLabelsApi = typeof TopicLabels !== 'undefined';
+  const isEn = Boolean(POPOVER_TEXT.isEnglish);
+  const bookPage = POPOVER_TEXT.bookPage || (isEn ? 'book_en.html' : 'book.html');
+  const useInPlace = typeof POPOVER_TEXT.onTagClick === 'function';
+
+  const chips = topics.map((topic, idx) => {
+    const text = hasLabelsApi
+      ? TopicLabels.getChipDisplayText(topic, topics)
+      : (topic.display_title || topic.title || '');
+    const tip = hasLabelsApi
+      ? TopicLabels.formatTopicTooltip(topic, isEn)
+      : (topic.label || topic.title || '');
+    const isCurrent = currentTid != null && Number(topic.id) === Number(currentTid);
+    const hiddenClass = idx >= maxVisible ? ' popover-tag-hidden' : '';
+    const currentClass = isCurrent ? ' popover-tag-current' : '';
+    const compactClass = compact ? ' popover-tag-compact' : '';
+    const page = topic.page || '';
+    const href = `${bookPage}?page=${page}&tid=${topic.id}#page-${page}`;
+
+    if (useInPlace) {
+      return `<button type="button" class="popover-tag-chip${currentClass}${compactClass}${hiddenClass}" data-tag-tid="${topic.id}" data-tag-page="${page}" title="${escapePopoverHtml(tip)}">${escapePopoverHtml(text)}</button>`;
+    }
+    return `<a href="${href}" class="popover-tag-chip${currentClass}${compactClass}${hiddenClass}" data-tag-tid="${topic.id}" data-tag-page="${page}" title="${escapePopoverHtml(tip)}">${escapePopoverHtml(text)}</a>`;
+  });
+
+  const overflow = topics.length - maxVisible;
+  if (overflow > 0) {
+    const moreText = typeof POPOVER_TEXT.moreTags === 'function'
+      ? POPOVER_TEXT.moreTags(overflow)
+      : `+${overflow}`;
+    chips.push(`<button type="button" class="popover-tag-more" data-expand-tags="1">${escapePopoverHtml(moreText)}</button>`);
+  }
+
+  return `<div class="popover-tags-list">${chips.join('')}</div>`;
+}
+
+function buildStatsFooterHtml(surah, ayah) {
+  if (!POPOVER_TEXT.statsPage || !POPOVER_TEXT.viewInStats) return '';
+  const href = `${POPOVER_TEXT.statsPage}?ayah=${surah}:${ayah}`;
+  return `<div class="popover-stats-footer"><a href="${href}" class="popover-stats-link">${escapePopoverHtml(POPOVER_TEXT.viewInStats)}</a></div>`;
+}
 
 function hidePopover() {
   const popover = document.getElementById('ayahPopover');
@@ -49,6 +170,9 @@ function hidePopover() {
 }
 
 async function showAyahPopover(el) {
+  if (activeRef && activeRef !== el) {
+    activeRef.classList.remove('active-ayah');
+  }
   activeRef = el;
   el.classList.add('active-ayah');
 
@@ -65,22 +189,11 @@ async function showAyahPopover(el) {
   popoverTitle.innerText = POPOVER_TEXT.title(s, from, to);
   popoverBody.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 1rem; padding: 10px;">${POPOVER_TEXT.loading}</div>`;
 
-  const rect = el.getBoundingClientRect();
-  const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
-  const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-
-  const top = rect.bottom + scrollY + 8;
-  let left = rect.left + scrollX + POPOVER_TEXT.offsetX;
-
-  // Keep the popover on screen
-  if (left < 16) left = 16;
-  if (left + 390 > window.innerWidth) left = Math.max(16, window.innerWidth - 410);
-
-  popover.style.top = top + 'px';
-  popover.style.left = left + 'px';
   popover.style.display = 'block';
+  positionPopover(popover, el);
 
   const cache = await loadQuranText();
+  if (activeRef !== el) return; // Stale-response guard
 
   // Citations past the end of the Surah are documented misprints in the
   // printed book (e.g. 77:78 on PDF page 25 / printed page 24)
@@ -91,29 +204,87 @@ async function showAyahPopover(el) {
 
   if (!cache) {
     popoverBody.innerHTML = alertMsg || `<div style="color: #b91c1c; font-size: 0.95rem;">${POPOVER_TEXT.needsServer}</div>`;
+    positionPopover(popover, el);
     return;
   }
 
-  let contentHtml = '';
+  const validAyahs = [];
   for (let a = from; a <= to; a++) {
     if (a > maxA && maxA > 0) continue;
     const text = cache[`${s}:${a}`] || '';
-    if (text) {
-      contentHtml += `
-        <div class="popover-ayah-item">
-          <span class="popover-ayah-badge">﴿${a}﴾</span>
-          ${text}
-        </div>
-      `;
-    }
+    if (text) validAyahs.push({ num: a, text });
   }
+
+  const isSingle = validAyahs.length === 1;
+  let contentHtml = validAyahs.map(item => `
+    <div class="popover-ayah-item" data-ayah-key="${s}:${item.num}">
+      <span class="popover-ayah-badge">﴿${item.num}﴾</span>
+      ${item.text}
+      ${!isSingle ? '<div class="popover-range-tags-slot"></div>' : ''}
+    </div>
+  `).join('');
   contentHtml += alertMsg;
+  if (isSingle) {
+    contentHtml += '<div class="popover-single-tags-slot"></div>';
+  }
 
   popoverBody.innerHTML = contentHtml || `<div style="color: #64748b;">${POPOVER_TEXT.notFound}</div>`;
+  positionPopover(popover, el);
+
+  // Resolve and render related topic tags if the page provides a tag provider
+  if (typeof POPOVER_TEXT.getAyahTags !== 'function' || validAyahs.length === 0) {
+    return;
+  }
+
+  if (isSingle) {
+    const aNum = validAyahs[0].num;
+    const tagData = await POPOVER_TEXT.getAyahTags(s, aNum, el);
+    if (activeRef !== el) return; // Stale-response guard
+    if (tagData && Array.isArray(tagData.topics) && tagData.topics.length > 0) {
+      const slot = popoverBody.querySelector('.popover-single-tags-slot');
+      if (slot) {
+        const heading = typeof POPOVER_TEXT.tagsHeading === 'function'
+          ? POPOVER_TEXT.tagsHeading(tagData.topics.length)
+          : `🏷️ (${tagData.topics.length})`;
+        slot.innerHTML = `
+          <div class="popover-tags-section">
+            <div class="popover-tags-header">🏷️ ${escapePopoverHtml(heading)}</div>
+            ${buildTagChipsHtml(tagData.topics, tagData.currentTid, SINGLE_VISIBLE_TAGS, false)}
+            ${buildStatsFooterHtml(s, aNum)}
+          </div>
+        `;
+        positionPopover(popover, el);
+      }
+    }
+  } else {
+    const tagResults = await Promise.all(
+      validAyahs.map(item => POPOVER_TEXT.getAyahTags(s, item.num, el))
+    );
+    if (activeRef !== el) return; // Stale-response guard
+
+    let renderedAny = false;
+    validAyahs.forEach((item, idx) => {
+      const tagData = tagResults[idx];
+      if (!tagData || !Array.isArray(tagData.topics) || tagData.topics.length === 0) return;
+      const itemEl = popoverBody.querySelector(`.popover-ayah-item[data-ayah-key="${s}:${item.num}"] .popover-range-tags-slot`);
+      if (!itemEl) return;
+      renderedAny = true;
+      itemEl.innerHTML = `
+        <div class="popover-tags-section popover-tags-inline">
+          ${buildTagChipsHtml(tagData.topics, tagData.currentTid, RANGE_VISIBLE_TAGS, true)}
+        </div>
+      `;
+    });
+    if (renderedAny) {
+      const footerHtml = buildStatsFooterHtml(s, validAyahs[0].num);
+      if (footerHtml) popoverBody.insertAdjacentHTML('beforeend', footerHtml);
+      positionPopover(popover, el);
+    }
+  }
 }
 
 // One set of delegated listeners serves every .a-ref on the page,
-// including references rendered later (explorer results).
+// including references rendered later (explorer & stats results).
 document.addEventListener('mouseover', (e) => {
   const el = e.target.closest && e.target.closest('.a-ref');
   if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
@@ -127,6 +298,31 @@ document.addEventListener('mouseout', (e) => {
 });
 
 document.addEventListener('click', (e) => {
+  // Handle "+N more" tag expansion inside the popover
+  const moreBtn = e.target.closest && e.target.closest('.popover-tag-more');
+  if (moreBtn) {
+    e.stopPropagation();
+    const list = moreBtn.closest('.popover-tags-list');
+    if (list) {
+      list.querySelectorAll('.popover-tag-hidden').forEach(chip => chip.classList.remove('popover-tag-hidden'));
+      moreBtn.remove();
+      const popover = document.getElementById('ayahPopover');
+      if (popover && activeRef) positionPopover(popover, activeRef);
+    }
+    return;
+  }
+
+  // Handle in-place topic tag navigation (when page supplies POPOVER_TEXT.onTagClick)
+  const tagBtn = e.target.closest && e.target.closest('button.popover-tag-chip[data-tag-tid]');
+  if (tagBtn && typeof POPOVER_TEXT.onTagClick === 'function') {
+    e.stopPropagation();
+    const tid = Number(tagBtn.getAttribute('data-tag-tid'));
+    const page = Number(tagBtn.getAttribute('data-tag-page')) || null;
+    hidePopover();
+    POPOVER_TEXT.onTagClick({ id: tid, page });
+    return;
+  }
+
   const ref = e.target.closest && e.target.closest('.a-ref');
   if (ref) {
     clearTimeout(hoverTimeout);

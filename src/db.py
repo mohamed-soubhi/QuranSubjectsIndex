@@ -269,3 +269,88 @@ def get_database_stats(db_path: Optional[str] = None) -> Dict[str, int]:
             table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             for table in ["surahs", "topics", "topic_references", "reference_ayahs", "ayahs", "topic_ayahs"]
         }
+
+
+def get_top_tagged_ayahs(
+    limit: int = 50,
+    surah_number: Optional[int] = None,
+    db_path: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Returns Ayahs ranked by number of distinct citing topics from v_ayah_topic_stats."""
+    with _connect(db_path) as conn:
+        if surah_number is not None:
+            rows = conn.execute("""
+                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
+                       text_rasmUthmani, tag_count, major_topic_count,
+                       single_tag_count, range_tag_count
+                FROM v_ayah_topic_stats
+                WHERE surah_number = ? AND tag_count > 0
+                ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
+                LIMIT ?
+            """, (surah_number, limit)).fetchall()
+        else:
+            rows = conn.execute("""
+                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
+                       text_rasmUthmani, tag_count, major_topic_count,
+                       single_tag_count, range_tag_count
+                FROM v_ayah_topic_stats
+                WHERE tag_count > 0
+                ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
+                LIMIT ?
+            """, (limit,)).fetchall()
+    return [dict(row) for row in rows]
+
+
+def get_ayah_tag_summary(db_path: Optional[str] = None) -> Dict[str, Any]:
+    """Returns global Ayah tagging statistics matching data/quran_ayah_statistics.json."""
+    with _connect(db_path) as conn:
+        row = conn.execute("""
+            SELECT COUNT(*) AS total_ayahs,
+                   SUM(CASE WHEN tag_count > 0 THEN 1 ELSE 0 END) AS tagged_ayahs,
+                   SUM(CASE WHEN tag_count = 0 THEN 1 ELSE 0 END) AS untagged_ayahs,
+                   COALESCE(SUM(tag_count), 0) AS total_tag_mappings,
+                   COALESCE(SUM(single_tag_count), 0) AS single_citation_mappings,
+                   COALESCE(SUM(range_tag_count), 0) AS range_citation_mappings,
+                   COALESCE(MAX(tag_count), 0) AS max_tags_on_single_ayah,
+                   COALESCE(MAX(major_topic_count), 0) AS max_major_topics_on_single_ayah
+            FROM v_ayah_topic_stats
+        """).fetchone()
+        citing_topics = conn.execute(
+            "SELECT COUNT(DISTINCT topic_id) FROM topic_ayahs"
+        ).fetchone()[0]
+        tagged_counts = [
+            r[0] for r in conn.execute(
+                "SELECT tag_count FROM v_ayah_topic_stats WHERE tag_count > 0 ORDER BY tag_count"
+            ).fetchall()
+        ]
+
+    total = int(row["total_ayahs"] or 0)
+    tagged = int(row["tagged_ayahs"] or 0)
+    untagged = int(row["untagged_ayahs"] or 0)
+    total_mappings = int(row["total_tag_mappings"] or 0)
+
+    if tagged_counts:
+        mid = len(tagged_counts) // 2
+        if len(tagged_counts) % 2 == 1:
+            median_val: Any = tagged_counts[mid]
+        else:
+            avg_mid = (tagged_counts[mid - 1] + tagged_counts[mid]) / 2.0
+            median_val = int(avg_mid) if avg_mid.is_integer() else round(avg_mid, 2)
+    else:
+        median_val = 0
+
+    return {
+        "total_ayahs": total,
+        "tagged_ayahs": tagged,
+        "untagged_ayahs": untagged,
+        "coverage_pct": round(100.0 * tagged / total, 2) if total else 0.0,
+        "total_tag_mappings": total_mappings,
+        "single_citation_mappings": int(row["single_citation_mappings"] or 0),
+        "range_citation_mappings": int(row["range_citation_mappings"] or 0),
+        "avg_tags_per_tagged_ayah": round(total_mappings / tagged, 2) if tagged else 0.0,
+        "avg_tags_per_all_ayahs": round(total_mappings / total, 2) if total else 0.0,
+        "median_tags_per_tagged_ayah": median_val,
+        "max_tags_on_single_ayah": int(row["max_tags_on_single_ayah"] or 0),
+        "max_major_topics_on_single_ayah": int(row["max_major_topics_on_single_ayah"] or 0),
+        "total_unique_topics_citing_ayahs": int(citing_topics),
+    }

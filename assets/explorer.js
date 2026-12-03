@@ -5,7 +5,18 @@
 //                                    see the inline script of either index page)
 
 let allTopics = [];
+let explorerTagIndex = null;
 let currentFilter = 'all';
+
+function getExplorerAyahTags(surah, ayah, refEl) {
+  if (!explorerTagIndex) return Promise.resolve(null);
+  const tids = explorerTagIndex.ayahs[`${surah}:${ayah}`];
+  if (!Array.isArray(tids) || tids.length === 0) return Promise.resolve(null);
+  const topics = tids.map(id => explorerTagIndex.topics[String(id)]).filter(Boolean);
+  const card = refEl && refEl.closest ? refEl.closest('.topic-card[data-tid]') : null;
+  const currentTid = card ? Number(card.getAttribute('data-tid')) : null;
+  return Promise.resolve({ topics, currentTid });
+}
 
 // Scroll and Focus Handler for Orange Action buttons
 function focusInteractiveExplorer(e) {
@@ -184,7 +195,8 @@ async function loadData() {
     // Build hierarchical context (parent section and major topic)
     let currentMajor = '';
     let currentSection = '';
-    allTopics.forEach(t => {
+    allTopics.forEach((t, idx) => {
+      t._tid = idx + 1;
       if (t.level === 'major_topic') {
         currentMajor = t.title;
         currentSection = '';
@@ -198,6 +210,10 @@ async function loadData() {
       t._secNorm = normalizeArabic(t.parentSection || '');
       t._majorNorm = normalizeArabic(t.parentMajor || '');
     });
+
+    if (typeof TopicLabels !== 'undefined' && typeof SURAH_MAX_AYAHS !== 'undefined') {
+      explorerTagIndex = TopicLabels.buildAyahTagIndex(allTopics, SURAH_MAX_AYAHS);
+    }
 
     renderTopics(allTopics);
 
@@ -285,7 +301,7 @@ function renderTopics(topics) {
     const bookUrl = `${T.bookPage}?page=${page}&q=${encodeURIComponent(item.title)}#page-${page}`;
 
     return `
-      <div class="topic-card">
+      <div class="topic-card" data-tid="${item._tid}">
         <div class="topic-header">
           <div class="topic-title">
             <a href="${bookUrl}" target="_blank" rel="noopener" class="topic-title-link" title="${T.titleLinkTitle(page)}">

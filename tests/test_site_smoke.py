@@ -24,7 +24,13 @@ import pytest
 sync_api = pytest.importorskip("playwright.sync_api")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["index.html", "index_en.html", "book.html", "book_en.html", "report.html", "report_en.html", "404.html"]
+PAGES = [
+    "index.html", "index_en.html",
+    "book.html", "book_en.html",
+    "stats.html", "stats_en.html",
+    "report.html", "report_en.html",
+    "404.html",
+]
 MOBILE = {"width": 375, "height": 740}
 
 
@@ -131,7 +137,12 @@ def test_book_deep_link_from_explorer(open_page, path):
     assert page.locator(".search-hit").count() > 0
 
 
-@pytest.mark.parametrize("path", ["index.html", "index_en.html", "book.html", "book_en.html", "report.html", "report_en.html"])
+@pytest.mark.parametrize("path", [
+    "index.html", "index_en.html",
+    "book.html", "book_en.html",
+    "stats.html", "stats_en.html",
+    "report.html", "report_en.html",
+])
 def test_mobile_nav_stays_on_screen(open_page, path):
     page = open_page(path, viewport=MOBILE)
     offscreen = page.evaluate("""() => [...document.querySelectorAll(
@@ -173,3 +184,68 @@ def test_page_has_one_h1_and_labelled_controls(open_page, path):
         .filter(el => !(el.labels?.length || el.getAttribute('aria-label') || el.title || el.innerText.trim()))
         .map(el => el.outerHTML.slice(0, 80))""")
     assert unlabelled == []
+
+
+@pytest.mark.parametrize("path", ["stats.html", "stats_en.html"])
+def test_stats_dashboard_renders_and_filters(open_page, path):
+    page = open_page(path)
+    page.wait_for_selector("#ayahStatsList .ayah-stat-card", timeout=10000)
+    assert page.locator("#ayahStatsList .ayah-stat-card").count() == 25
+    assert page.locator('#ayahStatsList .ayah-stat-card[data-ayah-key="2:177"]').count() == 1
+    assert page.locator("#distributionChart .dist-bar-col").count() == 24
+    assert page.locator("#surahStatsBody tr").count() == 114
+
+    page.fill("#ayahSearchInput", "5:48")
+    page.wait_for_function("document.querySelectorAll('#ayahStatsList .ayah-stat-card').length === 1", timeout=5000)
+    assert page.locator('#ayahStatsList .ayah-stat-card[data-ayah-key="5:48"]').count() == 1
+    assert page.errors == []
+
+
+@pytest.mark.parametrize("path", ["book.html", "book_en.html"])
+def test_book_popover_topic_tags_and_in_place_navigation(open_page, path):
+    page = open_page(path)
+    # Mark window so we can assert clicking a tag chip does NOT reload the page
+    page.evaluate("window.__noReloadToken = 'alive'")
+
+    # Click the 2:177 reference on page 3 (under topic 15) or first ref with multiple tags
+    ref = page.locator('section[data-page="3"] .a-ref[data-s="2"][data-from="177"][data-to="177"]').first
+    ref.click()
+    page.wait_for_selector("#popoverBody .popover-tag-chip", timeout=10000)
+    assert page.locator("#popoverBody .popover-tag-current").count() == 1
+
+    # Click a non-current tag chip to navigate in-place
+    other_chip = page.locator("#popoverBody .popover-tag-chip:not(.popover-tag-current)").first
+    target_tid = other_chip.get_attribute("data-tag-tid")
+    other_chip.click()
+
+    assert page.evaluate("window.__noReloadToken") == "alive"
+    assert not page.locator("#ayahPopover").is_visible()
+    assert page.locator(f'[data-tid="{target_tid}"].topic-tid-active').count() == 1
+    assert page.errors == []
+
+
+def test_popover_stale_response_guard(open_page):
+    page = open_page("book.html")
+    refs = page.locator("section[data-page='2'] .a-ref")
+    first_ref = refs.nth(0)
+    second_ref = refs.nth(1)
+    expected_s = second_ref.get_attribute("data-s")
+    expected_from = second_ref.get_attribute("data-from")
+
+    first_ref.click()
+    second_ref.click()
+    page.wait_for_function("document.querySelector('#popoverBody .popover-ayah-item')", timeout=10000)
+    assert page.locator(f'#popoverBody .popover-ayah-item[data-ayah-key="{expected_s}:{expected_from}"]').count() == 1
+    assert page.errors == []
+
+
+def test_explorer_shows_tags_without_fetching_stats_json(open_page):
+    page = open_page("index.html")
+    requested_stats = []
+    page.on("request", lambda req: requested_stats.append(req.url) if "quran_ayah_statistics.json" in req.url else None)
+
+    page.wait_for_selector("#topicsContainer .a-ref", timeout=10000)
+    page.locator("#topicsContainer .a-ref").first.click()
+    page.wait_for_selector("#popoverBody .popover-tag-chip", timeout=10000)
+    assert requested_stats == [], f"index.html should not fetch stats JSON, got: {requested_stats}"
+    assert page.errors == []

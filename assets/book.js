@@ -318,10 +318,97 @@ sections.forEach(sec => {
   if (p && !sec.id) sec.id = `page-${p}`;
 });
 
-// Auto-navigate to page and search query from URL (e.g., book.html?page=15&q=الصلاة#page-15)
+// Cache ordered [data-tid] headings for O(log n) / fast reverse lookup
+const tidHeadings = Array.from(document.querySelectorAll('section[data-page] [data-tid]'));
+
+function findEnclosingTopicId(refEl) {
+  if (!refEl) return null;
+  // Fast path: check immediate parent container for a direct heading child
+  const parentDiv = refEl.closest('div');
+  if (parentDiv) {
+    const direct = parentDiv.querySelector(':scope > [data-tid]');
+    if (direct) return Number(direct.getAttribute('data-tid'));
+  }
+  // General path (handles continuation blocks across page boundaries):
+  // find the last [data-tid] heading preceding refEl in document order.
+  let lo = 0;
+  let hi = tidHeadings.length - 1;
+  let ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const rel = tidHeadings[mid].compareDocumentPosition(refEl);
+    if (rel & Node.DOCUMENT_POSITION_FOLLOWING) {
+      ans = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return ans >= 0 ? Number(tidHeadings[ans].getAttribute('data-tid')) : null;
+}
+
+let activeTidEl = null;
+function goToTopicById(tid, pageNum, updateHistory = true) {
+  const targetHeading = document.querySelector(`section[data-page] [data-tid="${tid}"]`);
+  const targetSec = targetHeading
+    ? targetHeading.closest('section[data-page]')
+    : (pageNum ? document.querySelector(`section[data-page="${pageNum}"]`) : null);
+
+  if (activeTidEl) {
+    activeTidEl.classList.remove('topic-tid-active');
+    activeTidEl = null;
+  }
+
+  if (targetSec) {
+    const resolvedPage = targetSec.getAttribute('data-page');
+    if (pageSelect) pageSelect.value = resolvedPage;
+    currentIdx = sections.indexOf(targetSec);
+    if (isSingleMode) {
+      sections.forEach(s => s.classList.remove('active-single'));
+      targetSec.classList.add('active-single');
+    }
+    if (updateHistory && window.history && typeof window.history.replaceState === 'function') {
+      const nextUrl = `${window.location.pathname}?page=${resolvedPage}&tid=${tid}#page-${resolvedPage}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }
+
+  if (targetHeading) {
+    activeTidEl = targetHeading;
+    targetHeading.classList.add('topic-tid-active');
+    targetHeading.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return true;
+  }
+  if (targetSec) {
+    targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+  return false;
+}
+
+// Lazy stats provider for book.html / book_en.html popovers
+function getBookAyahTags(surah, ayah, refEl) {
+  if (typeof loadAyahStats !== 'function') return Promise.resolve(null);
+  return loadAyahStats().then(stats => {
+    if (!stats || !stats.ayahs || !stats.topics) return null;
+    const rec = stats.ayahs[`${surah}:${ayah}`];
+    if (!rec || !Array.isArray(rec.t) || rec.t.length === 0) return null;
+    const topics = rec.t
+      .map(id => stats.topics[String(id)])
+      .filter(Boolean);
+    return {
+      topics,
+      currentTid: findEnclosingTopicId(refEl),
+    };
+  });
+}
+
+// Auto-navigate to page, topic ID, or search query from URL
+// (e.g., book.html?page=15&tid=301#page-15 or book.html?page=15&q=الصلاة#page-15)
 function initPageFromUrl() {
   const urlParams = new URLSearchParams(window.location.search);
   let pageParam = urlParams.get('page');
+  const tidParam = urlParams.get('tid');
 
   // Also check URL hash e.g. #page-5 or #5
   if (!pageParam && window.location.hash) {
@@ -332,6 +419,12 @@ function initPageFromUrl() {
   }
 
   const queryParam = urlParams.get('q') || urlParams.get('topic') || urlParams.get('search');
+
+  if (tidParam && /^\d+$/.test(tidParam)) {
+    if (goToTopicById(Number(tidParam), pageParam, false)) {
+      return;
+    }
+  }
 
   if (pageParam) {
     const targetSec = document.querySelector(`section[data-page="${pageParam}"], #page-${pageParam}`);

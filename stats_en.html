@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quranic Ayah Topic Tags & Statistics | QuranSubjectsIndex</title>
+
+  <!-- SEO Primary Meta Tags -->
+  <meta name="description" content="Interactive statistical dashboard of Quranic Ayah topic tags across all 6,236 canonical Ayahs (Hafs 'an 'Asim): highest-tagged Ayahs, tag-count distribution, and Surah thematic coverage across all 114 Surahs.">
+  <meta name="keywords" content="Quran Ayah statistics, Quranic topic tags, most tagged Ayahs, Surah thematic coverage, QuranSubjectsIndex, Hafs an Asim">
+  <meta name="author" content="Mohamed Soubhi / QuranSubjectsIndex Project">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <!-- Canonical & Multilingual Alternate Links -->
+  <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html">
+  <link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html">
+  <link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quranic Ayah Topic Tags & Statistics | QuranSubjectsIndex">
+  <meta property="og:description" content="Explore the highest-tagged Ayahs in the Holy Quran, tag distributions, and Surah thematic density across all 114 Surahs.">
+  <meta property="og:url" content="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html">
+  <meta property="og:image" content="https://mohamed-soubhi.github.io/QuranSubjectsIndex/favicon.svg">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Favicon & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0f5c4c">
+
+  <!-- Schema.org Dataset -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Quranic Ayah Topic Tags & Statistics",
+    "description": "Structured dataset and interactive statistical dashboard mapping every canonical Quranic Ayah (Hafs 'an 'Asim, Kufi 6,236 Ayahs) to its thematic index topic tags.",
+    "url": "https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html",
+    "inLanguage": "en",
+    "version": "2.0.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_ayah_statistics.json"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ccfbf1;
+      --nav-bg: #0f5c4c;
+      --nav-height: 64px;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-quran: 'Amiri', 'Traditional Arabic', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-top: var(--nav-height);
+    }
+
+    /* Fixed Global Top Navigation Bar */
+    .global-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background-color: var(--nav-bg);
+      color: #ffffff;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(15, 92, 76, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+    }
+    .global-nav-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-left-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    .nav-brand-title {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 800;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .nav-cta-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #f97316 0%, var(--accent) 100%);
+      color: #ffffff !important;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.35);
+      transition: all 0.2s ease;
+    }
+    .nav-cta-orange:hover {
+      background: linear-gradient(135deg, #fb923c 0%, var(--accent-hover) 100%);
+      transform: translateY(-1px);
+    }
+    .nav-center-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      position: relative;
+    }
+    .nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+    .nav-link.active { color: #ffffff; background: rgba(255, 255, 255, 0.2); font-weight: 700; }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; right: 15%; left: 15%;
+      height: 2px;
+      background: #f97316;
+      border-radius: 2px;
+    }
+    .nav-right-utility {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+    .nav-lang-pill {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 9999px;
+      color: #ffffff;
+      padding: 0.32rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-lang-pill:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.8); }
+    .nav-mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 0.4rem;
+      border-radius: 6px;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f5c4c 0%, #0d9488 60%, #115e59 100%);
+      color: #ffffff;
+      padding: 2.4rem 1.25rem 2.6rem;
+      border-bottom: 4px solid #f97316;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9999px;
+      padding: 0.22rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.95rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .hero-btn-primary {
+      background: #ffffff;
+      color: #0f5c4c;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .hero-btn-primary:hover { transform: translateY(-1px); background: #f0fdfa; }
+    .hero-btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .hero-btn-outline:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Main Sections */
+    main { padding: 2rem 0 3.5rem; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.65rem;
+    }
+    .section-head h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f5c4c;
+    }
+    .section-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.15rem 1.1rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-card.accent { border-top-color: var(--accent); }
+    .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .kpi-value { font-size: 1.85rem; font-weight: 900; color: var(--primary-dark); line-height: 1.15; }
+    .kpi-card.accent .kpi-value { color: var(--accent); }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .kpi-jump-btn {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      border-radius: 9999px;
+      padding: 0.14rem 0.65rem;
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kpi-jump-btn:hover { background: #ea580c; color: #ffffff; border-color: #ea580c; }
+
+    /* Two-column Analytics Row */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .analytics-grid > * { min-width: 0; }
+    .analytics-grid .section-card { margin-bottom: 0; }
+
+    /* Distribution Bar Chart */
+    .dist-chart-scroll { overflow-x: auto; padding-bottom: 0.35rem; }
+    .dist-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 220px;
+      min-width: 520px;
+      padding: 1.25rem 0.25rem 0.25rem;
+    }
+    .dist-bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 6px;
+      font-family: var(--font-ui);
+      transition: background 0.15s ease;
+    }
+    .dist-bar-col:hover:not(:disabled) { background: #f0fdfa; }
+    .dist-bar-col:disabled { cursor: default; opacity: 0.7; }
+    .dist-count { font-size: 0.66rem; font-weight: 700; color: var(--text-muted); min-height: 14px; line-height: 1; }
+    .dist-track { width: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+    .dist-fill {
+      width: 78%; min-width: 10px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+      transition: all 0.2s ease;
+    }
+    .dist-bar-col.dist-zero .dist-fill { background: #cbd5e1; }
+    .dist-bar-col.dist-active { background: #fff7ed; outline: 2px solid #ea580c; }
+    .dist-bar-col.dist-active .dist-fill { background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%); }
+    .dist-label { font-size: 0.72rem; font-weight: 700; color: var(--text); }
+
+    /* Major Topic Bars */
+    .major-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+    .major-bar-row {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      transition: all 0.15s ease;
+    }
+    .major-bar-row:hover { border-color: var(--primary); background: #f0fdfa; }
+    .major-bar-row.active { border-color: var(--accent); background: #fff7ed; }
+    .major-bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.35rem 0.5rem;
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+    }
+    .major-bar-title { font-weight: 700; color: var(--text); direction: rtl; }
+    .major-bar-nums { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; }
+    .major-bar-track { height: 6px; background: #e2e8f0; border-radius: 9999px; overflow: hidden; }
+    .major-bar-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #14b8a6); border-radius: 9999px; }
+    .major-bar-row.active .major-bar-fill { background: linear-gradient(90deg, #ea580c, #fb923c); }
+
+    /* Explorer Controls */
+    .preset-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .preset-tab {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.42rem 0.95rem;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-tab:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .preset-tab.active { background: #0f5c4c; color: #ffffff; border-color: #0f5c4c; }
+
+    .toolbar-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .toolbar-input, .toolbar-select {
+      width: 100%;
+      padding: 0.58rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .toolbar-input:focus, .toolbar-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+
+    .active-filter-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      border-radius: 9999px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .active-filter-chip button {
+      background: transparent; border: none; color: #9a3412; cursor: pointer; font-weight: 800; padding: 0 2px;
+    }
+    .clear-all-btn {
+      background: transparent; border: 1px solid #cbd5e1; border-radius: 9999px;
+      padding: 0.2rem 0.75rem; font-family: var(--font-ui); font-size: 0.78rem;
+      font-weight: 700; color: var(--text-muted); cursor: pointer;
+    }
+    .clear-all-btn:hover { background: #f1f5f9; color: var(--text); }
+
+    .explorer-count { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.85rem; }
+
+    /* Ayah Stat Cards */
+    .ayah-stats-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .ayah-stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem 1.2rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ayah-stat-card:hover {
+      border-color: #99f6e4;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+    }
+    .ayah-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+    .ayah-card-id { display: flex; align-items: center; gap: 0.55rem; }
+    .rank-pill {
+      background: #0f5c4c;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.16rem 0.6rem;
+      border-radius: 9999px;
+    }
+    .ayah-key-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 0.18rem 0.7rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .ayah-key-pill:hover { background: #ccfbf1; }
+    .ayah-card-metrics { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .metric-badge { font-size: 0.76rem; font-weight: 700; padding: 0.16rem 0.62rem; border-radius: 9999px; }
+    .metric-tags { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .metric-majors { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .metric-split { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .ayah-quran-text {
+      font-family: var(--font-quran);
+      font-size: 1.32rem;
+      line-height: 2.05;
+      color: #0f172a;
+      background: #fffdfa;
+      border-right: 3px solid #10b981;
+      padding: 0.55rem 0.9rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      direction: rtl;
+      text-align: right;
+    }
+    .ayah-end-mark { color: #059669; font-size: 1.05rem; margin-right: 4px; }
+
+    .ayah-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      direction: rtl;
+    }
+    .stat-topic-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #f8fafc;
+      color: #0f766e;
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 0.18rem 0.72rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .stat-topic-chip:hover { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+
+    .load-more-wrap { display: none; justify-content: center; margin-top: 1.25rem; }
+    .btn-primary-action {
+      background: #0f5c4c; color: #ffffff; border: none; border-radius: 8px;
+      padding: 0.65rem 1.4rem; font-family: var(--font-ui); font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary-action:hover { background: #0d9488; }
+
+    .empty-state {
+      text-align: center; padding: 2.5rem 1rem; background: #f8fafc;
+      border: 1px dashed #cbd5e1; border-radius: 12px;
+    }
+    .empty-state-icon { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .empty-state-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .empty-state-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    /* Surah Table */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.surah-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .surah-table th, .surah-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .surah-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+    .surah-table th:hover { background: #e2e8f0; }
+    .surah-table th.sort-active { color: #0f766e; background: #ccfbf1; }
+    .surah-table tbody tr:hover { background: #f8fafc; }
+    .surah-filter-link {
+      background: transparent; border: none; color: #0f766e; font-family: var(--font-ui);
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .surah-filter-link:hover { color: var(--accent); }
+    .cov-cell { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .cov-bar { width: 56px; height: 7px; background: #e2e8f0; border-radius: 9999px; overflow: hidden; display: inline-block; }
+    .cov-bar span { display: block; height: 100%; background: #10b981; }
+    .surah-top-ref {
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+      border-radius: 6px; padding: 0.12rem 0.5rem; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .surah-top-ref:hover { background: #0f766e; color: #ffffff; }
+
+    /* Floating Ayah Popover */
+    .ayah-popover {
+      position: absolute;
+      z-index: 2000;
+      width: 420px;
+      max-width: 92vw;
+      background: #fffdfa;
+      border: 1.5px solid #10b981;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      font-family: var(--font-quran);
+      direction: rtl;
+      text-align: right;
+      overflow: hidden;
+      display: none;
+    }
+    .popover-header {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .popover-close {
+      background: transparent; border: none; color: #ecfdf5; cursor: pointer;
+      font-size: 1.1rem; padding: 2px 6px; border-radius: 4px;
+    }
+    .popover-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .popover-body {
+      padding: 14px 18px;
+      max-height: 380px;
+      overflow-y: auto;
+      font-size: 1.25rem;
+      line-height: 2;
+      color: #1e293b;
+    }
+    .popover-ayah-item { margin-bottom: 10px; }
+    .popover-ayah-badge { color: #059669; font-weight: 700; font-size: 1rem; margin-left: 6px; }
+    .popover-tags-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-family: var(--font-ui);
+      direction: rtl;
+      text-align: right;
+    }
+    .popover-tags-header { font-size: 0.8rem; font-weight: 700; color: #0f766e; margin-bottom: 6px; direction: ltr; text-align: left; }
+    .popover-tags-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .popover-tag-chip {
+      display: inline-flex; align-items: center; background: #ecfdf5; color: #065f46;
+      border: 1px solid #a7f3d0; border-radius: 9999px; padding: 2px 9px;
+      font-size: 0.78rem; font-weight: 600; font-family: var(--font-ui); text-decoration: none; cursor: pointer;
+    }
+    .popover-tag-chip:hover { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+    .popover-tag-hidden { display: none !important; }
+    .popover-tag-more {
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+      border-radius: 9999px; padding: 2px 9px; font-size: 0.75rem; font-weight: 700;
+      font-family: var(--font-ui); cursor: pointer;
+    }
+    .a-ref:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; border-radius: 4px; }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+    footer a { color: #5eead4; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+      .toolbar-grid { grid-template-columns: 1fr 1fr; }
+      .nav-brand-title { font-size: 1.05rem; }
+      .nav-link { padding: 0.4rem 0.5rem; font-size: 0.82rem; }
+    }
+    @media (max-width: 768px) {
+      .global-nav-container { padding: 0 0.75rem; gap: 0.5rem; }
+      .global-nav-container > :first-child { min-width: 0; flex-shrink: 1; overflow: hidden; }
+      .nav-cta-orange { display: none !important; }
+      .nav-brand-title { display: block; font-size: 1rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-lang-pill { padding: 0.3rem 0.65rem; }
+      .nav-mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-center-menu {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        right: 0; left: 0;
+        background-color: var(--nav-bg);
+        flex-direction: column;
+        padding: 1rem 1.25rem 1.25rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        gap: 0.45rem;
+      }
+      .nav-center-menu.open { display: flex; }
+      .nav-link { width: 100%; padding: 0.6rem 0.9rem; }
+      .nav-link.active::after { display: none; }
+      .toolbar-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .nav-brand-title { font-size: 0.92rem; }
+      .nav-lang-pill { font-size: 0.74rem; padding: 0.25rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Global Top Navigation Bar -->
+  <header class="global-nav" id="globalNav">
+    <div class="global-nav-container">
+      <div class="nav-left-group">
+        <a href="index_en.html" class="nav-brand-title" title="Back to Home">
+          📖 QuranSubjectsIndex
+        </a>
+        <a href="index_en.html#interactive-explorer" class="nav-cta-orange" title="Open Interactive Explorer">
+          🔍 Topic Explorer
+        </a>
+      </div>
+
+      <nav class="nav-center-menu" id="navCenterMenu" aria-label="Site Sections">
+        <a href="index_en.html" class="nav-link">Home</a>
+        <a href="book_en.html" class="nav-link">Book Replica</a>
+        <a href="stats_en.html" class="nav-link active" aria-current="page">Ayah Stats</a>
+        <a href="report_en.html" class="nav-link">Audit Report</a>
+      </nav>
+
+      <div class="nav-right-utility">
+        <a href="stats.html" class="nav-lang-pill" title="النسخة العربية">
+          🌐 العربية
+        </a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Navigation Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="hero-badge">Release v2.0.0 &bull; Hafs 'an 'Asim (6,236 Ayahs)</span>
+        <h1>Quranic Ayah Topic Tags &amp; Statistics</h1>
+        <p>
+          Ayah-level thematic analytics across the entire Holy Quran: discover the highest-tagged Ayahs, explore tag frequency distributions, inspect thematic coverage across all 114 Surahs, and jump straight to any topic in the printed Book Replica.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a href="data/quran_ayah_statistics.json" download class="hero-btn hero-btn-primary">
+          ⬇️ Download JSON Dataset
+        </a>
+        <a href="book_en.html" class="hero-btn hero-btn-outline">
+          📖 Open Book Replica
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section aria-label="Key Statistical Indicators" class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Tagged Ayahs</div>
+        <div class="kpi-value" id="kpiTaggedVal">—</div>
+        <div class="kpi-sub" id="kpiTaggedSub">Loading...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Topic Tag Mappings</div>
+        <div class="kpi-value" id="kpiMappingsVal">—</div>
+        <div class="kpi-sub" id="kpiMappingsSub">Loading...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Tags / Tagged Ayah</div>
+        <div class="kpi-value" id="kpiAvgVal">—</div>
+        <div class="kpi-sub" id="kpiAvgSub">Loading...</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-label">Most-Tagged Ayah</div>
+        <div class="kpi-value" id="kpiTopVal">—</div>
+        <div class="kpi-sub" id="kpiTopSub">Loading...</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-label">Broadest Cross-Topic Ayah</div>
+        <div class="kpi-value" id="kpiCrossVal">—</div>
+        <div class="kpi-sub" id="kpiCrossSub">Loading...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Untagged Ayahs</div>
+        <div class="kpi-value" id="kpiUntaggedVal">—</div>
+        <div class="kpi-sub" id="kpiUntaggedSub">Loading...</div>
+      </div>
+    </section>
+
+    <!-- Distribution & Major Topics Charts -->
+    <div class="analytics-grid">
+      <section class="section-card" aria-label="Tag count distribution per Ayah">
+        <div class="section-head">
+          <h2>📊 Topic Tag Distribution per Ayah</h2>
+          <span class="section-subtitle">Click any bar to filter Ayahs with that exact tag count</span>
+        </div>
+        <div class="dist-chart-scroll">
+          <div class="dist-chart" id="distributionChart"></div>
+        </div>
+      </section>
+
+      <section class="section-card" aria-label="Coverage by Major Topic">
+        <div class="section-head">
+          <h2>🏷️ Ayah Density by Major Topic</h2>
+          <span class="section-subtitle">Click a category to filter</span>
+        </div>
+        <div class="major-bars" id="majorTopicBars"></div>
+      </section>
+    </div>
+
+    <!-- Top Tagged Ayahs & Interactive Explorer -->
+    <section class="section-card" id="ayah-explorer-section" aria-label="Ayah Topic Tags Explorer">
+      <div class="section-head">
+        <h2>🏆 Highest-Tagged Ayahs &amp; Tag Explorer</h2>
+        <span class="section-subtitle">Click any topic tag chip to jump straight to that heading in the Book Replica</span>
+      </div>
+
+      <div class="preset-tabs" role="group" aria-label="Quick rankings">
+        <button type="button" class="preset-tab active" data-preset="top25" aria-pressed="true">Top 25 Ayahs</button>
+        <button type="button" class="preset-tab" data-preset="top100" aria-pressed="false">Top 100 Ayahs</button>
+        <button type="button" class="preset-tab" data-preset="cross" aria-pressed="false">Cross-Topic Leaders</button>
+        <button type="button" class="preset-tab" data-preset="all" aria-pressed="false">All Tagged Ayahs (5,534)</button>
+      </div>
+
+      <div class="toolbar-grid">
+        <input type="search" id="ayahSearchInput" class="toolbar-input"
+               aria-label="Search by Surah:Ayah, Surah name, topic tag, or Ayah text"
+               placeholder="Search 2:177, Surah name, topic tag, or Ayah text...">
+        <select id="surahFilter" class="toolbar-select" aria-label="Filter by Surah"></select>
+        <select id="majorFilter" class="toolbar-select" aria-label="Filter by Major Topic"></select>
+        <select id="sortSelect" class="toolbar-select" aria-label="Sort results">
+          <option value="tags">Most Tags First</option>
+          <option value="majors">Most Major Topics</option>
+          <option value="single">Most Direct Single Citations</option>
+          <option value="mushaf">Mushaf Order</option>
+        </select>
+      </div>
+
+      <div class="active-filter-bar" id="activeFilterBar"></div>
+      <div class="explorer-count" id="explorerCount">Loading statistics...</div>
+
+      <div class="ayah-stats-list" id="ayahStatsList"></div>
+
+      <div class="load-more-wrap" id="loadMoreWrap">
+        <button type="button" id="loadMoreBtn" class="btn-primary-action">Load More</button>
+      </div>
+    </section>
+
+    <!-- Surah Coverage & Tag Density Table -->
+    <section class="section-card" id="surah-table-section" aria-label="Coverage statistics across all 114 Surahs">
+      <div class="section-head">
+        <h2>📑 Thematic Coverage &amp; Density Across All 114 Surahs</h2>
+        <span class="section-subtitle">Click any column header to sort, or a Surah name to filter its Ayahs</span>
+      </div>
+      <div class="table-scroll">
+        <table class="surah-table" id="surahStatsTable">
+          <thead>
+            <tr>
+              <th data-sort-col="surah_number" scope="col">#</th>
+              <th data-sort-col="surah_number" scope="col">Surah</th>
+              <th data-sort-col="total_ayahs" scope="col">Total Ayahs</th>
+              <th data-sort-col="tagged_ayahs" scope="col">Tagged</th>
+              <th data-sort-col="coverage_pct" scope="col">Coverage</th>
+              <th data-sort-col="total_tags" scope="col">Total Tags</th>
+              <th data-sort-col="avg_tags_per_ayah" scope="col">Avg Tags / Ayah</th>
+              <th data-sort-col="max_tags_in_surah" scope="col">Top Ayah (Tags)</th>
+            </tr>
+          </thead>
+          <tbody id="surahStatsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Quran Thematic Index Database (QuranSubjectsIndex v2.0.0) &copy; 2026</p>
+      <p style="margin-top: 0.4rem;">
+        Conforms to Hafs 'an 'Asim (6,236 Ayahs) &bull;
+        <a href="data/quran_ayah_statistics.json">data/quran_ayah_statistics.json</a> &bull;
+        <a href="index_en.html">Topic Explorer</a> &bull;
+        <a href="book_en.html">Book Replica</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Ayah Popover -->
+  <div id="ayahPopover" class="ayah-popover" role="dialog" aria-labelledby="popoverTitle">
+    <div class="popover-header">
+      <span id="popoverTitle">Ayah Text</span>
+      <button type="button" class="popover-close" onclick="hidePopover()" aria-label="Close">✕</button>
+    </div>
+    <div class="popover-body" id="popoverBody" aria-live="polite">
+      Loading Ayah text...
+    </div>
+  </div>
+
+  <script>
+    const POPOVER_TEXT = {
+      title: (s, from, to) => from === to
+        ? `Surah ${SURAH_NAMES_EN[s] || ''} (${SURAH_NAMES_AR[s] || ''} - ${s}): Ayah ${from}`
+        : `Surah ${SURAH_NAMES_EN[s] || ''} (${SURAH_NAMES_AR[s] || ''} - ${s}): Ayahs ${from}–${to}`,
+      erratum: (s, from, maxA) => `<strong>Editorial Note:</strong> Ayah ${from} exceeds Surah ${SURAH_NAMES_EN[s] || ''} (${maxA} Ayahs).`,
+      loading: 'Loading Ayah text...',
+      needsServer: 'Ayah preview requires a local web server or viewing on GitHub Pages.',
+      notFound: 'Ayah text not found in dataset.',
+      offsetX: 0,
+      preloadDelay: 250,
+      preloadStats: false,
+      bookPage: 'book_en.html',
+      isEnglish: true,
+      tagsHeading: (n) => `Related Topics (${n})`,
+      moreTags: (n) => `+${n} more`,
+      getAyahTags: (s, a) => (typeof getStatsPageAyahTags === 'function' ? getStatsPageAyahTags(s, a) : Promise.resolve(null)),
+    };
+
+    const STATS_TEXT = {
+      locale: 'en-US',
+      isEnglish: true,
+      bookPage: 'book_en.html',
+      allSurahs: 'All 114 Surahs',
+      allMajors: 'All 15 Major Topics',
+      surahOption: (s) => `${s}. ${SURAH_NAMES_EN[s] || ''} (${SURAH_NAMES_AR[s] || ''})`,
+      surahTableName: (s) => `${SURAH_NAMES_EN[s] || ''} (${SURAH_NAMES_AR[s] || ''})`,
+      surahAyahShort: (s, a) => `${SURAH_NAMES_EN[s] || ''} (${s}:${a})`,
+      surahAyahLabel: (s, a) => `Surah ${SURAH_NAMES_EN[s] || ''} (${SURAH_NAMES_AR[s] || ''}) — ${s}:${a}`,
+      kpiTaggedSub: (total, pct) => `of ${Number(total).toLocaleString('en-US')} Ayahs (${pct}%)`,
+      kpiMappingsSub: (single, range) => `${Number(single).toLocaleString('en-US')} single • ${Number(range).toLocaleString('en-US')} via range`,
+      kpiAvgSub: (median, allAvg) => `Median: ${median} • Overall avg: ${allAvg}`,
+      kpiUntaggedSub: (pct, topics) => `${pct}% of Quran • ${Number(topics).toLocaleString('en-US')} citing topics`,
+      distTooltip: (tags, count, pct) => `${tags} tags: ${count} Ayahs (${pct}%)`,
+      majorBarMeta: (ayahs, mappings, topics) => `${Number(ayahs).toLocaleString('en-US')} Ayahs • ${Number(mappings).toLocaleString('en-US')} tags (${topics} topics)`,
+      tagBadge: (n) => `${n} topic tags`,
+      majorBadge: (n) => `${n} major topics`,
+      splitBadge: (s, r) => `Single: ${s} | Range: ${r}`,
+      splitTooltip: (s, r) => `${s} direct single-Ayah citations and ${r} range-expanded citations`,
+      refTooltip: 'Click or hover to preview Ayah text & topic tags',
+      filterTagCount: (n) => `Tag count = ${n}`,
+      clearFilter: 'Remove filter',
+      resetFilters: 'Reset filters',
+      showingCount: (shown, total) => `Showing ${Number(shown).toLocaleString('en-US')} of ${Number(total).toLocaleString('en-US')} Ayahs`,
+      loadMore: (rem) => `Load More (${Number(rem).toLocaleString('en-US')} remaining)`,
+      emptyTitle: 'No Ayahs match your filters',
+      emptyDesc: 'Try adjusting your search keywords or clearing active filters.',
+      loadFailedHtml: '<div class="empty-state"><div class="empty-state-title">Could not load statistics dataset</div><p class="empty-state-desc">Please open via GitHub Pages or a local HTTP server to load <code>data/quran_ayah_statistics.json</code>.</p></div>',
+    };
+  </script>
+  <script src="assets/quran-meta.js"></script>
+  <script src="assets/topic-labels.js"></script>
+  <script src="assets/ayah-popover.js"></script>
+  <script src="assets/stats.js"></script>
+</body>
+</html>

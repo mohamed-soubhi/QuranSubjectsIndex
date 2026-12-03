@@ -1,18 +1,24 @@
 # قاعدة بيانات فهرس مواضيع القرآن الكريم (QuranSubjectsIndex)
 
 [![معايير مرقوم القياسية](https://img.shields.io/badge/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D9%85%D8%B1%D9%82%D9%88%D9%85-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v1.0.6-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
+[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v2.0.0-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
 [![تغطية السور](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%88%D8%B1-114%2F114-blue.svg)](#إحصائيات-المشروع)
-[![الاختبارات الآلية](https://img.shields.io/badge/%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-29%2F29%20%D9%86%D8%A7%D8%AC%D8%AD%D8%A9-brightgreen.svg)](#تشغيل-المشروع-والاختبارات)
+[![الاختبارات الآلية](https://img.shields.io/badge/%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-152%2F152%20%D9%86%D8%A7%D8%AC%D8%AD%D8%A9-brightgreen.svg)](#تشغيل-المشروع-والاختبارات)
 [![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 مشروع علمي متكامل لاستخراج، ورقمنة، وتدقيق، ومطابقة معيارية لكتاب **فهرس مواضيع القرآن الكريم** المطبوع، محولاً إياه إلى قاعدة بيانات رقمية معيارية مفتوحة تربط كل موضوع بالآيات الكريمة بنصوصها الكاملة بالرسم العثماني المعتمد برواية حفص عن عاصم (العد الكوفي: ٦,٢٣٦ آية).
 
-[English Version (README_EN.md)](README_EN.md) • [🌐 البوابة التفاعلية (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [🌐 البوابة التفاعلية (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [📖 نسخة الكتاب الورقي (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [📖 نسخة الكتاب الورقي (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [📊 تقرير التدقيق المقارن](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [📑 وثيقة العرض التقديمي](PROJECT_PRESENTATION.md)
+[English Version (README_EN.md)](README_EN.md) • [🌐 البوابة التفاعلية (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [🌐 البوابة التفاعلية (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [📖 نسخة الكتاب الورقي (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [📖 نسخة الكتاب الورقي (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [📈 إحصائيات الآيات (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [📈 إحصائيات الآيات (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html) • [📊 تقرير التدقيق المقارن](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [📑 وثيقة العرض التقديمي](PROJECT_PRESENTATION.md)
 
 ---
 
-## أبرز مميزات وإنجازات المشروع (الإصدار v1.0.6)
+## أبرز مميزات وإنجازات المشروع (الإصدار v2.0.0)
+
+0. **إحصائيات ووسوم مواضيع الآيات (`stats.html` / `stats_en.html` و `data/quran_ayah_statistics.json`):**
+   - محرك إحصائي متكامل (`export_ayah_statistics.py`) يربط كل آية في القرآن الكريم (٥,٥٣٤ آية موسومة بنسبة ٨٨.٧٤٪ من ٦,٢٣٦ آية) بجميع وسوم المواضيع المرتبطة بها مع ترتيب أكثر الآيات وسوماً (تتصدرها آية البقرة ٢:١٧٧ بـ ٢٣ وسماً موضوعياً عبر ٩ أبواب رئيسية، تليها المائدة ٥:٤٨ بـ ١٩ وسماً عبر ١١ باباً رئيسياً).
+   - لوحة إحصائيات تفاعلية ثنائية اللغة (`stats.html` و `stats_en.html`) تضم بطاقات مؤشرات، رسماً بيانياً تفاعلياً لتوزيع الوسوم، مستعرضاً قابلاً للبحث والتصفية، وجدولاً لجميع السور الـ ١١٤.
+   - **عرض وسوم المواضيع عند التمرير في نسخة الكتاب والمستعرض:** التمرير أو النقر على أي آية في `book.html` أو `index.html` يعرض نص الآية بالرسم العثماني مع جميع وسوم المواضيع المرتبطة بها والانتقال الفوري الموضعي إلى أي موضوع داخل الكتاب دون إعادة تحميل الصفحة.
+   - عرض SQLite تحليلي `v_ayah_topic_stats` ودوال `get_top_tagged_ayahs()` و `get_ayah_tag_summary()` في `src/db.py`.
 
 1. **نصوص الآيات الكريمة مدمجة بالكامل (`data/quran_topics_with_ayahs.json`):**
    - ملف JSON موسع بحجم **17.54 MB** يدمج النصوص القرآنية الأصيلة بالرسم العثماني مباشرة داخل كل موضوع واستشهاد بدلاً من الاكتفاء بالأرقام المجردة.
@@ -63,7 +69,7 @@
 | **إجمالي الاستشهادات المفردة والجامعة** | **١٢,٦٩٦** | استشهادات فردية ونطاقات آيات |
 | **إجمالي نصوص الآيات المدمجة** | **١٨,٥٢١** | نصوص الآيات بالرسم العثماني الموثق |
 | **نسبة المطابقة الشرعية** | **٩٩.٩٩١٪** | مطابقة كاملة عدا خطأ مطبعي واحد موثق في أصل الكتاب الورقي |
-| **الاختبارات البرمجية المؤتمتة** | **٢٩ / ٢٩ ناجحة** | اختبارات سلامة قاعدة البيانات، القيود، ووسوم الـ SEO |
+| **الاختبارات البرمجية المؤتمتة** | **١٥٢ / ١٥٢ ناجحة** | اختبارات قاعدة البيانات، إحصائيات الآيات، تطابق Python/JS، واختبارات المتصفح الشاملة |
 
 ---
 
@@ -75,6 +81,8 @@ QuranSubjectsIndex/
 ├── index_en.html                # البوابة الرئيسية والبحث التفاعلي (باللغة الإنجليزية)
 ├── book.html                    # قارئ صفحات الكتاب المطابق للأصل الورقي (باللغة العربية)
 ├── book_en.html                 # قارئ صفحات الكتاب المطابق للأصل الورقي (باللغة الإنجليزية)
+├── stats.html                   # لوحة إحصائيات ووسوم مواضيع الآيات التفاعلية (باللغة العربية)
+├── stats_en.html                # لوحة إحصائيات ووسوم مواضيع الآيات التفاعلية (باللغة الإنجليزية)
 ├── report.html                  # تقرير التدقيق والمقارنة المرئي الشامل (باللغة العربية)
 ├── report_en.html               # تقرير التدقيق والمقارنة المرئي الشامل (باللغة الإنجليزية)
 ├── 404.html                     # صفحة توجيه تفاعلية للأخطاء
@@ -89,12 +97,16 @@ QuranSubjectsIndex/
 ├── COMPARISON_REPORT.md         # التقرير الفني لنتائج التدقيق المقارن بين النماذج
 ├── build_db.py                  # مشغل بناء قاعدة بيانات SQLite
 ├── export_topics_with_ayahs.py  # مشغل توليد ملف JSON المدمج بنصوص الآيات
+├── export_ayah_statistics.py    # مشغل توليد ملف إحصائيات ووسوم الآيات (JSON)
 ├── assets/                      # شيفرة JavaScript المشتركة بين الصفحات العربية والإنجليزية
 │   ├── quran-meta.js            # أسماء السور وعدد آياتها
-│   ├── ayah-popover.js          # نافذة عرض نص الآية
+│   ├── topic-labels.js          # توحيد وتمييز تسميات وسوم المواضيع
+│   ├── ayah-popover.js          # نافذة عرض نص الآية ووسوم المواضيع المرتبطة بها
 │   ├── explorer.js              # مستكشف الموضوعات والبحث (index.html / index_en.html)
-│   └── book.js                  # التنقل والبحث في صفحات الكتاب (book.html / book_en.html)
+│   ├── book.js                  # التنقل والبحث في صفحات الكتاب (book.html / book_en.html)
+│   └── stats.js                 # لوحة إحصائيات ووسوم الآيات (stats.html / stats_en.html)
 ├── data/
+│   ├── quran_ayah_statistics.json   # ملف إحصائيات ووسوم مواضيع الآيات القرآنية (JSON)
 │   ├── quran_topics_with_ayahs.json # ملف البيانات المدمج بنصوص الآيات الكريمة كاملة (17.54 MB)
 │   ├── quran_topics.db          # قاعدة بيانات SQLite الشاملة (16.25 MB) مع FTS5
 │   ├── quran_topics.json        # قاعدة البيانات الذهبية المعتمدة وفق معايير مرقوم

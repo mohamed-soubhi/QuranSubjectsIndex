@@ -19,6 +19,7 @@ INPUTS = [
     "claude-extraction/quran_index.json",
     "claude-extraction/quran_index.html",
     "data/quran_text_hafs.json",
+    "data/quran_topics.json",
 ]
 PAGES = ["book.html", "book_en.html"]
 
@@ -60,3 +61,23 @@ def test_every_book_page_has_an_anchor():
         html = f.read()
     assert html.count("<section data-page=") == 0
     assert html.count('<section id="page-') == 48
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_citing_topic_has_one_data_tid_heading(page):
+    """Every topic in quran_topics.json that cites an Ayah must have exactly one data-tid heading."""
+    from collections import Counter
+    import re
+
+    with open(os.path.join(ROOT, "data", "quran_topics.json"), encoding="utf-8") as f:
+        raw_topics = json.load(f)["topics"]
+    citing_tids = {tid for tid, t in enumerate(raw_topics, 1) if t.get("references")}
+
+    with open(os.path.join(ROOT, page), encoding="utf-8") as f:
+        html = f.read()
+    found_tids = Counter(int(m) for m in re.findall(r'data-tid="(\d+)"', html))
+
+    missing = [tid for tid in citing_tids if found_tids[tid] == 0]
+    duplicates = [tid for tid in citing_tids if found_tids[tid] > 1]
+    assert missing == [], f"{page}: missing data-tid for citing topics: {missing[:10]}"
+    assert duplicates == [], f"{page}: duplicate data-tid for citing topics: {duplicates[:10]}"
