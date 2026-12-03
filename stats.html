@@ -702,6 +702,11 @@
       border-bottom: 1px solid var(--border);
       text-align: right;
       white-space: nowrap;
+      vertical-align: middle;
+    }
+    .surah-table th.num-col, .surah-table td.num-col {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
     }
     .surah-table th {
       background: #f1f5f9;
@@ -1030,15 +1035,15 @@
         <table class="surah-table" id="surahStatsTable">
           <thead>
             <tr>
-              <th data-sort-col="surah_number" scope="col">#</th>
+              <th data-sort-col="surah_number" scope="col" class="num-col">#</th>
               <th data-sort-col="surah_number" scope="col">السورة</th>
-              <th data-sort-col="total_ayahs" scope="col">عدد الآيات</th>
-              <th data-sort-col="tagged_ayahs" scope="col">الموسومة</th>
-              <th data-sort-col="untagged_ayahs" scope="col">غير مفهرسة</th>
-              <th data-sort-col="coverage_pct" scope="col">نسبة التغطية</th>
-              <th data-sort-col="total_tags" scope="col">إجمالي الوسوم</th>
-              <th data-sort-col="avg_tags_per_ayah" scope="col">متوسط الوسوم/آية</th>
-              <th data-sort-col="max_tags_in_surah" scope="col">أعلى آية (الوسوم)</th>
+              <th data-sort-col="total_ayahs" scope="col" class="num-col">عدد الآيات</th>
+              <th data-sort-col="tagged_ayahs" scope="col" class="num-col">الموسومة</th>
+              <th data-sort-col="untagged_ayahs" scope="col" class="num-col">غير مفهرسة</th>
+              <th data-sort-col="coverage_pct" scope="col" class="num-col">نسبة التغطية</th>
+              <th data-sort-col="total_tags" scope="col" class="num-col">إجمالي الوسوم</th>
+              <th data-sort-col="avg_tags_per_ayah" scope="col" class="num-col">متوسط الوسوم/آية</th>
+              <th data-sort-col="max_tags_in_surah" scope="col" class="num-col">أعلى آية (الوسوم)</th>
             </tr>
           </thead>
           <tbody id="surahStatsBody"></tbody>
@@ -1127,6 +1132,6 @@
   <script src="assets/quran-meta.js"></script>
   <script src="assets/topic-labels.js"></script>
   <script src="assets/ayah-popover.js"></script>
-  <script src="assets/stats.js?v=2.0.1"></script>
+  <script src="assets/stats.js?v=2.0.2"></script>
 </body>
 </html>

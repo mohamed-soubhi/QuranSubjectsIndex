@@ -502,28 +502,28 @@
 
       const untaggedCell = s.untagged_ayahs > 0
         ? `<button type="button" class="surah-untagged-btn" data-filter-surah-untagged="${s.surah_number}" title="${escapeHtml(STATS_TEXT.surahUntaggedTooltip(s.surah_number, s.untagged_ayahs))}">${formatNumber(s.untagged_ayahs)}</button>`
-        : '<span class="surah-zero-muted">0</span>';
+        : `<span class="surah-zero-muted">${formatNumber(0)}</span>`;
 
       return `
         <tr>
-          <td>${s.surah_number}</td>
+          <td class="num-col">${formatNumber(s.surah_number)}</td>
           <td>
             <button type="button" class="surah-filter-link" data-filter-surah="${s.surah_number}">
               ${escapeHtml(sName)}
             </button>
           </td>
-          <td>${formatNumber(s.total_ayahs)}</td>
-          <td>${formatNumber(s.tagged_ayahs)}</td>
-          <td>${untaggedCell}</td>
-          <td>
+          <td class="num-col">${formatNumber(s.total_ayahs)}</td>
+          <td class="num-col">${formatNumber(s.tagged_ayahs)}</td>
+          <td class="num-col">${untaggedCell}</td>
+          <td class="num-col">
             <div class="cov-cell">
               <span>${s.coverage_pct}%</span>
               <span class="cov-bar"><span style="width:${Math.min(100, s.coverage_pct)}%"></span></span>
             </div>
           </td>
-          <td><strong>${formatNumber(s.total_tags)}</strong></td>
-          <td>${s.avg_tags_per_ayah}</td>
-          <td>${topCell}</td>
+          <td class="num-col"><strong>${formatNumber(s.total_tags)}</strong></td>
+          <td class="num-col">${s.avg_tags_per_ayah}</td>
+          <td class="num-col">${topCell}</td>
         </tr>
       `;
     }).join('');
@@ -853,7 +853,7 @@
   async function init() {
     bindEvents();
     try {
-      const resp = await fetch('data/quran_ayah_statistics.json?v=2.0.1');
+      const resp = await fetch('data/quran_ayah_statistics.json?v=2.0.2');
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       statsData = await resp.json();
 
