@@ -853,7 +853,7 @@
   async function init() {
     bindEvents();
     try {
-      const resp = await fetch('data/quran_ayah_statistics.json');
+      const resp = await fetch('data/quran_ayah_statistics.json?v=2.0.1');
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       statsData = await resp.json();
 
