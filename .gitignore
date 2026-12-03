@@ -7,6 +7,7 @@ __pycache__/
 *.tmp
 *.jpg
 *.png
+!screenshots/*.png
 temp_*/
 data/columns/
 data/cache/
