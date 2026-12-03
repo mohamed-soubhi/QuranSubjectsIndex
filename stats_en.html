@@ -328,6 +328,8 @@
       cursor: pointer;
     }
     .kpi-jump-btn:hover { background: #ea580c; color: #ffffff; border-color: #ea580c; }
+    .kpi-jump-muted { background: #f1f5f9; color: #334155; border-color: #cbd5e1; margin-left: 4px; }
+    .kpi-jump-muted:hover { background: #0f5c4c; color: #ffffff; border-color: #0f5c4c; }
 
     /* Two-column Analytics Row */
     .analytics-grid {
@@ -535,6 +537,17 @@
     .metric-tags { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
     .metric-majors { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .metric-split { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .metric-untagged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .rank-pill-muted { background: #64748b; }
+    .ayah-card-untagged { border-color: #e2e8f0; background: #fcfcfd; }
+    .ayah-untagged-note { font-size: 0.8rem; color: #64748b; font-style: italic; }
+    .surah-untagged-btn {
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+      border-radius: 6px; padding: 0.1rem 0.55rem; font-family: var(--font-ui);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .surah-untagged-btn:hover { background: #0f5c4c; color: #ffffff; border-color: #0f5c4c; }
+    .surah-zero-muted { color: #94a3b8; font-weight: 600; }
 
     .ayah-quran-text {
       font-family: var(--font-quran);
@@ -854,6 +867,7 @@
         <button type="button" class="preset-tab" data-preset="top100" aria-pressed="false">Top 100 Ayahs</button>
         <button type="button" class="preset-tab" data-preset="cross" aria-pressed="false">Cross-Topic Leaders</button>
         <button type="button" class="preset-tab" data-preset="all" aria-pressed="false">All Tagged Ayahs (5,534)</button>
+        <button type="button" class="preset-tab" data-preset="untagged" aria-pressed="false">Untagged Ayahs (702)</button>
       </div>
 
       <div class="toolbar-grid">
@@ -894,6 +908,7 @@
               <th data-sort-col="surah_number" scope="col">Surah</th>
               <th data-sort-col="total_ayahs" scope="col">Total Ayahs</th>
               <th data-sort-col="tagged_ayahs" scope="col">Tagged</th>
+              <th data-sort-col="untagged_ayahs" scope="col">Untagged</th>
               <th data-sort-col="coverage_pct" scope="col">Coverage</th>
               <th data-sort-col="total_tags" scope="col">Total Tags</th>
               <th data-sort-col="avg_tags_per_ayah" scope="col">Avg Tags / Ayah</th>
@@ -962,6 +977,10 @@
       kpiMappingsSub: (single, range) => `${Number(single).toLocaleString('en-US')} single • ${Number(range).toLocaleString('en-US')} via range`,
       kpiAvgSub: (median, allAvg) => `Median: ${median} • Overall avg: ${allAvg}`,
       kpiUntaggedSub: (pct, topics) => `${pct}% of Quran • ${Number(topics).toLocaleString('en-US')} citing topics`,
+      viewUntaggedBtn: 'View list',
+      untaggedBadge: '0 topic tags',
+      untaggedNote: 'Not cited under any topic in the printed index.',
+      surahUntaggedTooltip: (s, cnt) => `View ${cnt} untagged Ayahs in Surah ${SURAH_NAMES_EN[s] || ''}`,
       distTooltip: (tags, count, pct) => `${tags} tags: ${count} Ayahs (${pct}%)`,
       majorBarMeta: (ayahs, mappings, topics) => `${Number(ayahs).toLocaleString('en-US')} Ayahs • ${Number(mappings).toLocaleString('en-US')} tags (${topics} topics)`,
       tagBadge: (n) => `${n} topic tags`,

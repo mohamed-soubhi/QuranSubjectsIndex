@@ -198,6 +198,12 @@ def test_stats_dashboard_renders_and_filters(open_page, path):
     page.fill("#ayahSearchInput", "5:48")
     page.wait_for_function("document.querySelectorAll('#ayahStatsList .ayah-stat-card').length === 1", timeout=5000)
     assert page.locator('#ayahStatsList .ayah-stat-card[data-ayah-key="5:48"]').count() == 1
+
+    # Switch to Untagged Ayahs tab and verify 0-tag Ayahs render cleanly
+    page.fill("#ayahSearchInput", "")
+    page.click('.preset-tab[data-preset="untagged"]')
+    page.wait_for_selector('#ayahStatsList .ayah-card-untagged[data-ayah-key="2:1"]', timeout=5000)
+    assert page.locator("#ayahStatsList .ayah-card-untagged").count() == 30
     assert page.errors == []
 
 

@@ -354,3 +354,26 @@ def get_ayah_tag_summary(db_path: Optional[str] = None) -> Dict[str, Any]:
         "max_major_topics_on_single_ayah": int(row["max_major_topics_on_single_ayah"] or 0),
         "total_unique_topics_citing_ayahs": int(citing_topics),
     }
+
+
+def get_untagged_ayahs(
+    surah_number: Optional[int] = None,
+    db_path: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Returns all canonical Ayahs with zero topic tags in Mushaf order."""
+    with _connect(db_path) as conn:
+        if surah_number is not None:
+            rows = conn.execute("""
+                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
+                FROM v_ayah_topic_stats
+                WHERE tag_count = 0 AND surah_number = ?
+                ORDER BY surah_number ASC, ayah_number ASC
+            """, (surah_number,)).fetchall()
+        else:
+            rows = conn.execute("""
+                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
+                FROM v_ayah_topic_stats
+                WHERE tag_count = 0
+                ORDER BY surah_number ASC, ayah_number ASC
+            """).fetchall()
+    return [dict(row) for row in rows]

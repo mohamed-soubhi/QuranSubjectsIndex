@@ -330,6 +330,8 @@
       cursor: pointer;
     }
     .kpi-jump-btn:hover { background: #ea580c; color: #ffffff; border-color: #ea580c; }
+    .kpi-jump-muted { background: #f1f5f9; color: #334155; border-color: #cbd5e1; margin-right: 4px; }
+    .kpi-jump-muted:hover { background: #0f5c4c; color: #ffffff; border-color: #0f5c4c; }
 
     /* Two-column Analytics Row */
     .analytics-grid {
@@ -608,6 +610,17 @@
     .metric-tags { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
     .metric-majors { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .metric-split { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .metric-untagged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .rank-pill-muted { background: #64748b; }
+    .ayah-card-untagged { border-color: #e2e8f0; background: #fcfcfd; }
+    .ayah-untagged-note { font-size: 0.82rem; color: #64748b; font-style: italic; }
+    .surah-untagged-btn {
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+      border-radius: 6px; padding: 0.1rem 0.55rem; font-family: var(--font-ui);
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .surah-untagged-btn:hover { background: #0f5c4c; color: #ffffff; border-color: #0f5c4c; }
+    .surah-zero-muted { color: #94a3b8; font-weight: 600; }
 
     .ayah-quran-text {
       font-family: var(--font-quran);
@@ -980,6 +993,7 @@
         <button type="button" class="preset-tab" data-preset="top100" aria-pressed="false">أعلى ١٠٠ آية</button>
         <button type="button" class="preset-tab" data-preset="cross" aria-pressed="false">الأكثر تنوعاً في الأبواب</button>
         <button type="button" class="preset-tab" data-preset="all" aria-pressed="false">جميع الآيات الموسومة (٥٥٣٤)</button>
+        <button type="button" class="preset-tab" data-preset="untagged" aria-pressed="false">الآيات غير المفهرسة (٧٠٢)</button>
       </div>
 
       <div class="toolbar-grid">
@@ -1020,6 +1034,7 @@
               <th data-sort-col="surah_number" scope="col">السورة</th>
               <th data-sort-col="total_ayahs" scope="col">عدد الآيات</th>
               <th data-sort-col="tagged_ayahs" scope="col">الموسومة</th>
+              <th data-sort-col="untagged_ayahs" scope="col">غير مفهرسة</th>
               <th data-sort-col="coverage_pct" scope="col">نسبة التغطية</th>
               <th data-sort-col="total_tags" scope="col">إجمالي الوسوم</th>
               <th data-sort-col="avg_tags_per_ayah" scope="col">متوسط الوسوم/آية</th>
@@ -1088,6 +1103,10 @@
       kpiMappingsSub: (single, range) => `${Number(single).toLocaleString('ar-EG')} مفردة • ${Number(range).toLocaleString('ar-EG')} ضمن نطاق`,
       kpiAvgSub: (median, allAvg) => `الوسيط: ${median} • المتوسط العام: ${allAvg}`,
       kpiUntaggedSub: (pct, topics) => `${pct}% من القرآن • ${Number(topics).toLocaleString('ar-EG')} موضوعاً مستشهداً`,
+      viewUntaggedBtn: 'عرض القائمة',
+      untaggedBadge: '٠ وسوم (غير مفهرسة)',
+      untaggedNote: 'هذه الآية غير مدرجة تحت أي موضوع في الفهرس المطبوع.',
+      surahUntaggedTooltip: (s, cnt) => `عرض الآيات غير المفهرسة (${cnt}) في سورة ${SURAH_NAMES_AR[s] || ''}`,
       distTooltip: (tags, count, pct) => `${tags} وسوم: ${count} آية (${pct}%)`,
       majorBarMeta: (ayahs, mappings, topics) => `${Number(ayahs).toLocaleString('ar-EG')} آية • ${Number(mappings).toLocaleString('ar-EG')} وسم (${topics} موضوعاً)`,
       tagBadge: (n) => `${n} وسم موضوعي`,

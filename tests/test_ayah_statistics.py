@@ -8,7 +8,7 @@ import subprocess
 
 import pytest
 
-from src.db import get_ayah_tag_summary, get_connection, get_top_tagged_ayahs
+from src.db import get_ayah_tag_summary, get_connection, get_top_tagged_ayahs, get_untagged_ayahs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATS_JSON_PATH = os.path.join(ROOT, "data", "quran_ayah_statistics.json")
@@ -47,6 +47,17 @@ def test_stats_json_schema_and_summary(stats_data):
     assert stats_data["top_cross_major_ayahs"][0]["key"] == "5:48"
     assert stats_data["top_cross_major_ayahs"][0]["major_topic_count"] == 11
     assert stats_data["top_cross_major_ayahs"][0]["tag_count"] == 19
+
+    untagged = stats_data["untagged_ayahs"]
+    assert len(untagged) == 702
+    assert len(set(untagged)) == 702
+    assert set(untagged).isdisjoint(stats_data["ayahs"].keys())
+    assert untagged[0] == "2:1"
+
+    db_untagged = [f"{r['surah_number']}:{r['ayah_number']}" for r in get_untagged_ayahs()]
+    assert db_untagged == untagged
+    baqarah_untagged = [r["ayah_number"] for r in get_untagged_ayahs(surah_number=2)]
+    assert baqarah_untagged == [1, 35, 88, 124, 138, 182]
 
 
 def test_distribution_continuous_and_sums_to_kufi_total(stats_data):

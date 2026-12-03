@@ -11,11 +11,12 @@
   let statsData = null;
   let quranTexts = null;
   let allAyahRows = [];
+  let untaggedAyahRows = [];
   let filteredRows = [];
   let visibleCount = PAGE_SIZE;
 
   const state = {
-    preset: 'top25',    // 'top25' | 'top100' | 'cross' | 'all'
+    preset: 'top25',    // 'top25' | 'top100' | 'cross' | 'all' | 'untagged'
     query: '',
     surah: '',
     major: '',
@@ -110,10 +111,11 @@
     }
 
     set('kpiUntaggedVal', formatNumber(summary.untagged_ayahs));
-    set('kpiUntaggedSub', STATS_TEXT.kpiUntaggedSub(
-      (100 - summary.coverage_pct).toFixed(2),
-      summary.total_unique_topics_citing_ayahs
-    ));
+    set(
+      'kpiUntaggedSub',
+      `${STATS_TEXT.kpiUntaggedSub((100 - summary.coverage_pct).toFixed(2), summary.total_unique_topics_citing_ayahs)} ` +
+      `<button type="button" class="kpi-jump-btn kpi-jump-muted" data-jump-untagged="1">${escapeHtml(STATS_TEXT.viewUntaggedBtn)}</button>`
+    );
   }
 
   function renderDistribution(distribution) {
@@ -125,7 +127,7 @@
       const heightPct = d.ayah_count > 0 ? Math.max(4, Math.round((d.ayah_count / maxCount) * 100)) : 0;
       const isZero = d.tag_count === 0;
       const isEmpty = d.ayah_count === 0;
-      const isActive = state.exactTags === d.tag_count;
+      const isActive = state.exactTags === d.tag_count || (isZero && state.preset === 'untagged' && state.exactTags == null);
       const tip = STATS_TEXT.distTooltip(d.tag_count, d.ayah_count, d.pct);
       const cls = [
         'dist-bar-col',
@@ -136,7 +138,7 @@
 
       return `
         <button type="button" class="${cls}" data-dist-tags="${d.tag_count}"
-                ${isZero || isEmpty ? 'disabled' : ''}
+                ${isEmpty ? 'disabled' : ''}
                 title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">
           <span class="dist-count">${d.ayah_count > 0 ? formatNumber(d.ayah_count) : ''}</span>
           <span class="dist-track">
@@ -237,15 +239,69 @@
     rows.forEach((r, idx) => { r.globalRank = idx + 1; });
 
     allAyahRows = rows;
+
+    // Build untagged Ayah rows in Mushaf order from JSON (fallback to SURAH_MAX_AYAHS diff)
+    const untaggedKeys = Array.isArray(statsData.untagged_ayahs) ? statsData.untagged_ayahs : [];
+    const uRows = [];
+    if (untaggedKeys.length > 0) {
+      untaggedKeys.forEach((key, idx) => {
+        const parts = key.split(':');
+        const surah = Number(parts[0]);
+        const ayah = Number(parts[1]);
+        uRows.push({
+          key,
+          surah,
+          ayah,
+          tagCount: 0,
+          singleCount: 0,
+          rangeCount: 0,
+          majorCount: 0,
+          topics: [],
+          majors: new Set(),
+          globalRank: idx + 1,
+          _topicsNorm: '',
+          _surahNorm: normalizeArabic(`${surah} ${SURAH_NAMES_AR[surah] || ''} ${SURAH_NAMES_EN[surah] || ''}`),
+          _textNorm: null,
+        });
+      });
+    } else if (typeof SURAH_MAX_AYAHS !== 'undefined') {
+      let rank = 0;
+      for (let s = 1; s <= 114; s++) {
+        const maxA = SURAH_MAX_AYAHS[s] || 0;
+        for (let a = 1; a <= maxA; a++) {
+          const key = `${s}:${a}`;
+          if (!ayahsObj[key]) {
+            rank++;
+            uRows.push({
+              key,
+              surah: s,
+              ayah: a,
+              tagCount: 0,
+              singleCount: 0,
+              rangeCount: 0,
+              majorCount: 0,
+              topics: [],
+              majors: new Set(),
+              globalRank: rank,
+              _topicsNorm: '',
+              _surahNorm: normalizeArabic(`${s} ${SURAH_NAMES_AR[s] || ''} ${SURAH_NAMES_EN[s] || ''}`),
+              _textNorm: null,
+            });
+          }
+        }
+      }
+    }
+    untaggedAyahRows = uRows;
   }
 
   function applyFiltersAndRender() {
-    let base = allAyahRows;
+    const isUntaggedView = state.preset === 'untagged' || state.exactTags === 0;
+    let base = isUntaggedView ? untaggedAyahRows : allAyahRows;
 
     const hasCustomFilter = Boolean(state.query || state.surah || state.major || state.exactTags != null);
 
     // Apply preset only when no narrowing filter is active, or let presets define sort & slice
-    if (!hasCustomFilter) {
+    if (!isUntaggedView && !hasCustomFilter) {
       if (state.preset === 'top25') {
         base = allAyahRows.slice(0, 25);
       } else if (state.preset === 'top100') {
@@ -284,8 +340,10 @@
       return true;
     });
 
-    // Sort according to state.sort (except 'cross' preset with default sort)
-    if (state.preset !== 'cross' || hasCustomFilter || state.sort !== 'tags') {
+    // Sort according to state.sort (untagged rows always stay in Mushaf order)
+    if (isUntaggedView) {
+      filteredRows = filteredRows.slice().sort((a, b) => (a.surah - b.surah) || (a.ayah - b.ayah));
+    } else if (state.preset !== 'cross' || hasCustomFilter || state.sort !== 'tags') {
       filteredRows = filteredRows.slice().sort((a, b) => {
         if (state.sort === 'majors') {
           return (b.majorCount - a.majorCount) || (b.tagCount - a.tagCount) || (a.surah - b.surah) || (a.ayah - b.ayah);
@@ -362,37 +420,47 @@
     const bookPage = STATS_TEXT.bookPage;
 
     container.innerHTML = slice.map((row, idx) => {
-      const rankNum = (state.preset === 'cross' && state.sort === 'tags') ? (idx + 1) : row.globalRank;
+      const isUntagged = row.tagCount === 0;
+      const rankNum = isUntagged
+        ? (idx + 1)
+        : ((state.preset === 'cross' && state.sort === 'tags') ? (idx + 1) : row.globalRank);
       const ayahText = quranTexts ? (quranTexts[row.key] || '') : '';
-      const chipsHtml = row.topics.map(t => {
-        const label = TopicLabels.getChipDisplayText(t, row.topics);
-        const tip = TopicLabels.formatTopicTooltip(t, isEn);
-        const page = t.page || '';
-        const href = `${bookPage}?page=${page}&tid=${t.id}#page-${page}`;
-        return `<a href="${href}" class="stat-topic-chip" title="${escapeHtml(tip)}">${escapeHtml(label)}</a>`;
-      }).join('');
+
+      const metricsHtml = isUntagged
+        ? `<span class="metric-badge metric-untagged">${escapeHtml(STATS_TEXT.untaggedBadge)}</span>`
+        : `
+            <span class="metric-badge metric-tags">${escapeHtml(STATS_TEXT.tagBadge(row.tagCount))}</span>
+            <span class="metric-badge metric-majors">${escapeHtml(STATS_TEXT.majorBadge(row.majorCount))}</span>
+            <span class="metric-badge metric-split" title="${escapeHtml(STATS_TEXT.splitTooltip(row.singleCount, row.rangeCount))}">
+              ${escapeHtml(STATS_TEXT.splitBadge(row.singleCount, row.rangeCount))}
+            </span>
+          `;
+
+      const tagsHtml = isUntagged
+        ? `<div class="ayah-untagged-note">${escapeHtml(STATS_TEXT.untaggedNote)}</div>`
+        : `<div class="ayah-tags-wrap">${row.topics.map(t => {
+            const label = TopicLabels.getChipDisplayText(t, row.topics);
+            const tip = TopicLabels.formatTopicTooltip(t, isEn);
+            const page = t.page || '';
+            const href = `${bookPage}?page=${page}&tid=${t.id}#page-${page}`;
+            return `<a href="${href}" class="stat-topic-chip" title="${escapeHtml(tip)}">${escapeHtml(label)}</a>`;
+          }).join('')}</div>`;
 
       return `
-        <article class="ayah-stat-card" data-ayah-key="${row.key}">
+        <article class="ayah-stat-card${isUntagged ? ' ayah-card-untagged' : ''}" data-ayah-key="${row.key}">
           <div class="ayah-card-top">
             <div class="ayah-card-id">
-              <span class="rank-pill">#${rankNum}</span>
+              <span class="rank-pill${isUntagged ? ' rank-pill-muted' : ''}">#${rankNum}</span>
               <span class="a-ref ayah-key-pill" tabindex="0" role="button"
                     data-s="${row.surah}" data-from="${row.ayah}" data-to="${row.ayah}"
                     title="${escapeHtml(STATS_TEXT.refTooltip)}">
                 ${escapeHtml(STATS_TEXT.surahAyahLabel(row.surah, row.ayah))}
               </span>
             </div>
-            <div class="ayah-card-metrics">
-              <span class="metric-badge metric-tags">${escapeHtml(STATS_TEXT.tagBadge(row.tagCount))}</span>
-              <span class="metric-badge metric-majors">${escapeHtml(STATS_TEXT.majorBadge(row.majorCount))}</span>
-              <span class="metric-badge metric-split" title="${escapeHtml(STATS_TEXT.splitTooltip(row.singleCount, row.rangeCount))}">
-                ${escapeHtml(STATS_TEXT.splitBadge(row.singleCount, row.rangeCount))}
-              </span>
-            </div>
+            <div class="ayah-card-metrics">${metricsHtml}</div>
           </div>
           ${ayahText ? `<p class="ayah-quran-text">${escapeHtml(ayahText)} <span class="ayah-end-mark">﴿${row.ayah}﴾</span></p>` : ''}
-          <div class="ayah-tags-wrap">${chipsHtml}</div>
+          ${tagsHtml}
         </article>
       `;
     }).join('');
@@ -432,6 +500,10 @@
         `;
       }
 
+      const untaggedCell = s.untagged_ayahs > 0
+        ? `<button type="button" class="surah-untagged-btn" data-filter-surah-untagged="${s.surah_number}" title="${escapeHtml(STATS_TEXT.surahUntaggedTooltip(s.surah_number, s.untagged_ayahs))}">${formatNumber(s.untagged_ayahs)}</button>`
+        : '<span class="surah-zero-muted">0</span>';
+
       return `
         <tr>
           <td>${s.surah_number}</td>
@@ -442,6 +514,7 @@
           </td>
           <td>${formatNumber(s.total_ayahs)}</td>
           <td>${formatNumber(s.tagged_ayahs)}</td>
+          <td>${untaggedCell}</td>
           <td>
             <div class="cov-cell">
               <span>${s.coverage_pct}%</span>
@@ -469,6 +542,10 @@
     state.surah = '';
     state.major = '';
     state.exactTags = null;
+    if (state.preset === 'untagged') {
+      state.preset = 'top25';
+      syncPresetTabs();
+    }
     const searchEl = document.getElementById('ayahSearchInput');
     const surahEl = document.getElementById('surahFilter');
     const majorEl = document.getElementById('majorFilter');
@@ -480,6 +557,28 @@
       renderMajorTopicBars(statsData.major_topic_stats);
     }
     applyFiltersAndRender();
+  }
+
+  function showUntaggedList(surahNumber) {
+    state.preset = 'untagged';
+    state.query = '';
+    state.major = '';
+    state.exactTags = null;
+    state.surah = surahNumber ? String(surahNumber) : '';
+    syncPresetTabs();
+    const searchEl = document.getElementById('ayahSearchInput');
+    const surahEl = document.getElementById('surahFilter');
+    const majorEl = document.getElementById('majorFilter');
+    if (searchEl) searchEl.value = '';
+    if (surahEl) surahEl.value = state.surah;
+    if (majorEl) majorEl.value = '';
+    if (statsData) {
+      renderDistribution(statsData.distribution);
+      renderMajorTopicBars(statsData.major_topic_stats);
+    }
+    applyFiltersAndRender();
+    const explorer = document.getElementById('ayah-explorer-section');
+    if (explorer) explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function jumpToAyah(key) {
@@ -552,8 +651,21 @@
 
     document.querySelectorAll('.preset-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.preset = btn.getAttribute('data-preset');
+        const nextPreset = btn.getAttribute('data-preset');
+        state.preset = nextPreset;
+        if (nextPreset === 'untagged') {
+          state.major = '';
+          state.exactTags = null;
+          const majorEl = document.getElementById('majorFilter');
+          if (majorEl) majorEl.value = '';
+        } else if (state.exactTags === 0) {
+          state.exactTags = null;
+        }
         syncPresetTabs();
+        if (statsData) {
+          renderDistribution(statsData.distribution);
+          renderMajorTopicBars(statsData.major_topic_stats);
+        }
         applyFiltersAndRender();
       });
     });
@@ -570,11 +682,43 @@
       const distBtn = e.target.closest && e.target.closest('.dist-bar-col[data-dist-tags]');
       if (distBtn && !distBtn.disabled) {
         const val = Number(distBtn.getAttribute('data-dist-tags'));
-        state.exactTags = (state.exactTags === val) ? null : val;
+        if (val === 0) {
+          if (state.exactTags === 0 || state.preset === 'untagged') {
+            state.exactTags = null;
+            state.preset = 'top25';
+          } else {
+            state.exactTags = 0;
+            state.preset = 'untagged';
+            state.major = '';
+            const majorEl = document.getElementById('majorFilter');
+            if (majorEl) majorEl.value = '';
+          }
+          syncPresetTabs();
+        } else {
+          if (state.preset === 'untagged') {
+            state.preset = 'all';
+            syncPresetTabs();
+          }
+          state.exactTags = (state.exactTags === val) ? null : val;
+        }
         if (statsData) renderDistribution(statsData.distribution);
         applyFiltersAndRender();
         const explorer = document.getElementById('ayah-explorer-section');
-        if (explorer && state.exactTags != null) explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (explorer && (state.exactTags != null || state.preset === 'untagged')) {
+          explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
+      const jumpUntaggedBtn = e.target.closest && e.target.closest('[data-jump-untagged]');
+      if (jumpUntaggedBtn) {
+        showUntaggedList('');
+        return;
+      }
+
+      const surahUntaggedBtn = e.target.closest && e.target.closest('.surah-untagged-btn[data-filter-surah-untagged]');
+      if (surahUntaggedBtn) {
+        showUntaggedList(surahUntaggedBtn.getAttribute('data-filter-surah-untagged'));
         return;
       }
 
@@ -582,9 +726,17 @@
       if (majorBtn) {
         const mTitle = majorBtn.getAttribute('data-major-filter');
         state.major = (state.major === mTitle) ? '' : mTitle;
+        if (state.major && (state.preset === 'untagged' || state.exactTags === 0)) {
+          state.preset = 'all';
+          state.exactTags = null;
+          syncPresetTabs();
+        }
         const majorSelectEl = document.getElementById('majorFilter');
         if (majorSelectEl) majorSelectEl.value = state.major;
-        if (statsData) renderMajorTopicBars(statsData.major_topic_stats);
+        if (statsData) {
+          renderDistribution(statsData.distribution);
+          renderMajorTopicBars(statsData.major_topic_stats);
+        }
         applyFiltersAndRender();
         const explorer = document.getElementById('ayah-explorer-section');
         if (explorer && state.major) explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -595,9 +747,11 @@
       if (surahBtn) {
         state.surah = surahBtn.getAttribute('data-filter-surah');
         state.preset = 'all';
+        if (state.exactTags === 0) state.exactTags = null;
         syncPresetTabs();
         const surahSelectEl = document.getElementById('surahFilter');
         if (surahSelectEl) surahSelectEl.value = state.surah;
+        if (statsData) renderDistribution(statsData.distribution);
         applyFiltersAndRender();
         const explorer = document.getElementById('ayah-explorer-section');
         if (explorer) explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -677,6 +831,7 @@
     }
     if (tagsParam && /^\d+$/.test(tagsParam)) {
       state.exactTags = Number(tagsParam);
+      if (state.exactTags === 0) state.preset = 'untagged';
       scrollToExplorer = true;
     }
     if (majorParam) {

@@ -215,9 +215,18 @@ def generate_ayah_statistics(
             ma["ayahs"].add(key)
             ma["mappings"] += 1
 
+    # Build list of untagged Ayahs in Mushaf order (all canonical Ayahs with 0 tags)
+    untagged_ayahs_list: List[str] = []
+    for s_num in range(1, 115):
+        s_total = int(SURAHS[s_num]["total_ayahs"])
+        for a_num in range(1, s_total + 1):
+            key = f"{s_num}:{a_num}"
+            if key in quran_text and key not in ayahs_map:
+                untagged_ayahs_list.append(key)
+
     total_ayahs = len(quran_text)
     tagged_ayahs = len(ayahs_map)
-    untagged_ayahs = total_ayahs - tagged_ayahs
+    untagged_ayahs = len(untagged_ayahs_list)
     total_tag_mappings = total_single_mappings + total_range_mappings
 
     tag_counts_list = [len(v["t"]) for v in ayahs_map.values()]
@@ -331,6 +340,7 @@ def generate_ayah_statistics(
         "major_topic_stats": major_topic_stats,
         "topics": {str(tid): citing_topics[tid] for tid in sorted(citing_topics.keys())},
         "ayahs": ayahs_map,
+        "untagged_ayahs": untagged_ayahs_list,
     }
 
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
