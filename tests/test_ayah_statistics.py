@@ -201,3 +201,71 @@ process.stdout.write(JSON.stringify(idx));
     assert set(js_idx["ayahs"].keys()) == set(stats_data["ayahs"].keys())
     for key, py_rec in stats_data["ayahs"].items():
         assert js_idx["ayahs"][key] == py_rec["t"], f"Topic ID list mismatch for Ayah {key}"
+
+
+def test_untagged_ayahs_absent_from_all_ranges_and_book_sources(stats_data):
+    """Cross-checks untagged_ayahs against all ranges in quran_topics.json, SQLite
+    reference_ayahs, book.html .a-ref spans, and quran_topics_book.json."""
+    import re
+
+    untagged = set(stats_data["untagged_ayahs"])
+
+    # 1. data/quran_topics.json (including guard against inverted ranges)
+    with open(TOPICS_JSON_PATH, "r", encoding="utf-8") as f:
+        raw_topics = json.load(f)["topics"]
+    covered_json = set()
+    for t in raw_topics:
+        for ref in t.get("references", []):
+            s = int(ref["surah_number"])
+            for a in ref.get("ayahs", []):
+                if isinstance(a, list):
+                    lo, hi = sorted((int(a[0]), int(a[1])))
+                    assert int(a[0]) <= int(a[1]), f"Inverted range in quran_topics.json: {s}:{a}"
+                    covered_json.update(f"{s}:{n}" for n in range(lo, hi + 1))
+                else:
+                    covered_json.add(f"{s}:{int(a)}")
+    assert untagged.isdisjoint(covered_json)
+
+    # 2. SQLite reference_ayahs
+    conn = get_connection()
+    try:
+        inverted = conn.execute(
+            "SELECT COUNT(*) FROM reference_ayahs WHERE from_ayah > to_ayah"
+        ).fetchone()[0]
+        assert inverted == 0
+        for key in untagged:
+            s, a = map(int, key.split(":"))
+            hit = conn.execute(
+                "SELECT 1 FROM reference_ayahs WHERE surah_number = ? AND from_ayah <= ? AND to_ayah >= ? LIMIT 1",
+                (s, a, a),
+            ).fetchone()
+            assert hit is None, f"Untagged Ayah {key} matched SQLite reference_ayahs"
+    finally:
+        conn.close()
+
+    # 3. book.html .a-ref spans
+    with open(os.path.join(ROOT, "book.html"), "r", encoding="utf-8") as f:
+        book_html = f.read()
+    covered_book = set()
+    for s_str, f_str, t_str in re.findall(
+        r'class="a-ref" data-s="(\d+)" data-from="(\d+)" data-to="(\d+)"', book_html
+    ):
+        s, f_a, t_a = int(s_str), int(f_str), int(t_str)
+        assert f_a <= t_a, f"Inverted .a-ref range in book.html: {s}:{f_a}-{t_a}"
+        covered_book.update(f"{s}:{n}" for n in range(f_a, t_a + 1))
+    assert untagged.isdisjoint(covered_book)
+
+    # 4. data/quran_topics_book.json
+    with open(os.path.join(ROOT, "data", "quran_topics_book.json"), "r", encoding="utf-8") as f:
+        book_json = json.load(f)
+    covered_book_json = set()
+    for p in book_json["pages"]:
+        for b in p["blocks"]:
+            for cit in b.get("citations", []):
+                s = cit["surah_number"]
+                for ar in cit.get("ayah_ranges", []):
+                    f_a, t_a = ar["from_ayah"], ar["to_ayah"]
+                    if f_a is not None and t_a is not None:
+                        assert f_a <= t_a, f"Inverted range in quran_topics_book.json: {s}:{f_a}-{t_a}"
+                        covered_book_json.update(f"{s}:{n}" for n in range(f_a, t_a + 1))
+    assert untagged.isdisjoint(covered_book_json)
