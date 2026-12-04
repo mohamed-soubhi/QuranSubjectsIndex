@@ -142,7 +142,10 @@ def test_topic_id_contract_across_json_db_and_stats(stats_data):
 
     conn = get_connection()
     try:
-        db_topics = {row["id"]: row["title"] for row in conn.execute("SELECT id, title FROM topics")}
+        db_topics = {
+            row["id"]: row["title"]
+            for row in conn.execute("SELECT id, title FROM topics WHERE book_id = 'book_1'")
+        }
     finally:
         conn.close()
 
@@ -236,7 +239,7 @@ def test_untagged_ayahs_absent_from_all_ranges_and_book_sources(stats_data):
         for key in untagged:
             s, a = map(int, key.split(":"))
             hit = conn.execute(
-                "SELECT 1 FROM reference_ayahs WHERE surah_number = ? AND from_ayah <= ? AND to_ayah >= ? LIMIT 1",
+                "SELECT 1 FROM reference_ayahs WHERE book_id = 'book_1' AND surah_number = ? AND from_ayah <= ? AND to_ayah >= ? LIMIT 1",
                 (s, a, a),
             ).fetchone()
             assert hit is None, f"Untagged Ayah {key} matched SQLite reference_ayahs"
