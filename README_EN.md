@@ -1,7 +1,8 @@
 # QuranSubjectsIndex (فهارس مواضيع القرآن الكريم)
 
+[![Release](https://img.shields.io/badge/Release-v3.0.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
 [![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![Combined Coverage](https://img.shields.io/badge/Combined_Coverage-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
+[![Combined Coverage](https://img.shields.io/badge/Combined_Coverage-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 [![Itqan Community](https://img.shields.io/badge/Itqan-Community_Page-0f5c4c.svg)](https://community.itqan.dev/d/1040)
 [![Surahs](https://img.shields.io/badge/Surahs-114%2F114-blue.svg)](#book-comparison--combined-coverage)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-lightgrey.svg)](LICENSE)
@@ -10,16 +11,17 @@
 An open-source scholarly digitization, multi-model verification, and unified database project uniting **two printed Quranic thematic index books** in a single searchable web portal and relational multi-book database (**JSON** & **SQLite**), strictly adhering to **Hafs 'an 'Asim** (Kufi count: **114 Surahs / 6,236 Ayahs**) and **Marqoom** Quranic data standards:
 
 1. **📘 Book 1 — *Fahras Mawadi Al-Quran* ([`fahras_book_en.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html)):** Printed Mushaf thematic appendix (48 pages, `BOOK_27464_1.pdf`) — **1,292 topics**, **18,521 Ayah links**, **5,534 unique Ayahs covered (88.74%)**.
-2. **📗 Book 2 — *Mujam Mawadi Al-Quran* ([`mujam_book.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html), Arabic only for now):** Prepared by **Muhammad Fayiz Kamil** and reviewed by **Dr. Ali Abu Al-Khayr** (32 pages appended to *Mu'allim Al-Tajwid* Mushaf) — **868 topics**, **17,676 Ayah links**, **6,187 unique Ayahs covered (99.21%)**, with visually audited documentation of **30 printed-book errata** and **12 OCR/parser fixes**.
-3. **🔗 Combined Coverage ([`combined_stats.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html), Arabic only for now):** **6,230 of 6,236 Ayahs covered (99.90%)** across **36,197 deduplicated topic–Ayah mappings** and **110 / 114 Surahs at 100% coverage** — leaving only **6 Ayahs** untagged in both books (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
+2. **📗 Book 2 — *Mujam Mawadi Al-Quran* ([`mujam_book_en.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book_en.html)):** Prepared by **Muhammad Fayiz Kamil** and reviewed by **Dr. Ali Abu Al-Khayr** (32 pages appended to *Mu'allim Al-Tajwid* Mushaf) — **868 topics**, **17,676 Ayah links**, **6,187 unique Ayahs covered (99.21%)**, with visually audited documentation of **30 printed-book errata** and **12 OCR/parser fixes**.
+3. **🔗 Combined Coverage ([`combined_stats_en.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)):** **6,230 of 6,236 Ayahs covered (99.90%)** across **36,197 deduplicated topic–Ayah mappings** and **110 / 114 Surahs at 100% coverage** — leaving only **6 Ayahs** untagged in both books (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
 > 💬 **Project Discussion on Itqan Community:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
+> 📦 **Latest Release (`v3.0.0`):** [Direct Dataset & SQLite Downloads](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
 
 ### Live Portal Links (GitHub Pages)
 - **Unified Multi-Book Explorer:** [Arabic (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Arabic README (`README.md`)](README.md)
 - **Book 1 (*Fahras*):** [Book Reader AR (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [Book Reader EN (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [Statistics AR (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [Statistics EN (`stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html) • [Audit Report EN (`report_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html)
-- **Book 2 (*Mujam* — Arabic only for now; English UI in Phase 2b):** [Book Reader (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [Standalone Statistics (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [Errata Report (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [Comparison Audit (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
-- **Combined Analytics (Arabic only for now):** [Combined Statistics (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
+- **Book 2 (*Mujam*):** [Book Reader AR (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [Book Reader EN (`mujam_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book_en.html) • [Statistics AR (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [Statistics EN (`mujam_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats_en.html) • [Errata Report AR (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [Comparison Audit AR (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
+- **Combined Analytics:** [Combined Statistics AR (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html) • [Combined Statistics EN (`combined_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 
 ---
 
@@ -27,8 +29,8 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 
 | Metric | 📘 Book 1 (*Fahras*) | 📗 Book 2 (*Mujam*) | 🔗 Combined (Both Books) |
 | :--- | :---: | :---: | :---: |
-| **Digital Reader** | [`fahras_book_en.html`](fahras_book_en.html) / [`fahras_book.html`](fahras_book.html) | [`mujam_book.html`](mujam_book.html) *(AR)* | Multi-Book Explorer [`index_en.html`](index_en.html) |
-| **Standalone Statistics** | [`stats_en.html`](stats_en.html) / [`stats.html`](stats.html) | [`mujam_stats.html`](mujam_stats.html) *(AR)* | [`combined_stats.html`](combined_stats.html) *(AR)* |
+| **Digital Reader** | [`fahras_book_en.html`](fahras_book_en.html) / [`fahras_book.html`](fahras_book.html) | [`mujam_book_en.html`](mujam_book_en.html) / [`mujam_book.html`](mujam_book.html) | Multi-Book Explorer [`index_en.html`](index_en.html) |
+| **Standalone Statistics** | [`stats_en.html`](stats_en.html) / [`stats.html`](stats.html) | [`mujam_stats_en.html`](mujam_stats_en.html) / [`mujam_stats.html`](mujam_stats.html) | [`combined_stats_en.html`](combined_stats_en.html) / [`combined_stats.html`](combined_stats.html) |
 | **Author / Supervisor** | Printed Mushaf appendix (48 pp.) | Muhammad Fayiz Kamil / Dr. Ali Abu Al-Khayr (32 pp.) | 2 Curated Sources |
 | **Topic Nodes (Citing)** | **1,292** (1,126 citing) | **868** (744 citing) | **2,160** (1,870 citing) |
 | **Major Chapters** | 15 | 14 | 29 |
@@ -44,16 +46,16 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 
 ---
 
-## Visual Preview
+## Animated Interactive Preview (GIF)
 
-### 1. Interactive Portal & Regex Topic Explorer (`index.html`)
-![Interactive Portal & Regex Topic Explorer](screenshots/01_home_page.png)
+### 1. Unified Multi-Book Portal & Explorer (`index.html` / `index_en.html`)
+![Animated demo of the unified multi-book portal and explorer](screenshots/01_home_explorer.gif)
 
-### 2. Comprehensive Statistics Dashboard & Tag Distributions (`stats.html`)
-![Comprehensive Statistics Dashboard](screenshots/02_stats_overview.png)
+### 2. Three-Tab Statistics Suite: Combined, Book 2 & Book 1 (`combined_stats_en.html` • `mujam_stats_en.html` • `stats_en.html`)
+![Animated demo of the 3-tab combined and standalone statistics suite](screenshots/02_stats_suite.gif)
 
-### 3. Printed Book Replica with Hover Ayah Text & Topic Tags (`fahras_book.html`)
-![Printed Book Replica with Hover Topic Tags](screenshots/04_book_first_page_with_tags.png)
+### 3. Dual Printed Book Replicas with Ayah Text & Topic Tag Popovers (`mujam_book_en.html` • `fahras_book_en.html`)
+![Animated demo of both printed book readers and Ayah popovers](screenshots/03_books_popover.gif)
 
 ---
 

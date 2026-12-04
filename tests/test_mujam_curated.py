@@ -328,15 +328,33 @@ def test_combined_statistics_json_and_switcher_tabs():
     TagChecker().feed(html_text)
     assert not stack and not errors, f"HTML errors in combined_stats.html: unclosed={stack}, mismatched={errors}"
 
-    # Verify the 3-tab statistics switcher bar is present across all statistics pages
+    # Verify the 3-tab statistics switcher bar is present across all Arabic & English statistics pages
     for page_path, expected_links in [
         ("stats.html", ['href="stats.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
-        ("stats_en.html", ['href="stats_en.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
+        ("stats_en.html", ['href="stats_en.html"', 'href="mujam_stats_en.html"', 'href="combined_stats_en.html"']),
         ("mujam_stats.html", ['href="stats.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
+        ("mujam_stats_en.html", ['href="stats_en.html"', 'href="mujam_stats_en.html"', 'href="combined_stats_en.html"']),
         ("combined_stats.html", ['href="stats.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
+        ("combined_stats_en.html", ['href="stats_en.html"', 'href="mujam_stats_en.html"', 'href="combined_stats_en.html"']),
     ]:
         txt = Path(page_path).read_text(encoding="utf-8")
         assert 'class="stats-switcher-bar"' in txt, f"Missing switcher bar in {page_path}"
         for lnk in expected_links:
             assert lnk in txt, f"Missing tab link {lnk} in {page_path}"
+
+    # Verify well-formedness & hreflang parity on the Phase 2b English pages
+    for ar_p, en_p in [
+        ("mujam_book.html", "mujam_book_en.html"),
+        ("mujam_stats.html", "mujam_stats_en.html"),
+        ("combined_stats.html", "combined_stats_en.html"),
+    ]:
+        ar_txt = Path(ar_p).read_text(encoding="utf-8")
+        en_txt = Path(en_p).read_text(encoding="utf-8")
+        assert f'href="{en_p}"' in ar_txt, f"Missing English switcher in {ar_p}"
+        assert f'href="{ar_p}"' in en_txt, f"Missing Arabic switcher in {en_p}"
+        assert 'hreflang="en"' in ar_txt and 'hreflang="ar"' in en_txt
+        stack.clear()
+        errors.clear()
+        TagChecker().feed(en_txt)
+        assert not stack and not errors, f"HTML errors in {en_p}: unclosed={stack}, mismatched={errors}"
 

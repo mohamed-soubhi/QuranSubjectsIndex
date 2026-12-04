@@ -27,9 +27,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     "index.html", "index_en.html",
     "fahras_book.html", "fahras_book_en.html",
-    "mujam_book.html",
+    "mujam_book.html", "mujam_book_en.html",
     "stats.html", "stats_en.html",
-    "mujam_stats.html", "combined_stats.html",
+    "mujam_stats.html", "mujam_stats_en.html",
+    "combined_stats.html", "combined_stats_en.html",
     "report.html", "report_en.html",
     "404.html",
 ]
@@ -162,9 +163,10 @@ def test_legacy_book_redirect_preserves_query_and_hash(open_page, old_path, new_
 @pytest.mark.parametrize("path", [
     "index.html", "index_en.html",
     "fahras_book.html", "fahras_book_en.html",
-    "mujam_book.html",
+    "mujam_book.html", "mujam_book_en.html",
     "stats.html", "stats_en.html",
-    "mujam_stats.html", "combined_stats.html",
+    "mujam_stats.html", "mujam_stats_en.html",
+    "combined_stats.html", "combined_stats_en.html",
     "report.html", "report_en.html",
 ])
 def test_mobile_nav_stays_on_screen(open_page, path):

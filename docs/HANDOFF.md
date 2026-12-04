@@ -9,12 +9,13 @@
 
 | Item | State |
 | :-- | :-- |
-| Branch | `feat/phase-2-book2-integration` (from `main` `b56131d`) |
-| Pull request | PR #1 merged (`b56131d`, live deploy verified `2m33s` green). Phase 2 ready on local branch for owner review before pushing / opening PR #2. |
+| Branch | `feat/phase-2b-english-pages` (from `main` `aa960fa`, release `v3.0.0`) |
+| Pull request | PR #1 merged (`b56131d`), PR #2 merged (`8537b4c`, live verified, tagged `v3.0.0`). Phase 2b ready on local branch for owner review before pushing / opening PR #3. |
 | Phase 0 (line endings) | Done, commit `965217c` |
 | Phase 1 (fast deploy and CI) | Done & deployed on `main` (`b56131d`, live site verified) |
-| Phase 2 (Book 2 & combined stats in main site) | Done on `feat/phase-2-book2-integration`: symmetric naming `fahras_book.html` + `mujam_book.html` (with query/hash-preserving redirect stubs at `book.html` / `book_en.html`), Book 2 moved to root/`data/`/`reports/`, multi-book explorer, credits/contact notes + `LICENSE`, merged `README.md`/`README_EN.md`, `README_AR.md` removed. |
-| Phases 2b, 3, 4, 5, 6 | Not started |
+| Phase 2 (Book 2 & combined stats in main site) | Done & deployed on `main` (`8537b4c`, released as `v3.0.0`): symmetric naming `fahras_book.html` + `mujam_book.html` (with query/hash-preserving redirect stubs at `book.html` / `book_en.html`), Book 2 moved to root/`data/`/`reports/`, multi-book explorer, credits/contact notes + `LICENSE`, merged `README.md`/`README_EN.md`, `README_AR.md` removed. |
+| Phase 2b (English pages for Book 2 & combined stats + README GIF demos) | Done on `feat/phase-2b-english-pages`: `mujam_book_en.html`, `mujam_stats_en.html`, `combined_stats_en.html`, `hreflang` pairs, language switchers, sitemap & smoke tests updated, plus 3 animated GIF demos in `screenshots/`. |
+| Phases 3, 4, 5, 6 | Not started |
 
 ### What Phase 0 and 1 changed
 - `.gitattributes`: `* text=auto`; text files are stored with LF.

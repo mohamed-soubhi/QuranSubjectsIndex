@@ -56,7 +56,7 @@ PUBLIC_DIRS = {
     "assets": [],
     "data": ["cache/*", "columns/*"],   # glob patterns excluded inside the folder
     "reports": [],
-    "screenshots": [],
+    "screenshots": ["*.gif", "0*_*.png"],  # README-only previews stay in repo, not Pages _site/
 }
 
 # Files linked from the pages but too large for the site: links to them are

@@ -20,8 +20,8 @@
 ### روابط البوابة الحية
 - **البوابة والمستعرض الموحد للكتابين:** [العربية (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [الإنجليزية (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [دليل المشروع بالإنجليزية (`README_EN.md`)](README_EN.md)
 - **الكتاب الأول — الفهرس:** [قارئ الكتاب (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [القارئ بالإنجليزية (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [الإحصائيات المستقلة (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [تقرير التدقيق (`report.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html)
-- **الكتاب الثاني — المعجم:** [قارئ الكتاب (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [الإحصائيات المستقلة (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [تقرير الاستدراكات الـ ٣٠ (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [تقرير المقارنة والتدقيق (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
-- **التحليل المدمج:** [لوحة الإحصائيات المدمجة (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
+- **الكتاب الثاني — المعجم:** [قارئ الكتاب (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [القارئ بالإنجليزية (`mujam_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book_en.html) • [الإحصائيات المستقلة (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [الإحصائيات بالإنجليزية (`mujam_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats_en.html) • [تقرير الاستدراكات الـ ٣٠ (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [تقرير المقارنة والتدقيق (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
+- **التحليل المدمج:** [لوحة الإحصائيات المدمجة (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html) • [النسخة الإنجليزية (`combined_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 
 ---
 
@@ -46,16 +46,16 @@
 
 ---
 
-## لقطات من الواجهة التفاعلية
+## استعراض متحرك للواجهة التفاعلية (GIF)
 
-### 1. البوابة الرئيسية والمستعرض التفاعلي (`index.html`)
-![البوابة الرئيسية والمستعرض التفاعلي](screenshots/01_home_page.png)
+### 1. البوابة الموحدة للكتابين والمستعرض التفاعلي (`index.html`)
+![استعراض متحرك للبوابة الرئيسية والمستعرض الموحد للكتابين](screenshots/01_home_explorer.gif)
 
-### 2. لوحة الإحصائيات الشاملة وتوزيع الوسوم (`stats.html`)
-![لوحة الإحصائيات الشاملة وتوزيع الوسوم](screenshots/02_stats_overview.png)
+### 2. لوحات الإحصائيات الثلاثية: المدمجة والمعجم والفهرس (`combined_stats.html` • `mujam_stats.html` • `stats.html`)
+![استعراض متحرك للوحات الإحصائيات المدمجة والمستقلة للكتابين](screenshots/02_stats_suite.gif)
 
-### 3. النسخة المطابقة للكتاب الورقي مع عرض نص الآية ووسوم مواضيعها (`fahras_book.html`)
-![النسخة المطابقة للكتاب الورقي مع نافذة نص الآية ووسوم المواضيع](screenshots/04_book_first_page_with_tags.png)
+### 3. القارئان الرقميان المطابقان للكتابين مع نوافذ نصوص الآيات والوسوم (`mujam_book.html` • `fahras_book.html`)
+![استعراض متحرك لقارئي الكتابين مع نافذة نص الآية بالرسم العثماني ووسوم المواضيع](screenshots/03_books_popover.gif)
 
 ---
 
