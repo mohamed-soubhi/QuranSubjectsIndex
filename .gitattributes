@@ -1,3 +1,7 @@
+# Normalize line endings: text files are stored with LF in the repository
+# (Windows checkouts still get CRLF through core.autocrlf).
+* text=auto
+
 # Large generated or binary files are stored with Git LFS, so regenerating
 # them does not add a full copy to every clone's history.
 # GitHub Pages is deployed by .github/workflows/pages.yml, which fetches
