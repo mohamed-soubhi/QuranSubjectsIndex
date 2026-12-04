@@ -27,9 +27,77 @@ let ayahStatsCache = null;
 let ayahStatsPromise = null;
 let hoverTimeout = null;
 let activeRef = null;
+let popoverBackdrop = null;
+let sheetSwipeBound = false;
 
+const SHEET_BREAKPOINT_PX = 640;
 const SINGLE_VISIBLE_TAGS = 8;
 const RANGE_VISIBLE_TAGS = 4;
+
+function isSheetMode() {
+  return typeof window !== 'undefined' && window.innerWidth <= SHEET_BREAKPOINT_PX;
+}
+
+function isTouchHoverDisabled() {
+  return isSheetMode() || (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches);
+}
+
+function ensureSheetChrome(popover) {
+  if (!popover) return null;
+  if (!popoverBackdrop) {
+    popoverBackdrop = document.createElement('div');
+    popoverBackdrop.className = 'popover-backdrop';
+    popoverBackdrop.setAttribute('aria-hidden', 'true');
+    popoverBackdrop.addEventListener('click', () => hidePopover(true));
+    document.body.appendChild(popoverBackdrop);
+  }
+  if (!popover.querySelector('.popover-sheet-handle')) {
+    const handle = document.createElement('div');
+    handle.className = 'popover-sheet-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    popover.insertBefore(handle, popover.firstChild);
+  }
+  if (!sheetSwipeBound) {
+    sheetSwipeBound = true;
+    let startY = 0;
+    let deltaY = 0;
+    let dragging = false;
+
+    const onStart = (e) => {
+      if (!popover.classList.contains('is-sheet') || !e.touches || e.touches.length !== 1) return;
+      const target = e.target;
+      if (!target.closest('.popover-sheet-handle, .popover-header')) return;
+      startY = e.touches[0].clientY;
+      deltaY = 0;
+      dragging = true;
+      popover.style.transition = 'none';
+    };
+    const onMove = (e) => {
+      if (!dragging || !e.touches || e.touches.length !== 1) return;
+      deltaY = Math.max(0, e.touches[0].clientY - startY);
+      popover.style.transform = `translateY(${deltaY}px)`;
+      if (deltaY > 8) e.preventDefault();
+    };
+    const onEnd = () => {
+      if (!dragging) return;
+      dragging = false;
+      popover.style.transition = 'transform 0.2s ease';
+      if (deltaY > 70) {
+        popover.style.transform = '';
+        popover.style.transition = '';
+        hidePopover(true);
+      } else {
+        popover.style.transform = '';
+        setTimeout(() => { popover.style.transition = ''; }, 220);
+      }
+    };
+    popover.addEventListener('touchstart', onStart, { passive: true });
+    popover.addEventListener('touchmove', onMove, { passive: false });
+    popover.addEventListener('touchend', onEnd, { passive: true });
+    popover.addEventListener('touchcancel', onEnd, { passive: true });
+  }
+  return popoverBackdrop;
+}
 
 function loadQuranText() {
   if (quranCache) return Promise.resolve(quranCache);
@@ -92,6 +160,24 @@ function escapePopoverHtml(str) {
 }
 
 function positionPopover(popover, el) {
+  ensureSheetChrome(popover);
+  if (isSheetMode()) {
+    popover.classList.add('is-sheet');
+    popover.setAttribute('aria-modal', 'true');
+    popover.style.top = '';
+    popover.style.left = '';
+    popover.style.display = 'flex';
+    if (popoverBackdrop) popoverBackdrop.classList.add('is-open');
+    document.body.classList.add('popover-sheet-open');
+    return;
+  }
+
+  popover.classList.remove('is-sheet');
+  popover.removeAttribute('aria-modal');
+  popover.style.transform = '';
+  if (popoverBackdrop) popoverBackdrop.classList.remove('is-open');
+  document.body.classList.remove('popover-sheet-open');
+
   const rect = el.getBoundingClientRect();
   const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
   const scrollY = window.pageYOffset || document.documentElement.scrollTop;
@@ -167,16 +253,29 @@ function buildStatsFooterHtml(surah, ayah) {
   return `<div class="popover-stats-footer"><a href="${href}" class="popover-stats-link">${escapePopoverHtml(POPOVER_TEXT.viewInStats)}</a></div>`;
 }
 
-function hidePopover() {
+function hidePopover(restoreFocus) {
   const popover = document.getElementById('ayahPopover');
-  if (popover) popover.style.display = 'none';
+  const wasSheet = popover && popover.classList.contains('is-sheet');
+  const prevRef = activeRef;
+  if (popover) {
+    popover.style.display = 'none';
+    popover.style.transform = '';
+    popover.classList.remove('is-sheet');
+    popover.removeAttribute('aria-modal');
+  }
+  if (popoverBackdrop) popoverBackdrop.classList.remove('is-open');
+  document.body.classList.remove('popover-sheet-open');
   if (activeRef) {
     activeRef.classList.remove('active-ayah');
     activeRef = null;
   }
+  if ((restoreFocus || wasSheet) && prevRef && typeof prevRef.focus === 'function') {
+    try { prevRef.focus({ preventScroll: true }); } catch (_) { prevRef.focus(); }
+  }
 }
 
-async function showAyahPopover(el) {
+async function showAyahPopover(el, opts) {
+  const moveFocus = Boolean((opts && opts.focus) || isSheetMode());
   if (activeRef && activeRef !== el) {
     activeRef.classList.remove('active-ayah');
   }
@@ -196,8 +295,14 @@ async function showAyahPopover(el) {
   popoverTitle.innerText = POPOVER_TEXT.title(s, from, to);
   popoverBody.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 1rem; padding: 10px;">${POPOVER_TEXT.loading}</div>`;
 
-  popover.style.display = 'block';
+  popover.style.display = isSheetMode() ? 'flex' : 'block';
   positionPopover(popover, el);
+  if (moveFocus) {
+    const closeBtn = popover.querySelector('.popover-close');
+    if (closeBtn) {
+      try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
+    }
+  }
 
   const cache = await loadQuranText();
   if (activeRef !== el) return; // Stale-response guard
@@ -293,6 +398,7 @@ async function showAyahPopover(el) {
 // One set of delegated listeners serves every .a-ref on the page,
 // including references rendered later (explorer & stats results).
 document.addEventListener('mouseover', (e) => {
+  if (isTouchHoverDisabled()) return;
   const el = e.target.closest && e.target.closest('.a-ref');
   if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
   clearTimeout(hoverTimeout);
@@ -343,16 +449,43 @@ document.addEventListener('click', (e) => {
 });
 
 // Keyboard access to ayah references: Enter/Space opens the popover,
-// Escape closes it and returns focus to the reference.
+// Tab stays trapped in bottom-sheet mode, Escape closes and returns focus.
 document.addEventListener('keydown', (e) => {
   const ref = e.target.closest && e.target.closest('.a-ref');
   if (ref && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
     clearTimeout(hoverTimeout);
-    showAyahPopover(ref);
-  } else if (e.key === 'Escape' && activeRef) {
-    const lastRef = activeRef;
-    hidePopover();
-    lastRef.focus();
+    showAyahPopover(ref, { focus: true });
+    return;
+  }
+  if (e.key === 'Escape' && activeRef) {
+    hidePopover(true);
+    return;
+  }
+  if (e.key === 'Tab') {
+    const popover = document.getElementById('ayahPopover');
+    if (popover && popover.classList.contains('is-sheet') && popover.style.display !== 'none') {
+      const focusables = Array.from(popover.querySelectorAll(
+        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+      )).filter(n => n.offsetParent !== null);
+      if (focusables.length) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  }
+});
+
+window.addEventListener('resize', () => {
+  const popover = document.getElementById('ayahPopover');
+  if (popover && activeRef && popover.style.display !== 'none') {
+    positionPopover(popover, activeRef);
   }
 });

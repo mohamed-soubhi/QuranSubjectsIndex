@@ -283,3 +283,39 @@ def test_explorer_shows_tags_without_fetching_stats_json(open_page):
     page.wait_for_selector("#popoverBody .popover-tag-chip", timeout=10000)
     assert requested_stats == [], f"index.html should not fetch stats JSON, got: {requested_stats}"
     assert page.errors == []
+
+
+@pytest.mark.parametrize("path", [
+    "index.html",
+    "fahras_book.html",
+    "mujam_book.html",
+    "mujam_book_en.html",
+    "stats.html",
+    "combined_stats.html",
+])
+def test_mobile_bottom_sheet_popover_and_focus(open_page, path):
+    page = open_page(path, viewport={"width": 390, "height": 844})
+    page.wait_for_selector(".a-ref", timeout=10000)
+    ref = page.locator(".a-ref").first
+    ref.scroll_into_view_if_needed()
+    ref.click()
+
+    page.wait_for_selector("#ayahPopover.is-sheet", timeout=5000)
+    page.wait_for_selector("#popoverBody .popover-ayah-item", timeout=10000)
+    page.wait_for_timeout(320)  # allow 240ms slide-up animation to settle
+
+    # Bottom sheet stays 100% inside the 390x844 viewport with backdrop scrim & aria-modal
+    box = page.locator("#ayahPopover").bounding_box()
+    assert box is not None
+    assert box["x"] >= -1 and box["x"] + box["width"] <= 391
+    assert box["y"] >= 0 and box["y"] + box["height"] <= 845
+    assert page.locator(".popover-backdrop.is-open").count() == 1
+    assert page.locator("#ayahPopover").get_attribute("aria-modal") == "true"
+
+    # Focus moved into the sheet close button, and Escape closes + restores focus to trigger
+    assert page.evaluate("document.activeElement && document.activeElement.classList.contains('popover-close')")
+    page.keyboard.press("Escape")
+    assert not page.locator("#ayahPopover").is_visible()
+    assert page.locator(".popover-backdrop.is-open").count() == 0
+    assert page.evaluate("document.activeElement && document.activeElement.classList.contains('a-ref')")
+    assert page.errors == []
