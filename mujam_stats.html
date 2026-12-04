@@ -11,8 +11,10 @@
   <meta name="author" content="Mohamed Soubhi / QuranSubjectsIndex Project">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
-  <!-- Favicon & Manifest -->
+  <!-- Canonical & Multilingual Alternate Links -->
   <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html">
+  <link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html">
+  <link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats_en.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0f5c43">
@@ -108,15 +110,15 @@
     .nav-center-menu {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.25rem;
+      flex-wrap: nowrap;
+      gap: 0.18rem;
     }
     .nav-link {
       color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      padding: 0.38rem 0.65rem;
+      padding: 0.32rem 0.48rem;
       border-radius: 6px;
       transition: all 0.15s ease;
       white-space: nowrap;
@@ -132,6 +134,13 @@
       background: #fbbf24;
       border-radius: 2px;
     }
+    .nav-lang-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .nav-lang-btn:hover { background: rgba(255, 255, 255, 0.22); }
     .nav-mobile-toggle {
       display: none;
       background: transparent;
@@ -841,7 +850,7 @@
       .nav-brand-title { font-size: 1.12rem; }
       .nav-link { padding: 0.35rem 0.5rem; font-size: 0.8rem; }
     }
-    @media (max-width: 768px) {
+    @media (max-width: 1080px) {
       .global-nav-container { padding: 0 0.75rem; gap: 0.5rem; }
       .nav-mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
       .nav-center-menu {
@@ -884,6 +893,7 @@
         <a href="reports/mujam_audit.html" class="nav-link">تقرير التدقيق</a>
         <a href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank" class="nav-link">المعجم PDF</a>
         <a href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" class="nav-link">المصحف الكامل PDF</a>
+        <a href="mujam_stats_en.html" class="nav-link nav-lang-btn" lang="en" hreflang="en">English</a>
       </nav>
 
       <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="قائمة التصفح" aria-expanded="false">
