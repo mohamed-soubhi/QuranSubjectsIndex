@@ -937,7 +937,8 @@
       <nav class="nav-center-menu" id="navCenterMenu" aria-label="أقسام الموقع">
         <a href="index.html" class="nav-link">الرئيسية</a>
         <a href="stats.html" class="nav-link active" aria-current="page">الإحصائيات</a>
-        <a href="book.html" class="nav-link">نسخة الكتاب</a>
+        <a href="fahras_book.html" class="nav-link">الفهرس (الكتاب الأول)</a>
+        <a href="mujam_book.html" class="nav-link">المعجم (الكتاب الثاني)</a>
         <a href="report.html" class="nav-link">تقرير التدقيق</a>
       </nav>
 
@@ -966,7 +967,7 @@
         <a href="data/quran_ayah_statistics.json" download class="hero-btn hero-btn-primary">
           ⬇️ تحميل ملف JSON
         </a>
-        <a href="book.html" class="hero-btn hero-btn-outline">
+        <a href="fahras_book.html" class="hero-btn hero-btn-outline">
           📖 تصفح نسخة الكتاب
         </a>
       </div>
@@ -978,7 +979,7 @@
     <div class="stats-switcher-inner">
       <span class="stats-switcher-label">لوحات الإحصائيات:</span>
       <a href="stats.html" class="stats-scope-tab active" aria-current="page">📘 إحصائيات الكتاب الأول (الفهرس)</a>
-      <a href="mujam_mawadi_alquran/mujam_stats.html" class="stats-scope-tab">📗 إحصائيات الكتاب الثاني (المعجم)</a>
+      <a href="mujam_stats.html" class="stats-scope-tab">📗 إحصائيات الكتاب الثاني (المعجم)</a>
       <a href="combined_stats.html" class="stats-scope-tab">🔗 الإحصائيات المدمجة (الكتابان معاً)</a>
     </div>
   </nav>
@@ -1107,13 +1108,17 @@
 
   <footer>
     <div class="container">
-      <p>قاعدة بيانات فهرس مواضيع القرآن الكريم (QuranSubjectsIndex v2.0.0) &copy; 2026</p>
+      <p>قاعدة بيانات فهرس مواضيع القرآن الكريم (الكتاب الأول — <code>BOOK_27464_1.pdf</code>) &copy; 2026</p>
+      <p style="margin-top: 0.35rem; font-size: 0.82rem; color: #94a3b8;">
+        نُشرت هذه البيانات الرقمية المفتوحة لخدمة القرآن الكريم بعد تعذر الوصول إلى المؤلفين، ونرحب بتواصل أصحاب الحقوق والقراء عبر
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+      </p>
       <p style="margin-top: 0.4rem;">
         رواية حفص عن عاصم (٦٢٣٦ آية) &bull;
         <a href="data/quran_ayah_statistics.json">data/quran_ayah_statistics.json</a> &bull;
         <a href="index.html">المستعرض التفاعلي</a> &bull;
-        <a href="book.html">نسخة الكتاب</a> &bull;
-        <a href="mujam_mawadi_alquran/mujam_stats.html">إحصائيات الكتاب الثاني</a> &bull;
+        <a href="fahras_book.html">الفهرس (الكتاب الأول)</a> &bull;
+        <a href="mujam_stats.html">إحصائيات الكتاب الثاني</a> &bull;
         <a href="combined_stats.html">الإحصائيات المدمجة</a>
       </p>
     </div>
@@ -1142,7 +1147,7 @@
       offsetX: -100,
       preloadDelay: 250,
       preloadStats: false,
-      bookPage: 'book.html',
+      bookPage: 'fahras_book.html',
       isEnglish: false,
       tagsHeading: (n) => `المواضيع المرتبطة (${n})`,
       moreTags: (n) => `+${n} أخرى`,
@@ -1152,7 +1157,7 @@
     const STATS_TEXT = {
       locale: 'ar-EG',
       isEnglish: false,
-      bookPage: 'book.html',
+      bookPage: 'fahras_book.html',
       allSurahs: 'جميع السور (١١٤ سورة)',
       allMajors: 'جميع الأبواب الرئيسية (١٥)',
       surahOption: (s) => `${s}. سورة ${SURAH_NAMES_AR[s] || ''}`,

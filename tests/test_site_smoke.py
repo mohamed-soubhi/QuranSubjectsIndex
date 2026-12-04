@@ -26,8 +26,10 @@ sync_api = pytest.importorskip("playwright.sync_api")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     "index.html", "index_en.html",
-    "book.html", "book_en.html",
+    "fahras_book.html", "fahras_book_en.html",
+    "mujam_book.html",
     "stats.html", "stats_en.html",
+    "mujam_stats.html", "combined_stats.html",
     "report.html", "report_en.html",
     "404.html",
 ]
@@ -115,10 +117,19 @@ def test_explorer_renders_and_searches(open_page, path):
 
     page.hover("#topicsContainer .a-ref >> nth=0")
     page.wait_for_function("document.querySelector('#popoverBody .popover-ayah-item')", timeout=10000)
+
+    # Verify Book 2 loads into the explorer and book filter chips work
+    page.wait_for_selector('.book-filter-btn[data-book="book_2"]', timeout=10000)
+    page.wait_for_function(
+        "() => { const el = document.getElementById('bookCountB2'); return el && el.textContent.trim() !== '' && el.textContent.trim() !== '(0)'; }",
+        timeout=10000,
+    )
+    page.click('.book-filter-btn[data-book="book_2"]')
+    assert page.locator('#topicsContainer .topic-card[data-book="book_2"]').count() > 0
     assert page.errors == []
 
 
-@pytest.mark.parametrize("path", ["book.html", "book_en.html"])
+@pytest.mark.parametrize("path", ["fahras_book.html", "fahras_book_en.html"])
 def test_book_search_and_popover(open_page, path):
     page = open_page(path)
     page.fill("#filterInput", "الصلاة")
@@ -130,17 +141,30 @@ def test_book_search_and_popover(open_page, path):
     assert page.errors == []
 
 
-@pytest.mark.parametrize("path", ["book.html", "book_en.html"])
+@pytest.mark.parametrize("path", ["fahras_book.html", "fahras_book_en.html"])
 def test_book_deep_link_from_explorer(open_page, path):
     page = open_page(f"{path}?page=15&q={quote('الصلاة')}#page-15")
     page.wait_for_function("document.getElementById('searchCounter').innerText.includes('/')", timeout=5000)
     assert page.locator(".search-hit").count() > 0
 
 
+@pytest.mark.parametrize("old_path,new_path", [
+    ("book.html", "fahras_book.html"),
+    ("book_en.html", "fahras_book_en.html"),
+])
+def test_legacy_book_redirect_preserves_query_and_hash(open_page, old_path, new_path):
+    page = open_page(f"{old_path}?page=15&q={quote('الصلاة')}#page-15")
+    page.wait_for_url(f"**/{new_path}?page=15*", timeout=5000)
+    assert new_path in page.url and "#page-15" in page.url
+    assert page.errors == []
+
+
 @pytest.mark.parametrize("path", [
     "index.html", "index_en.html",
-    "book.html", "book_en.html",
+    "fahras_book.html", "fahras_book_en.html",
+    "mujam_book.html",
     "stats.html", "stats_en.html",
+    "mujam_stats.html", "combined_stats.html",
     "report.html", "report_en.html",
 ])
 def test_mobile_nav_stays_on_screen(open_page, path):
@@ -157,7 +181,7 @@ def test_mobile_nav_stays_on_screen(open_page, path):
     assert page.locator("#navCenterMenu").is_visible()
 
 
-@pytest.mark.parametrize("path", ["index.html", "index_en.html", "book.html", "book_en.html"])
+@pytest.mark.parametrize("path", ["index.html", "index_en.html", "fahras_book.html", "fahras_book_en.html"])
 def test_ayah_key_keyboard_access(open_page, path):
     page = open_page(path)
     page.wait_for_selector(".a-ref", timeout=10000)
@@ -207,7 +231,7 @@ def test_stats_dashboard_renders_and_filters(open_page, path):
     assert page.errors == []
 
 
-@pytest.mark.parametrize("path", ["book.html", "book_en.html"])
+@pytest.mark.parametrize("path", ["fahras_book.html", "fahras_book_en.html"])
 def test_book_popover_topic_tags_and_in_place_navigation(open_page, path):
     page = open_page(path)
     # Mark window so we can assert clicking a tag chip does NOT reload the page
@@ -231,7 +255,7 @@ def test_book_popover_topic_tags_and_in_place_navigation(open_page, path):
 
 
 def test_popover_stale_response_guard(open_page):
-    page = open_page("book.html")
+    page = open_page("fahras_book.html")
     refs = page.locator("section[data-page='2'] .a-ref")
     first_ref = refs.nth(0)
     second_ref = refs.nth(1)

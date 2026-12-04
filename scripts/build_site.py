@@ -44,24 +44,18 @@ PUBLIC_FILES = [
     "robots.txt",
     "BOOK_27464_1.pdf",
     "quran_topics_index.md",
-    # Book 2 pages, reports and data (moved to the root in Phase 2 of docs/IMPROVEMENT_PLAN.md)
-    "mujam_mawadi_alquran/mujam_book.html",
-    "mujam_mawadi_alquran/mujam_stats.html",
-    "mujam_mawadi_alquran/ERRATA_REPORT.html",
+    # Book 2 PDF (6 MB) and workspace audit companions linked from reports/mujam_audit.html
     "mujam_mawadi_alquran/ERRATA_REPORT.md",
-    "mujam_mawadi_alquran/COMPARISON_AUDIT_REPORT.html",
     "mujam_mawadi_alquran/COMPARISON_AUDIT_REPORT.md",
     "mujam_mawadi_alquran/PHASE_A_REVIEW_LOOP.html",
     "mujam_mawadi_alquran/BASELINE.md",
-    "mujam_mawadi_alquran/mujam_curated.json",
-    "mujam_mawadi_alquran/mujam_curated.md",
-    "mujam_mawadi_alquran/mujam_ayah_statistics.json",
     "mujam_mawadi_alquran/phase_a_decisions.json",
     "mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf",   # 6 MB
 ]
 PUBLIC_DIRS = {
     "assets": [],
     "data": ["cache/*", "columns/*"],   # glob patterns excluded inside the folder
+    "reports": [],
     "screenshots": [],
 }
 

@@ -12,6 +12,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Favicon & Manifest -->
+  <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#1e3a5f">
@@ -685,9 +686,9 @@
         <a href="index.html" class="nav-link">الرئيسية</a>
         <a href="combined_stats.html" class="nav-link active" aria-current="page">الإحصائيات المدمجة</a>
         <a href="stats.html" class="nav-link">إحصائيات الكتاب الأول</a>
-        <a href="mujam_mawadi_alquran/mujam_stats.html" class="nav-link">إحصائيات الكتاب الثاني</a>
-        <a href="book.html" class="nav-link">الكتاب الأول</a>
-        <a href="mujam_mawadi_alquran/mujam_book.html" class="nav-link">الكتاب الثاني</a>
+        <a href="mujam_stats.html" class="nav-link">إحصائيات الكتاب الثاني</a>
+        <a href="fahras_book.html" class="nav-link">الفهرس (الكتاب الأول)</a>
+        <a href="mujam_book.html" class="nav-link">المعجم (الكتاب الثاني)</a>
       </nav>
 
       <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="قائمة التصفح" aria-expanded="false">☰</button>
@@ -720,7 +721,7 @@
     <div class="stats-switcher-inner">
       <span class="stats-switcher-label">لوحات الإحصائيات:</span>
       <a href="stats.html" class="stats-scope-tab">📘 إحصائيات الكتاب الأول (الفهرس)</a>
-      <a href="mujam_mawadi_alquran/mujam_stats.html" class="stats-scope-tab">📗 إحصائيات الكتاب الثاني (المعجم)</a>
+      <a href="mujam_stats.html" class="stats-scope-tab">📗 إحصائيات الكتاب الثاني (المعجم)</a>
       <a href="combined_stats.html" class="stats-scope-tab active" aria-current="page">🔗 الإحصائيات المدمجة (الكتابان معاً)</a>
     </div>
   </nav>
@@ -819,7 +820,7 @@
       </div>
 
       <div class="toolbar-grid">
-        <input type="search" id="ayahSearchInput" class="toolbar-input" placeholder="ابحث بـ 2:177 أو السورة أو موضوع أو كلمة من الآية...">
+        <input type="search" id="ayahSearchInput" class="toolbar-input" aria-label="ابحث برقم الآية أو اسم السورة أو موضوع أو كلمة من الآية" placeholder="ابحث بـ 2:177 أو السورة أو موضوع أو كلمة من الآية...">
         <select id="surahFilter" class="toolbar-select" aria-label="تصفية حسب السورة"></select>
         <select id="overlapFilter" class="toolbar-select" aria-label="تصفية حسب حضور الكتابين">
           <option value="">جميع حالات الحضور</option>
@@ -876,11 +877,15 @@
   <footer>
     <div class="container">
       <p>الإحصائيات المدمجة لمشروع فهارس مواضيع القرآن الكريم (QuranSubjectsIndex) &copy; 2026</p>
+      <p style="margin-top: 0.35rem; font-size: 0.82rem; color: #94a3b8;">
+        الكتاب الأول: فهرس مواضيع القرآن الكريم &bull; الكتاب الثاني: معجم مواضيع القرآن الكريم (إعداد محمد فايز كامل، مراجعة د. علي أبو الخير). تعذر الوصول إلى مؤلفي الكتابين؛ نرحب بتواصل أصحاب الحقوق والقراء عبر
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+      </p>
       <p style="margin-top: 0.45rem;">
         رواية حفص عن عاصم (٦,٢٣٦ آية) &bull;
         <a href="data/combined_ayah_statistics.json">data/combined_ayah_statistics.json</a> &bull;
         <a href="stats.html">إحصائيات الكتاب الأول</a> &bull;
-        <a href="mujam_mawadi_alquran/mujam_stats.html">إحصائيات الكتاب الثاني</a> &bull;
+        <a href="mujam_stats.html">إحصائيات الكتاب الثاني</a> &bull;
         <a href="index.html">الرئيسية</a>
       </p>
     </div>
@@ -903,9 +908,9 @@
       const page = topic.page || '';
       if (topic.book_id === 'book_2') {
         const sid = encodeURIComponent(topic.source_id || '');
-        return `mujam_mawadi_alquran/mujam_book.html?page=${encodeURIComponent(page)}&tid=${sid}#${sid}`;
+        return `mujam_book.html?page=${encodeURIComponent(page)}&tid=${sid}#${sid}`;
       }
-      return `book.html?page=${encodeURIComponent(page)}&tid=${encodeURIComponent(topic.source_id || '')}#page-${encodeURIComponent(page)}`;
+      return `fahras_book.html?page=${encodeURIComponent(page)}&tid=${encodeURIComponent(topic.source_id || '')}#page-${encodeURIComponent(page)}`;
     }
 
     const POPOVER_TEXT = {
@@ -920,7 +925,7 @@
       offsetX: -100,
       preloadDelay: 250,
       preloadStats: false,
-      bookPage: 'book.html',
+      bookPage: 'fahras_book.html',
       topicHref: combinedTopicHref,
       isEnglish: false,
       tagsHeading: (n) => `المواضيع المرتبطة في الكتابين (${n})`,

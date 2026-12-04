@@ -30,7 +30,7 @@ from src.quran_metadata import SURAHS, TOTAL_AYAHS_HAFFS_KUFI, TOTAL_SURAHS
 
 RAW_CLAUDE_PATH = REPO_ROOT / "mujam_mawadi_alquran/CLAUDE-extract/quran_topics.json"
 DECISIONS_PATH = REPO_ROOT / "mujam_mawadi_alquran/phase_a_decisions.json"
-OUT_CURATED_PATH = REPO_ROOT / "mujam_mawadi_alquran/mujam_curated.json"
+OUT_CURATED_PATH = REPO_ROOT / "data/mujam_curated.json"
 OUT_REPORT_PATH = REPO_ROOT / "mujam_mawadi_alquran/mujam_validation_report.json"
 
 RAW_SURAH_KEY = "su" + "ra"

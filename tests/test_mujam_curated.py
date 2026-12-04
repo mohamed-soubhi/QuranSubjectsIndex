@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from src.quran_metadata import SURAHS, TOTAL_AYAHS_HAFFS_KUFI, TOTAL_SURAHS
 
-CURATED_PATH = Path("mujam_mawadi_alquran/mujam_curated.json")
+CURATED_PATH = Path("data/mujam_curated.json")
 RAW_SURAH_KEY = "su" + "ra"
 
 
@@ -102,8 +102,8 @@ def test_curated_markdown_and_book_html_complete():
     from html.parser import HTMLParser
     import re
 
-    md_path = Path("mujam_mawadi_alquran/mujam_curated.md")
-    html_path = Path("mujam_mawadi_alquran/mujam_book.html")
+    md_path = Path("data/mujam_curated.md")
+    html_path = Path("mujam_book.html")
     assert md_path.exists() and html_path.exists()
 
     md = md_path.read_text(encoding="utf-8")
@@ -157,7 +157,7 @@ def test_curated_markdown_and_book_html_complete():
 def test_mujam_statistics_json_and_sqlite_parity():
     from src.db import BOOK_2_ID, get_ayah_tag_summary, get_connection, get_untagged_ayahs
 
-    stats_path = Path("mujam_mawadi_alquran/mujam_ayah_statistics.json")
+    stats_path = Path("data/mujam_ayah_statistics.json")
     assert stats_path.exists(), "mujam_ayah_statistics.json must be built before running tests"
     data = json.loads(stats_path.read_text(encoding="utf-8"))
 
@@ -237,7 +237,7 @@ def test_mujam_statistics_json_and_sqlite_parity():
 def test_mujam_stats_html_well_formed_and_wired():
     from html.parser import HTMLParser
 
-    stats_html_path = Path("mujam_mawadi_alquran/mujam_stats.html")
+    stats_html_path = Path("mujam_stats.html")
     assert stats_html_path.exists()
     html_text = stats_html_path.read_text(encoding="utf-8")
 
@@ -261,18 +261,18 @@ def test_mujam_stats_html_well_formed_and_wired():
     assert not stack and not errors, f"HTML errors in mujam_stats.html: unclosed={stack}, mismatched={errors}"
 
     for expected in [
-        'mujam_ayah_statistics.json',
-        '../data/quran_text_hafs.json',
-        '../assets/quran-meta.js',
-        '../assets/topic-labels.js',
-        '../assets/ayah-popover.js',
-        '../assets/stats.js',
+        'data/mujam_ayah_statistics.json',
+        'data/quran_text_hafs.json',
+        'assets/quran-meta.js',
+        'assets/topic-labels.js',
+        'assets/ayah-popover.js',
+        'assets/stats.js',
         'href="mujam_book.html"',
-        'href="ERRATA_REPORT.html"',
-        'href="COMPARISON_AUDIT_REPORT.html"',
-        'href="muallim-tajwid.pdf"',
-        'href="../stats.html"',
-        'href="../combined_stats.html"',
+        'href="reports/mujam_errata.html"',
+        'href="reports/mujam_audit.html"',
+        'href="mujam_mawadi_alquran/muallim-tajwid.pdf"',
+        'href="stats.html"',
+        'href="combined_stats.html"',
         'class="stats-switcher-bar"',
         'id="distributionChart"',
         'id="majorTopicBars"',
@@ -330,10 +330,10 @@ def test_combined_statistics_json_and_switcher_tabs():
 
     # Verify the 3-tab statistics switcher bar is present across all statistics pages
     for page_path, expected_links in [
-        ("stats.html", ['href="stats.html"', 'href="mujam_mawadi_alquran/mujam_stats.html"', 'href="combined_stats.html"']),
-        ("stats_en.html", ['href="stats_en.html"', 'href="mujam_mawadi_alquran/mujam_stats.html"', 'href="combined_stats.html"']),
-        ("mujam_mawadi_alquran/mujam_stats.html", ['href="../stats.html"', 'href="mujam_stats.html"', 'href="../combined_stats.html"']),
-        ("combined_stats.html", ['href="stats.html"', 'href="mujam_mawadi_alquran/mujam_stats.html"', 'href="combined_stats.html"']),
+        ("stats.html", ['href="stats.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
+        ("stats_en.html", ['href="stats_en.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
+        ("mujam_stats.html", ['href="stats.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
+        ("combined_stats.html", ['href="stats.html"', 'href="mujam_stats.html"', 'href="combined_stats.html"']),
     ]:
         txt = Path(page_path).read_text(encoding="utf-8")
         assert 'class="stats-switcher-bar"' in txt, f"Missing switcher bar in {page_path}"

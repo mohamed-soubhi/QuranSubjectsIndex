@@ -9,11 +9,12 @@
 
 | Item | State |
 | :-- | :-- |
-| Branch | `chore/phase-0-1-deploy-ci` (pushed) |
-| Pull request | [#1](https://github.com/mohamed-soubhi/QuranSubjectsIndex/pull/1), **open**, CI green, waiting for the owner to merge |
+| Branch | `feat/phase-2-book2-integration` (from `main` `b56131d`) |
+| Pull request | PR #1 merged (`b56131d`, live deploy verified `2m33s` green). Phase 2 ready on local branch for owner review before pushing / opening PR #2. |
 | Phase 0 (line endings) | Done, commit `965217c` |
-| Phase 1 (fast deploy and CI) | Done, commits `fab6b99`, `8e27432`, `fa68ea8`. Deploy job not yet run (it only runs on `main`) |
-| Phases 2, 2b, 3, 4, 5, 6 | Not started |
+| Phase 1 (fast deploy and CI) | Done & deployed on `main` (`b56131d`, live site verified) |
+| Phase 2 (Book 2 & combined stats in main site) | Done on `feat/phase-2-book2-integration`: symmetric naming `fahras_book.html` + `mujam_book.html` (with query/hash-preserving redirect stubs at `book.html` / `book_en.html`), Book 2 moved to root/`data/`/`reports/`, multi-book explorer, credits/contact notes + `LICENSE`, merged `README.md`/`README_EN.md`, `README_AR.md` removed. |
+| Phases 2b, 3, 4, 5, 6 | Not started |
 
 ### What Phase 0 and 1 changed
 - `.gitattributes`: `* text=auto`; text files are stored with LF.

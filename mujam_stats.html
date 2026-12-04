@@ -12,8 +12,9 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Favicon & Manifest -->
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0f5c43">
 
   <!-- Schema.org Dataset -->
@@ -874,13 +875,15 @@
       </div>
 
       <nav class="nav-center-menu" id="navCenterMenu" aria-label="أقسام معجم مواضيع القرآن الكريم">
-        <a href="mujam_book.html" class="nav-link">الكتاب (الأصل الورقي)</a>
-        <a href="mujam_stats.html" class="nav-link active" aria-current="page">الإحصائيات</a>
-        <a href="ERRATA_REPORT.html" class="nav-link">تقرير الاستدراكات (30)</a>
-        <a href="COMPARISON_AUDIT_REPORT.html" class="nav-link">تقرير المقارنة</a>
-        <a href="muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank" class="nav-link">المعجم PDF</a>
-        <a href="muallim-tajwid.pdf" target="_blank" class="nav-link">المصحف الكامل PDF</a>
-        <a href="../stats.html" class="nav-link">إحصائيات الكتاب الأول ↗</a>
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="fahras_book.html" class="nav-link">الفهرس (الكتاب الأول)</a>
+        <a href="mujam_book.html" class="nav-link">المعجم (الكتاب الثاني)</a>
+        <a href="mujam_stats.html" class="nav-link active" aria-current="page">إحصائيات المعجم</a>
+        <a href="combined_stats.html" class="nav-link">الإحصائيات المدمجة</a>
+        <a href="reports/mujam_errata.html" class="nav-link">الاستدراكات (30)</a>
+        <a href="reports/mujam_audit.html" class="nav-link">تقرير التدقيق</a>
+        <a href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank" class="nav-link">المعجم PDF</a>
+        <a href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" class="nav-link">المصحف الكامل PDF</a>
       </nav>
 
       <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="قائمة التصفح" aria-expanded="false">
@@ -901,13 +904,13 @@
         <div class="hero-credit">إعداد: محمد فايز كامل &bull; مراجعة وتقديم: الدكتور علي أبو الخير &bull; ٣٠ استدراكاً مطبعياً موثّقاً و١٢ تصحيحاً ضوئياً مراجَعاً بشرياً</div>
       </div>
       <div class="hero-actions">
-        <a href="mujam_ayah_statistics.json" download class="hero-btn hero-btn-primary">
+        <a href="data/mujam_ayah_statistics.json" download class="hero-btn hero-btn-primary">
           ⬇️ JSON الإحصائيات
         </a>
-        <a href="mujam_curated.json" download class="hero-btn hero-btn-outline">
+        <a href="data/mujam_curated.json" download class="hero-btn hero-btn-outline">
           📦 قاعدة البيانات JSON
         </a>
-        <a href="mujam_curated.md" download class="hero-btn hero-btn-outline">
+        <a href="data/mujam_curated.md" download class="hero-btn hero-btn-outline">
           📝 نسخة Markdown
         </a>
         <a href="mujam_book.html" class="hero-btn hero-btn-outline">
@@ -921,9 +924,9 @@
   <nav class="stats-switcher-bar" aria-label="التبديل بين صفحات الإحصائيات">
     <div class="stats-switcher-inner">
       <span class="stats-switcher-label">لوحات الإحصائيات:</span>
-      <a href="../stats.html" class="stats-scope-tab">📘 إحصائيات الكتاب الأول (الفهرس)</a>
+      <a href="stats.html" class="stats-scope-tab">📘 إحصائيات الكتاب الأول (الفهرس)</a>
       <a href="mujam_stats.html" class="stats-scope-tab active" aria-current="page">📗 إحصائيات الكتاب الثاني (المعجم)</a>
-      <a href="../combined_stats.html" class="stats-scope-tab">🔗 الإحصائيات المدمجة (الكتابان معاً)</a>
+      <a href="combined_stats.html" class="stats-scope-tab">🔗 الإحصائيات المدمجة (الكتابان معاً)</a>
     </div>
   </nav>
 
@@ -1051,16 +1054,20 @@
 
   <footer>
     <div class="container">
-      <p>معجم مواضيع القرآن الكريم — مشروع QuranSubjectsIndex &copy; 2026</p>
+      <p>معجم مواضيع القرآن الكريم (إعداد: محمد فايز كامل &bull; مراجعة وتقديم: د. علي أبو الخير) — مشروع QuranSubjectsIndex &copy; 2026</p>
+      <p style="margin-top: 0.35rem; font-size: 0.82rem; color: #94a3b8;">
+        نُشرت هذه البيانات الرقمية المفتوحة لخدمة القرآن الكريم بعد تعذر الوصول إلى المؤلفين، ونرحب بتواصل أصحاب الحقوق والقراء عبر
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+      </p>
       <p style="margin-top: 0.45rem;">
         رواية حفص عن عاصم (٦,٢٣٦ آية) &bull;
-        <a href="mujam_ayah_statistics.json">mujam_ayah_statistics.json</a> &bull;
-        <a href="mujam_curated.json">mujam_curated.json</a> &bull;
-        <a href="mujam_curated.md">mujam_curated.md</a> &bull;
+        <a href="data/mujam_ayah_statistics.json">data/mujam_ayah_statistics.json</a> &bull;
+        <a href="data/mujam_curated.json">data/mujam_curated.json</a> &bull;
+        <a href="data/mujam_curated.md">data/mujam_curated.md</a> &bull;
         <a href="mujam_book.html">نسخة الكتاب</a> &bull;
-        <a href="ERRATA_REPORT.html">تقرير الاستدراكات</a> &bull;
-        <a href="../stats.html">إحصائيات الكتاب الأول</a> &bull;
-        <a href="../combined_stats.html">الإحصائيات المدمجة</a>
+        <a href="reports/mujam_errata.html">تقرير الاستدراكات</a> &bull;
+        <a href="stats.html">إحصائيات الكتاب الأول</a> &bull;
+        <a href="combined_stats.html">الإحصائيات المدمجة</a>
       </p>
     </div>
   </footer>
@@ -1084,8 +1091,8 @@
     }
 
     const POPOVER_TEXT = {
-      quranTextUrl: '../data/quran_text_hafs.json',
-      statsJsonUrl: 'mujam_ayah_statistics.json',
+      quranTextUrl: 'data/quran_text_hafs.json',
+      statsJsonUrl: 'data/mujam_ayah_statistics.json',
       title: (s, from, to) => from === to
         ? `سورة ${SURAH_NAMES_AR[s] || ''} (${s}) - الآية ${from}`
         : `سورة ${SURAH_NAMES_AR[s] || ''} (${s}) - الآيات ${from} إلى ${to}`,
@@ -1105,7 +1112,7 @@
     };
 
     const STATS_TEXT = {
-      statsUrl: 'mujam_ayah_statistics.json?v=1.0.0',
+      statsUrl: 'data/mujam_ayah_statistics.json?v=1.0.0',
       topicHref: buildMujamTopicHref,
       locale: 'ar-EG',
       isEnglish: false,
@@ -1138,12 +1145,12 @@
       loadMore: (rem) => `عرض المزيد (${Number(rem).toLocaleString('ar-EG')} متبقية)`,
       emptyTitle: 'لا توجد آيات تطابق التصفية الحالية',
       emptyDesc: 'جرّب تعديل كلمات البحث أو إزالة بعض الفلاتر لعرض المزيد من الآيات.',
-      loadFailedHtml: '<div class="empty-state"><div class="empty-state-title">تعذر تحميل ملف الإحصائيات</div><p class="empty-state-desc">يرجى تشغيل خادم محلي من جذر المشروع (<code>python -m http.server</code>) أو فتح الصفحة عبر GitHub Pages لتحميل <code>mujam_ayah_statistics.json</code>.</p></div>',
+      loadFailedHtml: '<div class="empty-state"><div class="empty-state-title">تعذر تحميل ملف الإحصائيات</div><p class="empty-state-desc">يرجى تشغيل خادم محلي من جذر المشروع (<code>python -m http.server</code>) أو فتح الصفحة عبر GitHub Pages لتحميل <code>data/mujam_ayah_statistics.json</code>.</p></div>',
     };
   </script>
-  <script src="../assets/quran-meta.js"></script>
-  <script src="../assets/topic-labels.js"></script>
-  <script src="../assets/ayah-popover.js"></script>
-  <script src="../assets/stats.js?v=2.0.3"></script>
+  <script src="assets/quran-meta.js"></script>
+  <script src="assets/topic-labels.js"></script>
+  <script src="assets/ayah-popover.js"></script>
+  <script src="assets/stats.js?v=2.0.3"></script>
 </body>
 </html>

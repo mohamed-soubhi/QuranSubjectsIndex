@@ -25,9 +25,9 @@ if str(REPO_ROOT) not in sys.path:
 
 from src.quran_metadata import SURAHS, TOTAL_AYAHS_HAFFS_KUFI, TOTAL_SURAHS
 
-CURATED_JSON = REPO_ROOT / "mujam_mawadi_alquran/mujam_curated.json"
-OUT_MD = REPO_ROOT / "mujam_mawadi_alquran/mujam_curated.md"
-OUT_HTML = REPO_ROOT / "mujam_mawadi_alquran/mujam_book.html"
+CURATED_JSON = REPO_ROOT / "data/mujam_curated.json"
+OUT_MD = REPO_ROOT / "data/mujam_curated.md"
+OUT_HTML = REPO_ROOT / "mujam_book.html"
 
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
@@ -201,7 +201,7 @@ def build_markdown(doc: Dict[str, Any]) -> str:
         "",
         "## ملحق أ: سجل الاستدراكات والأخطاء المطبعية المؤكدة في الأصل (30 موضوعاً)",
         "",
-        "للتفاصيل المصوّرة الكاملة راجع [ERRATA_REPORT.md](ERRATA_REPORT.md) أو [ERRATA_REPORT.html](ERRATA_REPORT.html).",
+        "للتفاصيل المصوّرة الكاملة راجع [ERRATA_REPORT.md](../mujam_mawadi_alquran/ERRATA_REPORT.md) أو [تقرير الاستدراكات HTML](../reports/mujam_errata.html).",
         "",
         "| # | الصفحة | المعرّف | الموضوع | المطبوع حرفياً | المقصود المرجّح |",
         "| :---: | :---: | :---: | :--- | :--- | :--- |",
@@ -270,7 +270,7 @@ def render_topic_html(t: Dict[str, Any], refs_override: List[Dict[str, Any]] | N
     if t.get("errata_notes"):
         notes_joined = " | ".join(e["note_ar"] for e in t["errata_notes"])
         badges.append(
-            f'<a class="ed-badge ed-err" href="ERRATA_REPORT.html#err-{tid}" title="{html.escape(notes_joined, quote=True)}">⚠ استدراك</a>'
+            f'<a class="ed-badge ed-err" href="reports/mujam_errata.html#err-{tid}" title="{html.escape(notes_joined, quote=True)}">⚠ استدراك</a>'
         )
     if t.get("extraction_fixes"):
         fx_joined = " | ".join(f["reason_ar"] for f in t["extraction_fixes"])
@@ -475,6 +475,9 @@ def build_html(doc: Dict[str, Any]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>معجم مواضيع القرآن الكريم — النسخة الرقمية المطابقة للأصل الورقي</title>
   <meta name="description" content="النسخة الرقمية المدقّقة والمطابقة لصفحات كتاب معجم مواضيع القرآن الكريم (الصفحات ٢ إلى ٣٢)، بالعمودين، مع نصوص الآيات بالرسم العثماني ووسوم المواضيع والاستدراكات الموثّقة." />
+  <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -538,6 +541,43 @@ def build_html(doc: Dict[str, Any]) -> str:
       align-items: center;
       flex-wrap: wrap;
       gap: 0.4rem;
+    }}
+    .nav-mobile-toggle {{
+      display: none;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 0.35rem;
+      font-size: 1.4rem;
+      line-height: 1;
+    }}
+    .sr-only {{
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }}
+    @media (max-width: 900px) {{
+      .nav-mobile-toggle {{ display: inline-flex; align-items: center; justify-content: center; }}
+      .nav-center-menu {{
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        right: 0; left: 0;
+        background: var(--nav-bg);
+        flex-direction: column;
+        padding: 0.85rem 1rem 1rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }}
+      .nav-center-menu.open {{ display: flex; }}
+      .nav-link {{ width: 100%; padding: 0.5rem 0.75rem; }}
     }}
     .nav-link {{
       color: #e2f5ee;
@@ -1017,18 +1057,22 @@ def build_html(doc: Dict[str, Any]) -> str:
 
   <nav class="global-nav" aria-label="التنقل الرئيسي">
     <div class="global-nav-container">
-      <a class="nav-brand-title" href="#page-2">معجم مواضيع القرآن الكريم</a>
-      <div class="nav-center-menu">
-        <a class="nav-link active" href="mujam_book.html">الكتاب (الأصل الورقي)</a>
-        <a class="nav-link" href="mujam_stats.html">الإحصائيات</a>
-        <a class="nav-link" href="ERRATA_REPORT.html">تقرير الاستدراكات (30)</a>
-        <a class="nav-link" href="COMPARISON_AUDIT_REPORT.html">تقرير المقارنة</a>
-        <a class="nav-link" href="muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
-        <a class="nav-link" href="muallim-tajwid.pdf" target="_blank">المصحف الكامل PDF</a>
-        <a class="nav-link" href="../book.html">الكتاب الأول ↗</a>
+      <a class="nav-brand-title" href="index.html">معجم مواضيع القرآن الكريم</a>
+      <div class="nav-center-menu" id="navCenterMenu">
+        <a class="nav-link" href="index.html">الرئيسية</a>
+        <a class="nav-link" href="fahras_book.html">الفهرس (الكتاب الأول)</a>
+        <a class="nav-link active" href="mujam_book.html" aria-current="page">المعجم (الكتاب الثاني)</a>
+        <a class="nav-link" href="mujam_stats.html">إحصائيات المعجم</a>
+        <a class="nav-link" href="combined_stats.html">الإحصائيات المدمجة</a>
+        <a class="nav-link" href="reports/mujam_errata.html">الاستدراكات (30)</a>
+        <a class="nav-link" href="reports/mujam_audit.html">تقرير التدقيق</a>
+        <a class="nav-link" href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
+        <a class="nav-link" href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank">المصحف الكامل PDF</a>
       </div>
+      <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="قائمة التصفح" aria-expanded="false">☰</button>
     </div>
   </nav>
+  <h1 class="sr-only">معجم مواضيع القرآن الكريم — النسخة الرقمية المطابقة للأصل الورقي</h1>
 
   <div class="controls-bar">
     <div class="controls-inner">
@@ -1045,7 +1089,7 @@ def build_html(doc: Dict[str, Any]) -> str:
       </div>
       <div class="nav-controls">
         <div class="search-box">
-          <input type="search" id="filterInput" class="nav-input" placeholder="ابحث في المواضيع أو 2:255..." />
+          <input type="search" id="filterInput" class="nav-input" aria-label="ابحث في المواضيع أو رقم السورة والآية" placeholder="ابحث في المواضيع أو 2:255..." />
           <span id="searchCounter" class="search-counter"></span>
           <button type="button" class="nav-btn-icon" id="prevMatchBtn" title="النتيجة السابقة">▲</button>
           <button type="button" class="nav-btn-icon" id="nextMatchBtn" title="النتيجة التالية">▼</button>
@@ -1063,10 +1107,14 @@ def build_html(doc: Dict[str, Any]) -> str:
         مرّر أو اضغط على أي رقم آية لعرض <strong>نصها بالرسم العثماني</strong> و<strong>جميع المواضيع المرتبطة بها</strong>.
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a class="notice-pill warn" href="ERRATA_REPORT.html">⚠ {stats['confirmed_source_misprints_topics']} استدراكاً مطبعياً موثّقاً</a>
+        <a class="notice-pill warn" href="reports/mujam_errata.html">⚠ {stats['confirmed_source_misprints_topics']} استدراكاً مطبعياً موثّقاً</a>
         <span class="notice-pill">✎ {stats['extraction_fixes_applied']} تصحيح قراءة آلية</span>
-        <a class="notice-pill" href="mujam_curated.json" download>⬇ قاعدة البيانات JSON</a>
-        <a class="notice-pill" href="mujam_curated.md" download>⬇ نسخة Markdown</a>
+        <a class="notice-pill" href="data/mujam_curated.json" download>⬇ قاعدة البيانات JSON</a>
+        <a class="notice-pill" href="data/mujam_curated.md" download>⬇ نسخة Markdown</a>
+      </div>
+      <div style="width:100%;font-size:0.8rem;color:#475569;border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:2px;">
+        <strong>الحقوق والتواصل:</strong> معجم مواضيع القرآن الكريم — إعداد: <strong>محمد فايز كامل</strong>، مراجعة وتقديم: <strong>الدكتور علي أبو الخير</strong> (ملحق بمصحف «معلم التجويد»). نُشرت هذه النسخة الرقمية المفتوحة لخدمة القرآن الكريم وباحثي علومه بعد تعذر الوصول إلى المؤلفين، ونرحب بتواصل أصحاب الحقوق والقراء وتصويباتهم عبر
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues" target="_blank" rel="noopener" style="color:#0f5c4c;font-weight:700;">GitHub Issues</a>.
       </div>
     </div>
 
@@ -1116,7 +1164,7 @@ def build_html(doc: Dict[str, Any]) -> str:
       function loadQuranText() {{
         if (quranCache) return Promise.resolve(quranCache);
         if (quranPromise) return quranPromise;
-        const urls = ['../data/quran_text_hafs.json', '/data/quran_text_hafs.json'];
+        const urls = ['data/quran_text_hafs.json', '/data/quran_text_hafs.json'];
         const tryFetch = (i) => {{
           if (i >= urls.length) return Promise.reject(new Error('Not found'));
           return fetch(urls[i]).then(r => {{
@@ -1262,7 +1310,7 @@ def build_html(doc: Dict[str, Any]) -> str:
         loadQuranText().then(ayahs => {{
           let htmlOut = '';
           if (isErr) {{
-            htmlOut += `<div class="popover-alert"><strong>⚠ استدراك مطبعي موثّق:</strong> ${{esc(errNote)}}${{suggested ? `<br><strong>المقصود المرجّح:</strong> <code dir="ltr">${{esc(suggested)}}</code>` : ''}} &nbsp;<a href="ERRATA_REPORT.html#err-${{esc(currentTid)}}" style="color:#0f5c43;font-weight:700;">عرض في تقرير الاستدراكات ←</a></div>`;
+            htmlOut += `<div class="popover-alert"><strong>⚠ استدراك مطبعي موثّق:</strong> ${{esc(errNote)}}${{suggested ? `<br><strong>المقصود المرجّح:</strong> <code dir="ltr">${{esc(suggested)}}</code>` : ''}} &nbsp;<a href="reports/mujam_errata.html#err-${{esc(currentTid)}}" style="color:#0f5c43;font-weight:700;">عرض في تقرير الاستدراكات ←</a></div>`;
           }}
           if (s >= 1 && s <= 114 && from >= 1 && to <= maxA && from <= to) {{
             if (ayahs) {{
@@ -1403,6 +1451,17 @@ def build_html(doc: Dict[str, Any]) -> str:
       document.getElementById('nextMatchBtn').addEventListener('click', () => focusMatch(matchIdx + 1));
       document.getElementById('prevMatchBtn').addEventListener('click', () => focusMatch(matchIdx - 1));
       document.getElementById('clearSearchBtn').addEventListener('click', () => {{ filterInput.value = ''; clearSearch(); }});
+
+      /* Mobile nav toggle */
+      const navToggle = document.getElementById('navMobileToggle');
+      const navMenu = document.getElementById('navCenterMenu');
+      if (navToggle && navMenu) {{
+        navToggle.addEventListener('click', () => {{
+          const open = navMenu.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(open));
+          navToggle.textContent = open ? '✕' : '☰';
+        }});
+      }}
 
       /* Support deep links from mujam_stats.html (?page=3&tid=t0004) */
       const urlParams = new URLSearchParams(window.location.search);

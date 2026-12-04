@@ -76,17 +76,17 @@ Book 2's pages have never been in the sitemap or linked from the landing page, s
 
 ```
 /index.html, /index_en.html            landing + explorer (both books)
-/book.html, /book_en.html              Book 1 reader            (unchanged)
-/mujam.html, /mujam_en.html            Book 2 reader            (from mujam_mawadi_alquran/mujam_book.html; _en in Phase 2b)
+/fahras_book.html, /fahras_book_en.html Book 1 reader           (renamed from book*.html; redirect stubs kept at book*.html)
+/mujam_book.html, /mujam_book_en.html  Book 2 reader            (from mujam_mawadi_alquran/mujam_book.html; _en in Phase 2b)
 /stats.html, /stats_en.html            Book 1 statistics        (unchanged)
 /mujam_stats.html, /mujam_stats_en.html       Book 2 statistics   (moved; _en in Phase 2b)
 /combined_stats.html, /combined_stats_en.html combined statistics (_en in Phase 2b)
-/developers.html, /developers_en.html  NEW: reports, downloads, dataset docs
+/developers.html, /developers_en.html  NEW (Phase 3): reports, downloads, dataset docs
 /report.html, /report_en.html          Book 1 verification report (linked from Developers)
 /reports/mujam_errata.html             Book 2 errata            (moved)
 /reports/mujam_audit.html              Book 2 comparison audit  (moved)
-/data/…                                all public JSON + DB, including mujam_curated.json and mujam_ayah_statistics.json
-/mujam_mawadi_alquran/                 Book 2 WORKSPACE only (extraction, review, PDFs); never deployed
+/data/…                                all public JSON + DB + MD, including mujam_curated.json, mujam_curated.md, and mujam_ayah_statistics.json
+/mujam_mawadi_alquran/                 Book 2 WORKSPACE only (extraction, review, PDFs)
 ```
 
 Generators (`export_mujam_book.py`, `export_mujam_statistics.py`, `build_db.py`, `export_combined_statistics.py`) write to the new paths, and the `books.html_page` / `json_path` columns are updated to match.
@@ -108,14 +108,14 @@ Each phase is one branch and one pull request. All tests must pass, and every pa
 - **Done when:** a push runs tests and then deploys in a few minutes, and the deployed size drops from about 350 MB to under 100 MB (**94.4 MB**, 51 files).
 
 ### Phase 2 — Book 2 and combined statistics in the main site
-- [ ] Move Book 2's public pages and data to the paths in §3, and update the generators, the `books` table, the cross-links and the tests.
-- [ ] **Landing page:** replace the single-book hero with a "two books" section: one card per book (title, author, topics, Ayahs covered, «اقرأ الكتاب» and «الإحصائيات») and a combined headline: **6,230 of 6,236 Ayahs are indexed across both books**.
-- [ ] **Explorer:** searches **all books by default**, with a book filter (الكل / الفهرس / المعجم). Book 1 data loads first as today; Book 2 data (`mujam_curated.json`, about 2 MB raw) loads right after first paint. Each result card carries a **book flag** (a coloured badge: «الفهرس» / «المعجم»), and the filter chips show the result count per book.
-- [ ] **Popover tags:** on the combined page and in the "All" explorer view, mark each tag chip with its book.
-- [ ] **Credits and contact notes (#2):** on each book's reader, its statistics page and both READMEs: the author's name, the source edition, a note that the authors could not be reached, and an invitation to get in touch through GitHub Issues. Add a `LICENSE` file (code) and state the data licence beside it.
-- [ ] `sitemap.xml`: add `mujam.html`, `mujam_stats.html`, `combined_stats.html`, `developers*.html` and the Book 2 data files. Simplify `robots.txt` (#19).
-- [ ] `README.md` / `README_EN.md`: present both books, the multi-book DB schema (`books`, `book_id`) and the combined statistics. Remove `README_AR.md` (identical to `README.md`, #13).
-- [ ] **English (this phase):** the English landing page, explorer, menu and README present Book 2 and the combined statistics, with an "Arabic only for now" label on links to those pages. The English pages themselves come in Phase 2b.
+- [x] Move Book 2's public pages and data to root/`data/`/`reports/` (`mujam_book.html`, `mujam_stats.html`, `reports/mujam_errata.html`, `reports/mujam_audit.html`, `data/mujam_curated.json`, `data/mujam_curated.md`, `data/mujam_ayah_statistics.json`), rename Book 1 to symmetric `fahras_book.html` / `fahras_book_en.html` (keeping redirect stubs at `book.html` / `book_en.html`), and update generators, `books` table, cross-links, `scripts/build_site.py`, and tests.
+- [x] **Landing page:** two-book showcase cards + combined headline **6,230 of 6,236 Ayahs indexed across both books (99.90%)**.
+- [x] **Explorer:** searches **all books by default** (`assets/explorer.js`) with book filter chips (الكل / الفهرس / المعجم) + dynamic per-book counts, Book 2 deferred right after first paint, and colored book badges on result cards.
+- [x] **Popover tags:** book flag badges (`الفهرس` / `المعجم`) on popover tag chips in the Explorer & combined view.
+- [x] **Credits and contact notes (#2):** added on each book's reader, statistics pages, landing pages, and both READMEs + `LICENSE` (MIT code / CC BY 4.0 data).
+- [x] `sitemap.xml` updated with all new URLs; `robots.txt` simplified (#19).
+- [x] `README.md` / `README_EN.md` updated to unified multi-book editions; duplicate `README_AR.md` removed (#13).
+- [x] **English (this phase):** English landing page, explorer, nav, and README present Book 2 & Combined Statistics with "Arabic only for now" notes; full English pages come in Phase 2b.
 - **Done when:** both books and the combined statistics are reachable from the landing page and menu in two taps, and the explorer searches both books.
 
 ### Phase 2b — English pages for Book 2 and the combined statistics

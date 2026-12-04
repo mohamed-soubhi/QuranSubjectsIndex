@@ -27,7 +27,7 @@ from export_combined_statistics import generate_combined_statistics
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(ROOT_DIR, "data", "quran_topics.db")
 TOPICS_JSON = os.path.join(ROOT_DIR, "data", "quran_topics.json")
-MUJAM_JSON = os.path.join(ROOT_DIR, "mujam_mawadi_alquran", "mujam_curated.json")
+MUJAM_JSON = os.path.join(ROOT_DIR, "data", "mujam_curated.json")
 QURAN_TEXT_JSON = os.path.join(ROOT_DIR, "data", "quran_text_hafs.json")
 
 BOOK_1_ID = "book_1"
@@ -101,8 +101,8 @@ def _ingest_book_1(
         48,
         "hafs_an_asim",
         "data/quran_topics.json",
-        "مواضيع القران.pdf",
-        "book.html",
+        "BOOK_27464_1.pdf",
+        "fahras_book.html",
         "Preserve printed index text verbatim; document confirmed printed-book misprints (such as 77:78) without silently altering the printed source.",
     ))
 
@@ -252,9 +252,9 @@ def _ingest_book_2(
         meta.get("supervisor", "الدكتور علي أبو الخير"),
         32,
         meta.get("riwayah", "hafs_an_asim"),
-        "mujam_mawadi_alquran/mujam_curated.json",
+        "data/mujam_curated.json",
         "mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf",
-        "mujam_mawadi_alquran/mujam_book.html",
+        "mujam_book.html",
         meta.get("editorial_policy", ""),
     ))
 
@@ -799,7 +799,7 @@ def build_database(db_path: str = DB_PATH) -> None:
     generate_ayah_statistics()
 
     # Synchronize and export Book 2 Ayah-level topic statistics JSON
-    print("\nEnsuring mujam_mawadi_alquran/mujam_ayah_statistics.json is up to date...")
+    print("\nEnsuring data/mujam_ayah_statistics.json is up to date...")
     generate_mujam_statistics()
 
     # Synchronize and export Combined Multi-Book Ayah statistics JSON

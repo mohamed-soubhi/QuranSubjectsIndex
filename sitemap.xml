@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- Home / Arabic Thematic Index (Default) -->
+  <!-- Home / Arabic Multi-Book Explorer (Default) -->
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/" />
@@ -13,10 +13,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/" />
   </url>
 
-  <!-- English Thematic Index -->
+  <!-- English Multi-Book Explorer -->
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/" />
@@ -24,98 +24,152 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/" />
   </url>
 
-  <!-- Arabic Printed Book Replica -->
+  <!-- Book 1: Fahras Mawadi Al-Quran (Arabic & English) -->
   <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html" />
   </url>
 
-  <!-- English Printed Book Replica -->
   <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html" />
   </url>
 
-  <!-- Arabic Audit & Quality Report -->
+  <!-- Book 2: Mujam Mawadi Al-Quran (Arabic) -->
   <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html" />
+    <priority>0.90</priority>
   </url>
 
-  <!-- English Audit & Quality Report -->
-  <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html" />
-  </url>
-
-  <!-- Arabic Ayah Topic Statistics Dashboard -->
+  <!-- Statistics Dashboards (Book 1, Book 2, Combined) -->
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html" />
   </url>
 
-  <!-- English Ayah Topic Statistics Dashboard -->
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html" />
   </url>
 
-  <!-- Datasets & Scientific Resources -->
   <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics_with_ayahs.json</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
   </url>
 
   <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics.json</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- Audit & Errata Reports -->
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html" />
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html" />
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Public Datasets -->
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics.json</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics_with_ayahs.json</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_ayah_statistics.json</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/mujam_curated.json</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/mujam_ayah_statistics.json</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/combined_ayah_statistics.json</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics.db</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.80</priority>
   </url>
 
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/BOOK_27464_1.pdf</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.70</priority>
   </url>

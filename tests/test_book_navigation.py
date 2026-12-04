@@ -3,7 +3,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 
-@pytest.mark.parametrize("filename", ["book.html", "book_en.html"])
+@pytest.mark.parametrize("filename", ["fahras_book.html", "fahras_book_en.html"])
 def test_book_html_sections_have_page_ids(filename):
     """Every section in book.html and book_en.html must have id='page-N' for direct URL anchors."""
     with open(filename, "r", encoding="utf-8") as f:
@@ -20,7 +20,7 @@ def test_book_html_sections_have_page_ids(filename):
         )
 
 
-@pytest.mark.parametrize("filename", ["book.html", "book_en.html"])
+@pytest.mark.parametrize("filename", ["fahras_book.html", "fahras_book_en.html"])
 def test_book_pages_load_shared_scripts(filename):
     """The book pages' code lives in assets/ (shared by both languages), in dependency order."""
     with open(filename, "r", encoding="utf-8") as f:
