@@ -1,33 +1,34 @@
-# Deploys the site to GitHub Pages with the Git LFS files resolved.
-# (Branch-based Pages serves LFS pointer files, which would break the
-# download links to the database, the full JSON and the PDF.)
+# Tests every push and pull request, then deploys main to GitHub Pages.
+#
+# The deploy publishes only the public site built by scripts/build_site.py
+# (_site/), not the whole repository. Git LFS files are resolved first:
+# branch-based Pages would serve LFS pointer files and break the download
+# links to the database, the full JSON and the PDFs. The 140 MB Book 2 scan
+# (mujam_mawadi_alquran/muallim-tajwid.pdf) is never pulled: the site links
+# to its copy on GitHub.
 # Requires Settings > Pages > Source: "GitHub Actions".
-name: Deploy GitHub Pages
+name: Test and deploy GitHub Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+env:
+  LFS_EXCLUDE: mujam_mawadi_alquran/muallim-tajwid.pdf
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      # Cache LFS objects so each deploy doesn't use LFS bandwidth for unchanged files
+      # Cache LFS objects so each run doesn't use LFS bandwidth for unchanged files
       - name: List LFS objects
         run: git lfs ls-files --long | cut -d ' ' -f1 | sort > "$RUNNER_TEMP/lfs-ids"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
@@ -35,24 +36,69 @@ jobs:
           path: .git/lfs
           key: lfs-${{ hashFiles(format('{0}/lfs-ids', runner.temp)) }}
           restore-keys: lfs-
-      - name: Fetch LFS files
-        run: git lfs pull
+      - name: Fetch LFS files (except the Book 2 scan)
+        run: git lfs pull --exclude="$LFS_EXCLUDE"
 
-      - name: Check that no LFS pointer files are published
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Install Chromium for the browser tests
+        run: python -m playwright install --with-deps chromium
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: Run the pre-commit hooks (Marqoom linters, inline JS syntax)
+        run: pre-commit run --all-files --show-diff-on-failure
+
+      - name: Run the test suite
+        run: python -m pytest -q
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: List LFS objects
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > "$RUNNER_TEMP/lfs-ids"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles(format('{0}/lfs-ids', runner.temp)) }}
+          restore-keys: lfs-
+      - name: Fetch LFS files (except the Book 2 scan)
+        run: git lfs pull --exclude="$LFS_EXCLUDE"
+
+      - name: Check that the database is real, not an LFS pointer
         run: |
-          pointers=""
-          for f in $(git lfs ls-files --name-only); do
-            if head -c 100 "$f" | grep -q '^version https://git-lfs'; then pointers="$pointers $f"; fi
-          done
-          if [ -n "$pointers" ]; then echo "LFS pointer files left:$pointers"; exit 1; fi
           if [ "$(head -c 15 data/quran_topics.db)" != "SQLite format 3" ]; then
             echo "data/quran_topics.db is not a SQLite database"; exit 1
           fi
-          echo "All $(git lfs ls-files --name-only | wc -l) LFS files resolved"
+
+      # Fails on LFS pointer files and on links to files missing from the site
+      - name: Build the site into _site/
+        run: python3 scripts/build_site.py --out _site
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

@@ -98,14 +98,14 @@ Generators (`export_mujam_book.py`, `export_mujam_statistics.py`, `build_db.py`,
 Each phase is one branch and one pull request. All tests must pass, and every page is checked at 390 px and 1280 px before merge.
 
 ### Phase 0 — Line endings (15 min)
-- [ ] Decide on the 13 line-ending-only modified files (discard, or add `.gitattributes` `* text=auto` and normalize in one commit).
+- [x] Added `* text=auto` to `.gitattributes` and renormalized. Only two Book 2 files were stored with CRLF; the 13 "modified" files were clean afterwards.
 
 ### Phase 1 — Fast deploy and CI (#1, #3, #16)
-- [ ] `scripts/build_site.py`: copy an **explicit list** of public files (pages, `assets/`, `data/`, favicon, manifest, sitemap, robots, reports) into `_site/`, and stamp one version (the commit hash) on every `assets/*.js|css` and data URL.
-- [ ] Book 1's PDF (15 MB) stays downloadable. Book 2's PDF (147 MB) is linked from GitHub instead of being copied to Pages (see §6).
-- [ ] `.github/workflows/pages.yml`: a `test` job (Python, `pip install`, Playwright Chromium, `pytest`, `pre-commit run --all-files`); `deploy` gets `needs: test` and uploads `_site/`. Pull only the LFS files the site needs (`git lfs pull --include data/quran_topics.db,BOOK_27464_1.pdf`).
-- [ ] Add a test that `_site/` contains every page in the sitemap and no workspace files.
-- **Done when:** a push runs tests and then deploys in a few minutes, and the deployed size drops from about 350 MB to under 100 MB.
+- [x] `scripts/build_site.py`: copy an **explicit list** of public files (pages, `assets/`, `data/`, favicon, manifest, sitemap, robots, reports) into `_site/`, and stamp one version (the commit hash) on every `assets/*.js|css` and data URL.
+- [x] Book 1's PDF (15 MB) and Book 2's 6 MB PDF stay downloadable. Book 2's 140 MB scan (`muallim-tajwid.pdf`) is linked from GitHub instead of being copied to Pages.
+- [x] `.github/workflows/pages.yml`: a `test` job (Python, `pip install`, Playwright Chromium, `pytest`, `pre-commit run --all-files`); `deploy` gets `needs: test` and uploads `_site/`. Both jobs pull every LFS file except the 140 MB scan (`git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf`).
+- [x] `tests/test_build_site.py`: every sitemap URL is in `_site/`, no workspace files, under 100 MB, asset URLs versioned, scan linked to GitHub, broken links fail the build.
+- **Done when:** a push runs tests and then deploys in a few minutes, and the deployed size drops from about 350 MB to under 100 MB (**94.4 MB**, 51 files).
 
 ### Phase 2 — Book 2 and combined statistics in the main site
 - [ ] Move Book 2's public pages and data to the paths in §3, and update the generators, the `books` table, the cross-links and the tests.
