@@ -7,13 +7,22 @@ import pytest
 from src.arabic import normalize_arabic, rasm_uthmani_search_text
 from src.db import (
     DEFAULT_DB_PATH,
+    BOOK_1_ID,
+    BOOK_2_ID,
     get_connection,
+    get_books,
+    get_errata,
+    get_extraction_fixes,
+    get_combined_coverage_summary,
+    get_ayah_tag_summary,
+    get_top_tagged_ayahs,
+    get_untagged_ayahs,
     search_topics,
     get_topic_by_id,
     get_topics_by_ayah,
     get_topic_ayah_texts,
     search_topic_ayahs,
-    get_database_stats
+    get_database_stats,
 )
 
 
@@ -36,13 +45,34 @@ def test_db_integrity_and_foreign_keys():
 
 
 def test_db_row_counts():
+    # Combined multi-book database counts
     stats = get_database_stats()
+    assert stats["books"] == 2, "Must contain both Book 1 and Book 2."
     assert stats["surahs"] == 114, "Must contain all 114 Surahs."
     assert stats["ayahs"] == 6236, "Must contain all 6236 Ayahs (Hafs 'an 'Asim)."
-    assert stats["topics"] == 1292, "Must contain all 1292 extracted topics."
-    assert stats["topic_references"] == 7918, "Must contain 7918 Surah reference groups."
-    assert stats["reference_ayahs"] == 12696, "Must contain 12696 Ayah citation entries."
-    assert stats["topic_ayahs"] == 18521, "Must contain 18521 individual topic-Ayah text mappings."
+    assert stats["topics"] == 2160, "Must contain 1292 (Book 1) + 868 (Book 2) = 2160 topics."
+    assert stats["topic_references"] == 13878
+    assert stats["reference_ayahs"] == 23280
+    assert stats["topic_ayahs"] == 36197
+    assert stats["errata"] == 31, "Must contain 1 (Book 1) + 30 (Book 2) confirmed printed errata."
+    assert stats["extraction_fixes"] == 12, "Must contain all 12 visually verified Book 2 OCR/parser fixes."
+
+    # Book 1 exact historical contract
+    b1 = get_database_stats(book_id=BOOK_1_ID)
+    assert b1["topics"] == 1292, "Book 1 must contain all 1292 extracted topics."
+    assert b1["topic_references"] == 7918, "Book 1 must contain 7918 Surah reference groups."
+    assert b1["reference_ayahs"] == 12696, "Book 1 must contain 12696 Ayah citation entries."
+    assert b1["topic_ayahs"] == 18521, "Book 1 must contain 18521 individual topic-Ayah text mappings."
+    assert b1["errata"] == 1
+    assert b1["extraction_fixes"] == 0
+
+    # Book 2 exact curated contract
+    b2 = get_database_stats(book_id=BOOK_2_ID)
+    assert b2["topics"] == 868, "Book 2 must contain all 868 curated topic nodes."
+    assert b2["reference_ayahs"] == 10584, "Book 2 must contain 10584 valid-Surah citations (119:3 lives in errata)."
+    assert b2["topic_ayahs"] == 17676, "Book 2 must contain 17676 deduplicated topic-Ayah text mappings."
+    assert b2["errata"] == 30
+    assert b2["extraction_fixes"] == 12
 
 
 def test_topic_ayahs_and_search():
@@ -186,18 +216,28 @@ def test_seo_and_root_reachability_files():
 
 @pytest.mark.parametrize("query", ["الصلاة", "الصلاه", "الصَّلاة"])
 def test_search_topics_ignores_spelling_variants(query):
-    """Same results as the website explorer, which finds 29 topics for الصلاة."""
-    results = search_topics(query, limit=5000)
-    assert len(results) == 29
-    assert results[0]["rank"] == 1
+    """Book 1 finds 29 topics for الصلاة; combined across both books finds 55."""
+    b1_results = search_topics(query, limit=5000, book_id=BOOK_1_ID)
+    assert len(b1_results) == 29
+    assert b1_results[0]["rank"] == 1
+    assert all(r["book_id"] == BOOK_1_ID for r in b1_results)
+
+    all_results = search_topics(query, limit=5000)
+    assert len(all_results) == 55
+    assert {r["book_id"] for r in all_results} == {BOOK_1_ID, BOOK_2_ID}
 
 
 @pytest.mark.parametrize("query", ["2", "سورة 2", "سورة البقرة", "سوره البقره"])
 def test_search_topics_finds_surah_citations(query):
-    """The website explorer lists 408 topics citing al-Baqarah for "2"."""
-    results = search_topics(query, limit=5000)
-    assert len(results) == 408
-    assert all(r["rank"] == 3 and r["matched_surah_number"] == 2 for r in results)
+    """Book 1 lists 408 topics citing al-Baqarah; combined across both books lists 704."""
+    b1_results = search_topics(query, limit=5000, book_id=BOOK_1_ID)
+    assert len(b1_results) == 408
+    assert all(r["rank"] == 3 and r["matched_surah_number"] == 2 and r["book_id"] == BOOK_1_ID for r in b1_results)
+
+    all_results = search_topics(query, limit=5000)
+    assert len(all_results) == 704
+    assert all(r["rank"] == 3 and r["matched_surah_number"] == 2 for r in all_results)
+    assert {r["book_id"] for r in all_results} == {BOOK_1_ID, BOOK_2_ID}
 
 
 def test_search_topics_surah_rank_only_as_fallback_for_plain_words():
@@ -229,6 +269,10 @@ def test_get_topic_by_id_missing_topic():
     lambda path: get_topics_by_ayah(2, 255, db_path=path),
     lambda path: get_topic_ayah_texts(1, db_path=path),
     lambda path: get_database_stats(db_path=path),
+    lambda path: get_books(db_path=path),
+    lambda path: get_errata(db_path=path),
+    lambda path: get_extraction_fixes(db_path=path),
+    lambda path: get_combined_coverage_summary(db_path=path),
 ])
 def test_connections_are_closed_when_a_query_fails(monkeypatch, tmp_path, call):
     import src.db as db_module
@@ -281,3 +325,67 @@ def test_fts_tables_answer_normalized_queries():
         conn.close()
     assert len(ayahs) > 50
     assert len(topics) == len([r for r in search_topics("الصلاة", limit=5000) if r["rank"] == 1])
+
+
+def test_books_catalog_and_errata_and_fixes():
+    books = get_books()
+    assert [b["book_id"] for b in books] == [BOOK_1_ID, BOOK_2_ID]
+    b1, b2 = books
+    assert b1["topic_count"] == 1292
+    assert b1["citing_topic_count"] == 1126
+    assert b1["unique_ayahs_covered"] == 5534
+    assert b1["coverage_pct"] == 88.74
+    assert b1["errata_count"] == 1
+    assert b1["extraction_fix_count"] == 0
+
+    assert b2["topic_count"] == 868
+    assert b2["citing_topic_count"] == 744
+    assert b2["unique_ayahs_covered"] == 6187
+    assert b2["coverage_pct"] == 99.21
+    assert b2["errata_count"] == 30
+    assert b2["extraction_fix_count"] == 12
+
+    all_errata = get_errata()
+    assert len(all_errata) == 31
+    assert len(get_errata(book_id=BOOK_1_ID)) == 1
+    assert len(get_errata(book_id=BOOK_2_ID)) == 30
+    # Non-existent Surah 119:3 on t0201 is preserved in errata table
+    assert any(e["source_topic_id"] == "t0201" and "١١٩" in e["printed"] for e in get_errata(book_id=BOOK_2_ID))
+
+    all_fixes = get_extraction_fixes()
+    assert len(all_fixes) == 12
+    assert all(f["book_id"] == BOOK_2_ID for f in all_fixes)
+    assert any(f["source_topic_id"] == "t0843" for f in all_fixes)
+
+
+def test_multibook_ayah_lookup_and_combined_coverage():
+    kursi_all = get_topics_by_ayah(2, 255)
+    assert {r["book_id"] for r in kursi_all} == {BOOK_1_ID, BOOK_2_ID}
+    kursi_b1 = get_topics_by_ayah(2, 255, book_id=BOOK_1_ID)
+    kursi_b2 = get_topics_by_ayah(2, 255, book_id=BOOK_2_ID)
+    assert len(kursi_b1) > 0 and len(kursi_b2) > 0
+    assert len(kursi_b1) + len(kursi_b2) == len(kursi_all)
+
+    cov = get_combined_coverage_summary()
+    assert cov["book_1"]["tagged_ayahs"] == 5534
+    assert cov["book_2"]["tagged_ayahs"] == 6187
+    assert cov["combined"]["tagged_ayahs"] == 6230
+    assert cov["combined"]["untagged_ayahs"] == 6
+    assert cov["combined"]["coverage_pct"] == 99.9
+    assert cov["combined"]["total_tag_mappings"] == 36197
+    assert cov["overlap"] == {
+        "both_books_ayahs": 5491,
+        "only_book_1_ayahs": 43,
+        "only_book_2_ayahs": 696,
+        "neither_book_ayahs": 6,
+    }
+    assert [f"{a['surah_number']}:{a['ayah_number']}" for a in cov["universally_untagged_ayahs"]] == [
+        "4:67", "5:113", "34:20", "38:46", "38:47", "38:48"
+    ]
+    assert get_untagged_ayahs(book_id="all") == cov["universally_untagged_ayahs"]
+    assert len(get_untagged_ayahs(book_id=BOOK_2_ID)) == 49
+
+    top_combined = get_top_tagged_ayahs(limit=5, book_id="all")
+    assert top_combined[0]["surah_number"] == 2 and top_combined[0]["ayah_number"] == 177
+    assert top_combined[0]["tag_count"] == 40
+    assert top_combined[0]["book_count"] == 2

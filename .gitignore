@@ -16,3 +16,6 @@ data/cache/
 *.tgz
 *.tar.gz
 *.sql
+
+# Built site (scripts/build_site.py)
+_site/

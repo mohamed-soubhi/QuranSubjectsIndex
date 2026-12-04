@@ -1,0 +1,18 @@
+{
+  "total_nodes": 868,
+  "citing_topics": 744,
+  "total_citations": 10585,
+  "valid_citations": 10549,
+  "valid_rate_pct": 99.66,
+  "confirmed_printed_errata_invalid_citations": 36,
+  "unflagged_invalid_citations": 0,
+  "expanded_valid_ayah_instances": 17687,
+  "unique_surahs_covered": 114,
+  "unique_ayahs_covered": 6187,
+  "unique_ayah_coverage_pct": 99.21,
+  "combined_book1_plus_book2_unique_ayahs": 6230,
+  "combined_coverage_pct": 99.9,
+  "extraction_fixes_applied": 12,
+  "confirmed_source_misprints_topics": 30,
+  "verified_clean_false_alarms": 12
+}

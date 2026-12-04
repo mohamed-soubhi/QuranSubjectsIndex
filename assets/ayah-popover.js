@@ -34,7 +34,8 @@ const RANGE_VISIBLE_TAGS = 4;
 function loadQuranText() {
   if (quranCache) return Promise.resolve(quranCache);
   if (quranPromise) return quranPromise;
-  quranPromise = fetch('data/quran_text_hafs.json')
+  const quranUrl = (typeof POPOVER_TEXT !== 'undefined' && POPOVER_TEXT.quranTextUrl) || 'data/quran_text_hafs.json';
+  quranPromise = fetch(quranUrl)
     .then(resp => {
       if (!resp.ok) throw new Error('Network error: ' + resp.status);
       return resp.json();
@@ -44,7 +45,7 @@ function loadQuranText() {
       return quranCache;
     })
     .catch(err => {
-      console.warn('Could not load data/quran_text_hafs.json directly.', err);
+      console.warn('Could not load Quran text JSON directly.', err);
       quranPromise = null;
       return null;
     });
@@ -54,7 +55,8 @@ function loadQuranText() {
 function loadAyahStats() {
   if (ayahStatsCache) return Promise.resolve(ayahStatsCache);
   if (ayahStatsPromise) return ayahStatsPromise;
-  ayahStatsPromise = fetch('data/quran_ayah_statistics.json')
+  const statsUrl = (typeof POPOVER_TEXT !== 'undefined' && POPOVER_TEXT.statsJsonUrl) || 'data/quran_ayah_statistics.json';
+  ayahStatsPromise = fetch(statsUrl)
     .then(resp => {
       if (!resp.ok) throw new Error('Network error: ' + resp.status);
       return resp.json();
@@ -64,7 +66,7 @@ function loadAyahStats() {
       return ayahStatsCache;
     })
     .catch(err => {
-      console.warn('Could not load data/quran_ayah_statistics.json directly.', err);
+      console.warn('Could not load Ayah statistics JSON directly.', err);
       ayahStatsPromise = null;
       return null;
     });
@@ -130,12 +132,14 @@ function buildTagChipsHtml(topics, currentTid, maxVisible, compact) {
     const tip = hasLabelsApi
       ? TopicLabels.formatTopicTooltip(topic, isEn)
       : (topic.label || topic.title || '');
-    const isCurrent = currentTid != null && Number(topic.id) === Number(currentTid);
+    const isCurrent = currentTid != null && String(topic.id) === String(currentTid);
     const hiddenClass = idx >= maxVisible ? ' popover-tag-hidden' : '';
     const currentClass = isCurrent ? ' popover-tag-current' : '';
     const compactClass = compact ? ' popover-tag-compact' : '';
     const page = topic.page || '';
-    const href = `${bookPage}?page=${page}&tid=${topic.id}#page-${page}`;
+    const href = typeof POPOVER_TEXT.topicHref === 'function'
+      ? POPOVER_TEXT.topicHref(topic)
+      : `${bookPage}?page=${page}&tid=${topic.id}#page-${page}`;
 
     if (useInPlace) {
       return `<button type="button" class="popover-tag-chip${currentClass}${compactClass}${hiddenClass}" data-tag-tid="${topic.id}" data-tag-page="${page}" title="${escapePopoverHtml(tip)}">${escapePopoverHtml(text)}</button>`;

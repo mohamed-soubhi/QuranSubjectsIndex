@@ -1,4 +1,4 @@
-"""SQLite Database access and query utilities for QuranSubjectsIndex."""
+"""SQLite Database access and query utilities for QuranSubjectsIndex (Multi-Book)."""
 
 import os
 import re
@@ -9,6 +9,8 @@ from typing import Any, Dict, Iterator, List, Optional
 from src.arabic import normalize_arabic
 
 DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "quran_topics.db")
+BOOK_1_ID = "book_1"
+BOOK_2_ID = "book_2"
 
 
 def get_connection(db_path: Optional[str] = None) -> sqlite3.Connection:
@@ -34,7 +36,11 @@ def _connect(db_path: Optional[str] = None) -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
-TOPIC_COLUMNS = "t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section"
+TOPIC_COLUMNS = (
+    "t.id, t.book_id, t.source_topic_id, b.title_ar AS book_title_ar, "
+    "t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section, "
+    "t.depth, t.path"
+)
 _SURAH_PREFIX = re.compile(r"^سوره\s*")  # "سورة" after normalization
 
 
@@ -44,8 +50,77 @@ def _like_pattern(text: str) -> str:
     return f"%{escaped}%"
 
 
-def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
+def _is_combined_scope(book_id: Optional[str]) -> bool:
+    return book_id is None or book_id == "all"
+
+
+def get_books(db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Returns all indexed books with summary counts and coverage metrics."""
+    with _connect(db_path) as conn:
+        rows = conn.execute("SELECT * FROM v_books_summary ORDER BY book_id").fetchall()
+    return [dict(row) for row in rows]
+
+
+def get_errata(book_id: Optional[str] = None, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Returns confirmed printed-book errata records, optionally filtered by book_id."""
+    with _connect(db_path) as conn:
+        if book_id is not None and book_id != "all":
+            rows = conn.execute("""
+                SELECT e.id, e.book_id, b.title_ar AS book_title_ar, e.topic_id, e.source_topic_id,
+                       e.page_number, e.column, e.topic_title, e.erratum_type, e.printed,
+                       e.suggested_ref, e.note_ar, e.note_en, e.reviewer_decision, e.reviewer_note
+                FROM errata e
+                JOIN books b ON b.id = e.book_id
+                WHERE e.book_id = ?
+                ORDER BY e.book_id, e.page_number, e.id
+            """, (book_id,)).fetchall()
+        else:
+            rows = conn.execute("""
+                SELECT e.id, e.book_id, b.title_ar AS book_title_ar, e.topic_id, e.source_topic_id,
+                       e.page_number, e.column, e.topic_title, e.erratum_type, e.printed,
+                       e.suggested_ref, e.note_ar, e.note_en, e.reviewer_decision, e.reviewer_note
+                FROM errata e
+                JOIN books b ON b.id = e.book_id
+                ORDER BY e.book_id, e.page_number, e.id
+            """).fetchall()
+    return [dict(row) for row in rows]
+
+
+def get_extraction_fixes(book_id: Optional[str] = None, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Returns visually verified OCR/parser extraction fixes, optionally filtered by book_id."""
+    with _connect(db_path) as conn:
+        if book_id is not None and book_id != "all":
+            rows = conn.execute("""
+                SELECT f.id, f.book_id, b.title_ar AS book_title_ar, f.topic_id, f.source_topic_id,
+                       f.page_number, f.column, f.topic_title, f.before_value, f.after_value,
+                       f.reason_ar, f.reason_en, f.reviewer_decision, f.reviewer_note
+                FROM extraction_fixes f
+                JOIN books b ON b.id = f.book_id
+                WHERE f.book_id = ?
+                ORDER BY f.book_id, f.page_number, f.id
+            """, (book_id,)).fetchall()
+        else:
+            rows = conn.execute("""
+                SELECT f.id, f.book_id, b.title_ar AS book_title_ar, f.topic_id, f.source_topic_id,
+                       f.page_number, f.column, f.topic_title, f.before_value, f.after_value,
+                       f.reason_ar, f.reason_en, f.reviewer_decision, f.reviewer_note
+                FROM extraction_fixes f
+                JOIN books b ON b.id = f.book_id
+                ORDER BY f.book_id, f.page_number, f.id
+            """).fetchall()
+    return [dict(row) for row in rows]
+
+
+def search_topics(
+    query: str,
+    db_path: Optional[str] = None,
+    limit: int = 50,
+    book_id: Optional[str] = None,
+) -> List[Dict[str, Any]]:
     """Performs ranked search across topic titles, parent hierarchies and cited Surahs.
+
+    Pass book_id='book_1' or 'book_2' to restrict results to a single book; omit
+    (or pass None/'all') to search across all indexed books.
 
     Matching ignores diacritics and spelling variants (الصلاه finds الصلاة), and
     ranks the same way as the website's explorer:
@@ -68,19 +143,29 @@ def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) ->
     is_explicit_surah = is_number or bool(_SURAH_PREFIX.match(norm_query))
     pattern = _like_pattern(norm_query)
 
+    book_filter_sql = ""
+    book_params: tuple = ()
+    if not _is_combined_scope(book_id):
+        book_filter_sql = " AND t.book_id = ?"
+        book_params = (book_id,)
+
     with _connect(db_path) as conn:
         rank1 = [dict(row) for row in conn.execute(f"""
-            SELECT {TOPIC_COLUMNS}, 1 AS rank FROM topics t
-            WHERE t.title_search LIKE ? ESCAPE '\\'
+            SELECT {TOPIC_COLUMNS}, 1 AS rank
+            FROM topics t
+            JOIN books b ON b.id = t.book_id
+            WHERE t.title_search LIKE ? ESCAPE '\\'{book_filter_sql}
             ORDER BY t.id
-        """, (pattern,))]
+        """, (pattern,) + book_params)]
 
         rank2 = [dict(row) for row in conn.execute(f"""
-            SELECT {TOPIC_COLUMNS}, 2 AS rank FROM topics t
+            SELECT {TOPIC_COLUMNS}, 2 AS rank
+            FROM topics t
+            JOIN books b ON b.id = t.book_id
             WHERE (t.parent_section_search LIKE ? ESCAPE '\\' OR t.parent_major_search LIKE ? ESCAPE '\\')
-              AND t.title_search NOT LIKE ? ESCAPE '\\'
+              AND t.title_search NOT LIKE ? ESCAPE '\\'{book_filter_sql}
             ORDER BY t.id
-        """, (pattern, pattern, pattern))]
+        """, (pattern, pattern, pattern) + book_params)]
 
         surah_numbers = _matching_surahs(conn, surah_query, is_number, is_explicit_surah)
         rank3: List[Dict[str, Any]] = []
@@ -91,11 +176,12 @@ def search_topics(query: str, db_path: Optional[str] = None, limit: int = 50) ->
                 SELECT DISTINCT {TOPIC_COLUMNS}, 3 AS rank, s.surah_number AS matched_surah_number,
                        s.name_ar AS matched_surah_name_ar
                 FROM topics t
+                JOIN books b ON b.id = t.book_id
                 JOIN topic_references r ON r.topic_id = t.id
                 JOIN surahs s ON s.surah_number = r.surah_number
-                WHERE r.surah_number IN ({placeholders})
+                WHERE r.surah_number IN ({placeholders}){book_filter_sql}
                 ORDER BY t.id, s.surah_number
-            """, surah_numbers):
+            """, tuple(surah_numbers) + book_params):
                 if row["id"] not in seen:
                     seen.add(row["id"])
                     rank3.append(dict(row))
@@ -130,7 +216,12 @@ def get_topic_by_id(topic_id: int, db_path: Optional[str] = None) -> Optional[Di
     entry with an empty "texts" list.
     """
     with _connect(db_path) as conn:
-        row = conn.execute(f"SELECT {TOPIC_COLUMNS} FROM topics t WHERE t.id = ?", (topic_id,)).fetchone()
+        row = conn.execute(f"""
+            SELECT {TOPIC_COLUMNS}
+            FROM topics t
+            JOIN books b ON b.id = t.book_id
+            WHERE t.id = ?
+        """, (topic_id,)).fetchone()
         if not row:
             return None
         rows = conn.execute("""
@@ -174,19 +265,32 @@ def get_topic_by_id(topic_id: int, db_path: Optional[str] = None) -> Optional[Di
     return topic
 
 
-def get_topics_by_ayah(surah_number: int, ayah_number: int, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+def get_topics_by_ayah(
+    surah_number: int,
+    ayah_number: int,
+    db_path: Optional[str] = None,
+    book_id: Optional[str] = None,
+) -> List[Dict[str, Any]]:
     """Finds all topics citing a specific Ayah (either single or inside a range)."""
+    book_filter = ""
+    params: tuple = (surah_number, ayah_number, ayah_number)
+    if not _is_combined_scope(book_id):
+        book_filter = " AND t.book_id = ?"
+        params = params + (book_id,)
+
     with _connect(db_path) as conn:
-        rows = conn.execute("""
-            SELECT DISTINCT t.id, t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section,
+        rows = conn.execute(f"""
+            SELECT DISTINCT t.id, t.book_id, t.source_topic_id, b.title_ar AS book_title_ar,
+                            t.title, t.level, t.page_number, t.column, t.parent_major, t.parent_section,
                             ra.from_ayah, ra.to_ayah, ra.is_range
             FROM reference_ayahs ra
             JOIN topics t ON t.id = ra.topic_id
+            JOIN books b ON b.id = t.book_id
             WHERE ra.surah_number = ?
               AND ra.from_ayah <= ?
-              AND ra.to_ayah >= ?
-            ORDER BY t.page_number, t.id
-        """, (surah_number, ayah_number, ayah_number)).fetchall()
+              AND ra.to_ayah >= ?{book_filter}
+            ORDER BY t.book_id, t.page_number, t.id
+        """, params).fetchall()
     return [dict(row) for row in rows]
 
 
@@ -203,7 +307,12 @@ def get_topic_ayah_texts(topic_id: int, db_path: Optional[str] = None) -> List[D
     return [dict(row) for row in rows]
 
 
-def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
+def search_topic_ayahs(
+    query: str,
+    db_path: Optional[str] = None,
+    limit: int = 50,
+    book_id: Optional[str] = None,
+) -> List[Dict[str, Any]]:
     """Searches the cited Quranic Ayah texts and topic titles.
 
     Matching is diacritic-insensitive and accepts standard (imla'i) spelling,
@@ -214,7 +323,6 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
         return []
 
     if _use_trigram_index(norm_query):
-        # Index lookups in ayahs_fts / topics_fts (see build_db.py)
         phrase = _fts_phrase(norm_query)
         matching_ids = """
             SELECT ta.id FROM ayahs_fts f
@@ -228,7 +336,6 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
         """
         params: tuple = (phrase, f"title_search : {phrase}")
     else:
-        # Too short for trigrams (or SQLite < 3.34): scan with LIKE
         pattern = _like_pattern(norm_query)
         matching_ids = """
             SELECT ta.id FROM topic_ayahs ta
@@ -237,12 +344,18 @@ def search_topic_ayahs(query: str, db_path: Optional[str] = None, limit: int = 5
         """
         params = (pattern, pattern)
 
+    book_filter = ""
+    if not _is_combined_scope(book_id):
+        book_filter = " AND ta.book_id = ?"
+        params = params + (book_id,)
+
     with _connect(db_path) as conn:
         rows = conn.execute(f"""
-            SELECT ta.topic_id, ta.topic_title, ta.surah_number, ta.surah_name_ar, ta.ayah_number,
+            SELECT ta.book_id, ta.topic_id, ta.source_topic_id, ta.topic_title,
+                   ta.surah_number, ta.surah_name_ar, ta.ayah_number,
                    ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
             FROM topic_ayahs ta
-            WHERE ta.id IN ({matching_ids})
+            WHERE ta.id IN ({matching_ids}){book_filter}
             ORDER BY ta.id
             LIMIT ?
         """, params + (limit,)).fetchall()
@@ -262,67 +375,137 @@ def _fts_phrase(text: str) -> str:
     return '"' + text.replace('"', '""') + '"'
 
 
-def get_database_stats(db_path: Optional[str] = None) -> Dict[str, int]:
-    """Returns total counts for topics, references, citations, and ayahs."""
+def get_database_stats(db_path: Optional[str] = None, book_id: Optional[str] = None) -> Dict[str, int]:
+    """Returns row counts across the whole database, or scoped to a single book_id."""
     with _connect(db_path) as conn:
-        return {
-            table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
-            for table in ["surahs", "topics", "topic_references", "reference_ayahs", "ayahs", "topic_ayahs"]
+        if _is_combined_scope(book_id):
+            return {
+                table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                for table in (
+                    "books", "surahs", "topics", "topic_references", "reference_ayahs",
+                    "ayahs", "topic_ayahs", "errata", "extraction_fixes",
+                )
+            }
+        counts = {
+            "surahs": conn.execute("SELECT COUNT(*) FROM surahs").fetchone()[0],
+            "ayahs": conn.execute("SELECT COUNT(*) FROM ayahs").fetchone()[0],
         }
+        for table in ("topics", "topic_references", "reference_ayahs", "topic_ayahs", "errata", "extraction_fixes"):
+            counts[table] = conn.execute(
+                f"SELECT COUNT(*) FROM {table} WHERE book_id = ?", (book_id,)
+            ).fetchone()[0]
+        return counts
 
 
 def get_top_tagged_ayahs(
     limit: int = 50,
     surah_number: Optional[int] = None,
     db_path: Optional[str] = None,
+    book_id: Optional[str] = BOOK_1_ID,
 ) -> List[Dict[str, Any]]:
-    """Returns Ayahs ranked by number of distinct citing topics from v_ayah_topic_stats."""
+    """Returns Ayahs ranked by number of distinct citing topics.
+
+    Defaults to book_id='book_1' (matching data/quran_ayah_statistics.json).
+    Pass book_id='book_2' for Book 2, or book_id='all'/None for combined multi-book stats.
+    """
     with _connect(db_path) as conn:
-        if surah_number is not None:
-            rows = conn.execute("""
-                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
-                       text_rasmUthmani, tag_count, major_topic_count,
-                       single_tag_count, range_tag_count
-                FROM v_ayah_topic_stats
-                WHERE surah_number = ? AND tag_count > 0
-                ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
-                LIMIT ?
-            """, (surah_number, limit)).fetchall()
+        if _is_combined_scope(book_id):
+            if surah_number is not None:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
+                           text_rasmUthmani, book_count, tag_count, major_topic_count,
+                           single_tag_count, range_tag_count
+                    FROM v_ayah_topic_stats_combined
+                    WHERE surah_number = ? AND tag_count > 0
+                    ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
+                    LIMIT ?
+                """, (surah_number, limit)).fetchall()
+            else:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
+                           text_rasmUthmani, book_count, tag_count, major_topic_count,
+                           single_tag_count, range_tag_count
+                    FROM v_ayah_topic_stats_combined
+                    WHERE tag_count > 0
+                    ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
+                    LIMIT ?
+                """, (limit,)).fetchall()
         else:
-            rows = conn.execute("""
-                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
-                       text_rasmUthmani, tag_count, major_topic_count,
-                       single_tag_count, range_tag_count
-                FROM v_ayah_topic_stats
-                WHERE tag_count > 0
-                ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
-                LIMIT ?
-            """, (limit,)).fetchall()
+            if surah_number is not None:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
+                           text_rasmUthmani, tag_count, major_topic_count,
+                           single_tag_count, range_tag_count
+                    FROM v_ayah_topic_stats_by_book
+                    WHERE book_id = ? AND surah_number = ? AND tag_count > 0
+                    ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
+                    LIMIT ?
+                """, (book_id, surah_number, limit)).fetchall()
+            else:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number,
+                           text_rasmUthmani, tag_count, major_topic_count,
+                           single_tag_count, range_tag_count
+                    FROM v_ayah_topic_stats_by_book
+                    WHERE book_id = ? AND tag_count > 0
+                    ORDER BY tag_count DESC, major_topic_count DESC, surah_number ASC, ayah_number ASC
+                    LIMIT ?
+                """, (book_id, limit)).fetchall()
     return [dict(row) for row in rows]
 
 
-def get_ayah_tag_summary(db_path: Optional[str] = None) -> Dict[str, Any]:
-    """Returns global Ayah tagging statistics matching data/quran_ayah_statistics.json."""
+def get_ayah_tag_summary(
+    db_path: Optional[str] = None,
+    book_id: Optional[str] = BOOK_1_ID,
+) -> Dict[str, Any]:
+    """Returns global Ayah tagging statistics.
+
+    Defaults to book_id='book_1' (exact match with data/quran_ayah_statistics.json).
+    Pass book_id='book_2' for Book 2, or book_id='all'/None for combined multi-book coverage.
+    """
     with _connect(db_path) as conn:
-        row = conn.execute("""
-            SELECT COUNT(*) AS total_ayahs,
-                   SUM(CASE WHEN tag_count > 0 THEN 1 ELSE 0 END) AS tagged_ayahs,
-                   SUM(CASE WHEN tag_count = 0 THEN 1 ELSE 0 END) AS untagged_ayahs,
-                   COALESCE(SUM(tag_count), 0) AS total_tag_mappings,
-                   COALESCE(SUM(single_tag_count), 0) AS single_citation_mappings,
-                   COALESCE(SUM(range_tag_count), 0) AS range_citation_mappings,
-                   COALESCE(MAX(tag_count), 0) AS max_tags_on_single_ayah,
-                   COALESCE(MAX(major_topic_count), 0) AS max_major_topics_on_single_ayah
-            FROM v_ayah_topic_stats
-        """).fetchone()
-        citing_topics = conn.execute(
-            "SELECT COUNT(DISTINCT topic_id) FROM topic_ayahs"
-        ).fetchone()[0]
-        tagged_counts = [
-            r[0] for r in conn.execute(
-                "SELECT tag_count FROM v_ayah_topic_stats WHERE tag_count > 0 ORDER BY tag_count"
-            ).fetchall()
-        ]
+        if _is_combined_scope(book_id):
+            row = conn.execute("""
+                SELECT COUNT(*) AS total_ayahs,
+                       SUM(CASE WHEN tag_count > 0 THEN 1 ELSE 0 END) AS tagged_ayahs,
+                       SUM(CASE WHEN tag_count = 0 THEN 1 ELSE 0 END) AS untagged_ayahs,
+                       COALESCE(SUM(tag_count), 0) AS total_tag_mappings,
+                       COALESCE(SUM(single_tag_count), 0) AS single_citation_mappings,
+                       COALESCE(SUM(range_tag_count), 0) AS range_citation_mappings,
+                       COALESCE(MAX(tag_count), 0) AS max_tags_on_single_ayah,
+                       COALESCE(MAX(major_topic_count), 0) AS max_major_topics_on_single_ayah
+                FROM v_ayah_topic_stats_combined
+            """).fetchone()
+            citing_topics = conn.execute(
+                "SELECT COUNT(DISTINCT topic_id) FROM topic_ayahs"
+            ).fetchone()[0]
+            tagged_counts = [
+                r[0] for r in conn.execute(
+                    "SELECT tag_count FROM v_ayah_topic_stats_combined WHERE tag_count > 0 ORDER BY tag_count"
+                ).fetchall()
+            ]
+        else:
+            row = conn.execute("""
+                SELECT COUNT(*) AS total_ayahs,
+                       SUM(CASE WHEN tag_count > 0 THEN 1 ELSE 0 END) AS tagged_ayahs,
+                       SUM(CASE WHEN tag_count = 0 THEN 1 ELSE 0 END) AS untagged_ayahs,
+                       COALESCE(SUM(tag_count), 0) AS total_tag_mappings,
+                       COALESCE(SUM(single_tag_count), 0) AS single_citation_mappings,
+                       COALESCE(SUM(range_tag_count), 0) AS range_citation_mappings,
+                       COALESCE(MAX(tag_count), 0) AS max_tags_on_single_ayah,
+                       COALESCE(MAX(major_topic_count), 0) AS max_major_topics_on_single_ayah
+                FROM v_ayah_topic_stats_by_book
+                WHERE book_id = ?
+            """, (book_id,)).fetchone()
+            citing_topics = conn.execute(
+                "SELECT COUNT(DISTINCT topic_id) FROM topic_ayahs WHERE book_id = ?", (book_id,)
+            ).fetchone()[0]
+            tagged_counts = [
+                r[0] for r in conn.execute(
+                    "SELECT tag_count FROM v_ayah_topic_stats_by_book WHERE book_id = ? AND tag_count > 0 ORDER BY tag_count",
+                    (book_id,),
+                ).fetchall()
+            ]
 
     total = int(row["total_ayahs"] or 0)
     tagged = int(row["tagged_ayahs"] or 0)
@@ -359,21 +542,73 @@ def get_ayah_tag_summary(db_path: Optional[str] = None) -> Dict[str, Any]:
 def get_untagged_ayahs(
     surah_number: Optional[int] = None,
     db_path: Optional[str] = None,
+    book_id: Optional[str] = BOOK_1_ID,
 ) -> List[Dict[str, Any]]:
-    """Returns all canonical Ayahs with zero topic tags in Mushaf order."""
+    """Returns all canonical Ayahs with zero topic tags in Mushaf order.
+
+    Defaults to book_id='book_1' (702 Ayahs). Pass book_id='book_2' for Book 2 (49 Ayahs),
+    or book_id='all'/None for Ayahs untagged across ALL indexed books (6 Ayahs).
+    """
     with _connect(db_path) as conn:
-        if surah_number is not None:
-            rows = conn.execute("""
-                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
-                FROM v_ayah_topic_stats
-                WHERE tag_count = 0 AND surah_number = ?
-                ORDER BY surah_number ASC, ayah_number ASC
-            """, (surah_number,)).fetchall()
+        if _is_combined_scope(book_id):
+            if surah_number is not None:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
+                    FROM v_ayah_topic_stats_combined
+                    WHERE tag_count = 0 AND surah_number = ?
+                    ORDER BY surah_number ASC, ayah_number ASC
+                """, (surah_number,)).fetchall()
+            else:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
+                    FROM v_ayah_topic_stats_combined
+                    WHERE tag_count = 0
+                    ORDER BY surah_number ASC, ayah_number ASC
+                """).fetchall()
         else:
-            rows = conn.execute("""
-                SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
-                FROM v_ayah_topic_stats
-                WHERE tag_count = 0
-                ORDER BY surah_number ASC, ayah_number ASC
-            """).fetchall()
+            if surah_number is not None:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
+                    FROM v_ayah_topic_stats_by_book
+                    WHERE book_id = ? AND tag_count = 0 AND surah_number = ?
+                    ORDER BY surah_number ASC, ayah_number ASC
+                """, (book_id, surah_number)).fetchall()
+            else:
+                rows = conn.execute("""
+                    SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani
+                    FROM v_ayah_topic_stats_by_book
+                    WHERE book_id = ? AND tag_count = 0
+                    ORDER BY surah_number ASC, ayah_number ASC
+                """, (book_id,)).fetchall()
     return [dict(row) for row in rows]
+
+
+def get_combined_coverage_summary(db_path: Optional[str] = None) -> Dict[str, Any]:
+    """Returns cross-book coverage breakdown (Book 1, Book 2, overlap, and universally untagged Ayahs)."""
+    with _connect(db_path) as conn:
+        overlap = conn.execute("""
+            SELECT
+                SUM(CASE WHEN b1.tag_count > 0 AND b2.tag_count > 0 THEN 1 ELSE 0 END) AS both_books,
+                SUM(CASE WHEN b1.tag_count > 0 AND b2.tag_count = 0 THEN 1 ELSE 0 END) AS only_book_1,
+                SUM(CASE WHEN b1.tag_count = 0 AND b2.tag_count > 0 THEN 1 ELSE 0 END) AS only_book_2,
+                SUM(CASE WHEN b1.tag_count = 0 AND b2.tag_count = 0 THEN 1 ELSE 0 END) AS neither_book
+            FROM v_ayah_topic_stats_by_book b1
+            JOIN v_ayah_topic_stats_by_book b2
+              ON b2.surah_number = b1.surah_number
+             AND b2.ayah_number = b1.ayah_number
+            WHERE b1.book_id = 'book_1' AND b2.book_id = 'book_2'
+        """).fetchone()
+
+    return {
+        "books": get_books(db_path=db_path),
+        "book_1": get_ayah_tag_summary(db_path=db_path, book_id=BOOK_1_ID),
+        "book_2": get_ayah_tag_summary(db_path=db_path, book_id=BOOK_2_ID),
+        "combined": get_ayah_tag_summary(db_path=db_path, book_id="all"),
+        "overlap": {
+            "both_books_ayahs": int(overlap["both_books"] or 0),
+            "only_book_1_ayahs": int(overlap["only_book_1"] or 0),
+            "only_book_2_ayahs": int(overlap["only_book_2"] or 0),
+            "neither_book_ayahs": int(overlap["neither_book"] or 0),
+        },
+        "universally_untagged_ayahs": get_untagged_ayahs(db_path=db_path, book_id="all"),
+    }

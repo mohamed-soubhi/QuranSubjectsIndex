@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقرير المقارنة والتدقيق والاستدراكات — معجم مواضيع القرآن الكريم</title>
+  <style>
+    :root {
+      --bg: #faf8f3;
+      --surface: #ffffff;
+      --surface-alt: #f3efe4;
+      --fg: #1d2321;
+      --muted: #5a6460;
+      --border: #dfd8c7;
+      --emerald: #0f5c43;
+      --emerald-soft: #e6f3ee;
+      --gold: #a67c2e;
+      --gold-soft: #fbf4e3;
+      --danger: #b42318;
+      --danger-soft: #fdecea;
+      --warn: #b54708;
+      --warn-soft: #fef3e6;
+      --info: #175cd3;
+      --info-soft: #eff4ff;
+      --shadow: 0 2px 10px rgba(15, 40, 30, 0.06);
+      --radius: 12px;
+      --font-ui: "Tajawal", "Segoe UI", "Cairo", Tahoma, Arial, sans-serif;
+      --font-ar: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121614;
+      --surface: #1a201d;
+      --surface-alt: #222a26;
+      --fg: #edf2ef;
+      --muted: #9aa7a1;
+      --border: #313c36;
+      --emerald: #34b386;
+      --emerald-soft: rgba(52, 179, 134, 0.14);
+      --gold: #e0b458;
+      --gold-soft: rgba(224, 180, 88, 0.14);
+      --danger: #f97066;
+      --danger-soft: rgba(249, 112, 102, 0.14);
+      --warn: #fdb022;
+      --warn-soft: rgba(253, 176, 34, 0.14);
+      --info: #84adff;
+      --info-soft: rgba(132, 173, 255, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .ar { font-family: var(--font-ar); font-size: 1.08em; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      unicode-bidi: isolate;
+    }
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 800;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15.5px;
+    }
+    .brand .pill {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid color-mix(in srgb, var(--emerald) 30%, transparent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover { background: var(--surface-alt); color: var(--emerald); text-decoration: none; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0c4b37 0%, #146a4d 58%, #1d5744 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f4d893;
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-family: var(--font-ar);
+      line-height: 1.35;
+    }
+    .hero-meta {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.93);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+    .hero-meta strong { color: #fce7b2; }
+    .hero-meta code { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.24); color: #fff; }
+    .hero-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-links a {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .hero-links a:hover { background: rgba(255, 255, 255, 0.24); text-decoration: none; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .kpi-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--emerald); line-height: 1.1; }
+    .kpi-sub { font-size: 12.8px; color: var(--muted); }
+    .kpi-sub strong { color: var(--fg); }
+    .meter { height: 7px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 6px 0 5px; }
+    .meter > span { display: block; height: 100%; border-radius: 999px; background: var(--emerald); }
+    .meter.warn > span { background: var(--gold); }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: var(--emerald);
+      border-bottom: 2px solid var(--emerald-soft);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    section h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    section h3 { margin: 20px 0 10px; font-size: 16.5px; color: var(--fg); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-right: 4px solid var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .callout.danger { border-right-color: var(--danger); background: var(--danger-soft); }
+    .callout-title { font-weight: 800; margin-bottom: 6px; font-size: 15px; color: var(--emerald); }
+    .callout.danger .callout-title { color: var(--danger); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .badge-win { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-tie { background: var(--surface-alt); color: var(--muted); }
+    .badge-pdf { background: var(--danger-soft); color: var(--danger); }
+    .badge-shared { background: var(--warn-soft); color: var(--warn); }
+    .badge-bug { background: var(--info-soft); color: var(--info); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--fg);
+      font-weight: 700;
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td, tfoot td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: color-mix(in srgb, var(--emerald-soft) 45%, transparent); }
+    tfoot td { background: var(--surface-alt); font-weight: 700; border-top: 2px solid var(--border); }
+    .num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ctr { text-align: center; white-space: nowrap; }
+
+    .mini-bars { min-width: 115px; display: flex; flex-direction: column; gap: 4px; }
+    .mini-bar-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+    .mini-track { flex: 1; height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .mini-fill-claude { height: 100%; background: var(--emerald); border-radius: 999px; }
+    .mini-fill-agy { height: 100%; background: var(--gold); border-radius: 999px; }
+
+    /* Cards */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-top: 12px; }
+    .failure-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--danger);
+      border-radius: 10px;
+      padding: 15px 16px;
+      background: color-mix(in srgb, var(--surface) 95%, var(--danger-soft));
+    }
+    .failure-card h4 { margin: 0 0 8px; font-size: 14.8px; color: var(--danger); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .failure-card ul { margin: 6px 0 0; padding-right: 18px; font-size: 13.6px; }
+    .failure-card p { margin: 6px 0 0; font-size: 13.6px; }
+
+    .common-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .common-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .common-item strong.title { display: block; color: var(--emerald); margin-bottom: 6px; font-size: 14.5px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 12px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13.5px;
+      min-width: 240px;
+      font-family: inherit;
+    }
+
+    .phase-list { display: grid; gap: 12px; }
+    .phase-card { border: 1px solid var(--border); border-right: 4px solid var(--emerald); border-radius: 10px; padding: 14px 18px; background: var(--surface); }
+    .phase-card.gold { border-right-color: var(--gold); }
+    .phase-card.info { border-right-color: var(--info); }
+    .phase-card h4 { margin: 0 0 6px; font-size: 15px; }
+    .phase-card ul { margin: 6px 0 0; padding-right: 20px; }
+
+    .review-list { padding-right: 20px; margin: 8px 0 0; }
+    .review-list li { margin-bottom: 6px; }
+
+    .showcase-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); margin-top: 8px; display: block; }
+
+    footer { text-align: center; color: var(--muted); font-size: 12.8px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+    @media print {
+      .topbar, .toolbar, .hero-links { display: none !important; }
+      body { background: #fff; color: #000; font-size: 12px; }
+      section, .kpi-card { box-shadow: none; break-inside: avoid; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>تقرير المقارنة والتدقيق والاستدراكات</span>
+      <span class="pill">العد الكوفي — حفص &bull; ١١٤ / ٦٬٢٣٦</span>
+    </div>
+    <nav class="nav-links" aria-label="أقسام التقرير">
+      <a href="#executive-summary">١. الخلاصة</a>
+      <a href="#commonalities">٢. المشترك</a>
+      <a href="#differences">٣. الفروق</a>
+      <a href="#errata">٤. الاستدراكات</a>
+      <a href="#action-plan">٥. خطة العمل</a>
+      <a href="#phase-a-showcase">٦. شواهد الدقة</a>
+      <a href="mujam_book.html">الكتاب الرقمي</a>
+      <a href="mujam_stats.html">الإحصائيات</a>
+      <a href="muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
+      <a href="muallim-tajwid.pdf" target="_blank">المصحف الكامل PDF</a>
+      <button type="button" class="theme-btn" id="themeToggle">الوضع الليلي</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="ترويسة التقرير">
+    <div class="hero-eyebrow">تدقيق الاستخراج الرقمي ومقارنته بالمعيار القرآني</div>
+    <h1>تقرير المقارنة والتدقيق والاستدراكات: معجم مواضيع القرآن الكريم</h1>
+    <div class="hero-meta">
+      <div><strong>الكتاب المصدر:</strong> معجم مواضيع القرآن الكريم — إعداد: <strong>محمد فايز كامل</strong>، إشراف وتقديم: <strong>الدكتور علي أبو الخير</strong> (٣٢ صفحة مصوّرة)</div>
+      <div><strong>المستخرجات المفحوصة:</strong> <code>AGY-extract/mujam_mawadi_alquran.json</code> مقابل <code>CLAUDE-extract/quran_topics.json</code> (+ <code>review_list.csv</code>)</div>
+      <div><strong>المعيار القرآني:</strong> العد الكوفي، <code>riwayah: hafs_an_asim</code> (<strong>١١٤ سورة</strong>، <strong>٦٬٢٣٦ آية</strong>)</div>
+      <div><strong>الفرع والتاريخ:</strong> <code>feat/mujam-mawadi-audit</code> &bull; <strong>2026-12-04</strong> &bull; فحص بصري شامل لجميع الصفحات المعلّمة</div>
+    </div>
+    <div class="hero-links">
+      <a href="mujam_book.html">تصفح الكتاب الرقمي (بالعمودين)</a>
+      <a href="mujam_stats.html">لوحة الإحصائيات والوسوم</a>
+      <a href="mujam_curated.json">قاعدة البيانات المعتمدة JSON</a>
+      <a href="mujam_curated.md">النسخة المعتمدة Markdown</a>
+      <a href="ERRATA_REPORT.html">تقرير الاستدراكات المصوّر (30)</a>
+      <a href="PHASE_A_REVIEW_LOOP.html">حزمة المراجعة البشرية (53)</a>
+      <a href="COMPARISON_AUDIT_REPORT.md">نسخة Markdown الإنجليزية</a>
+    </div>
+  </section>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">نسبة صحة الإحالات (بعد المرحلة أ)</div>
+      <div class="kpi-row">
+        <span class="kpi-val">99.66٪</span>
+        <span class="badge badge-win">النسخة المعتمدة</span>
+      </div>
+      <div class="meter"><span style="width:99.66%"></span></div>
+      <div class="kpi-sub"><strong>10,549 / 10,585</strong> صالحة (36 خطأ مطبعي أصلي موثّق)<br>قبل التدقيق: CLAUDE <strong>99.56٪</strong> | AGY <strong>98.31٪</strong> (175 خطأ)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">تغطية الآيات القرآنية الفريدة</div>
+      <div class="kpi-row">
+        <span class="kpi-val">99.21٪</span>
+        <span class="badge badge-win">6,187 / 6,236</span>
+      </div>
+      <div class="meter"><span style="width:99.21%"></span></div>
+      <div class="kpi-sub">وبالدمج مع الكتاب الأول: <strong>6,230 / 6,236 (99.90٪)</strong><br>مقابل AGY: <strong>96.01٪</strong> (5,987 آية)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">الموضوعات المحيلة المحفوظة بدقة</div>
+      <div class="kpi-row">
+        <span class="kpi-val">744</span>
+        <span class="badge badge-win">0 أوراق فارغة</span>
+      </div>
+      <div class="meter"><span style="width:100%"></span></div>
+      <div class="kpi-sub">868 عقدة هيكلية (744 موضوعاً محيلاً + 124 عنواناً)<br>مقابل AGY: <strong>501</strong> (دمج قرابة 225+ موضوعاً)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">التقاطع العام بين المستخرجين (Jaccard)</div>
+      <div class="kpi-row">
+        <span class="kpi-val">96.32٪</span>
+        <span class="badge badge-gold">5,970 آية مشتركة</span>
+      </div>
+      <div class="meter warn"><span style="width:96.32%"></span></div>
+      <div class="kpi-sub"><strong>244 / 466</strong> موضوعاً متطابقاً 100٪<br><strong>16</strong> خطأً مشتركاً (بصمة الأخطاء المطبعية الأصلية)</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section id="executive-summary">
+    <h2><span class="sec-num">١</span> الخلاصة التنفيذية والقرار المعتمد</h2>
+
+    <div class="callout">
+      <div class="callout-title">التوصية الحاسمة (تم اعتمادها وتنفيذها): اتخاذ <code>CLAUDE-extract</code> أساساً ذهبياً وحيداً</div>
+      <p style="margin:0;">
+        <strong>لا يجوز دمج إحالات <code>AGY-extract</code> آلياً في النسخة المعتمدة.</strong> فقد أثبت الفحص البصري المباشر لصفحات الكتاب المصوّر وجود ثلاث علل بنيوية في <code>AGY-extract</code>:
+        <strong>(١) دمج قرابة ٢٢٥+ موضوعاً مستقلاً</strong> في ٥ موضوعات كبرى مع فقدان مئات الإحالات،
+        <strong>(٢) اختلاق إحالات من ذاكرة النموذج</strong> (مثل تضخيم <span class="ar">«٢٠ ـ الوعد والوعيد»</span> في ص ٧ من ٦٩ إحالة مطبوعة إلى ٣٢٣ إحالة!)،
+        <strong>(٣) عكس العمودين الأيمن والأيسر في صفحة ٢٩</strong>.
+        في المقابل حافظ <code>CLAUDE-extract</code> على البنية الهرمية الدقيقة للكتاب وأرفق قائمة مراجعة ذاتية (<code>review_list.csv</code>)، مما مكّننا من تصحيح جميع عيوب القراءة الآلية الـ ١٢ وتوثيق الأخطاء المطبعية الـ ٣٠ بأمانة كاملة في <a href="mujam_curated.json"><code>mujam_curated.json</code></a>.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>المؤشر</th>
+            <th class="num"><code>AGY-extract</code></th>
+            <th class="num"><code>CLAUDE-extract</code> (الخام)</th>
+            <th class="num">النسخة المعتمدة <code>mujam_curated.json</code></th>
+            <th>التقييم</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الأبواب</strong></td>
+            <td class="num">14</td>
+            <td class="num">14</td>
+            <td class="num"><strong>14</strong></td>
+            <td><span class="badge badge-tie">متعادل</span> كلاهما غطّى الأبواب الـ ١٤</td>
+          </tr>
+          <tr>
+            <td><strong>العقد الهيكلية والموضوعات</strong></td>
+            <td class="num">501 موضوع</td>
+            <td class="num">868 عقدة (744 محيلاً)</td>
+            <td class="num"><strong>868 عقدة (744 محيلاً)</strong></td>
+            <td><span class="badge badge-win">CLAUDE</span> يحفظ التسلسل التفصيلي الكامل</td>
+          </tr>
+          <tr>
+            <td><strong>إجمالي الإحالات</strong></td>
+            <td class="num">10,365 (680 مدى)</td>
+            <td class="num">10,572 (770 مدى)</td>
+            <td class="num"><strong>10,585</strong></td>
+            <td><span class="badge badge-win">النسخة المعتمدة</span> بعد استعادة الإحالات الساقطة</td>
+          </tr>
+          <tr>
+            <td><strong>الإحالات الصالحة (حفص الكوفي)</strong></td>
+            <td class="num">10,190 (<strong>98.31٪</strong>)</td>
+            <td class="num">10,526 (<strong>99.56٪</strong>)</td>
+            <td class="num"><strong>10,549 (99.66٪)</strong></td>
+            <td><span class="badge badge-win">الأدق</span> 0 أخطاء غير موثّقة</td>
+          </tr>
+          <tr>
+            <td><strong>الإحالات الخارجة عن النطاق / الصفرية</strong></td>
+            <td class="num"><strong>175</strong></td>
+            <td class="num">46</td>
+            <td class="num"><strong>36</strong> (كلها مطبعية أصلية موثّقة)</td>
+            <td><span class="badge badge-win">مُحقّقة بصرياً ١٠٠٪</span></td>
+          </tr>
+          <tr>
+            <td><strong>الآيات القرآنية الفريدة المغطّاة</strong></td>
+            <td class="num">5,987 / 6,236 (96.01٪)</td>
+            <td class="num">6,181 / 6,236 (99.12٪)</td>
+            <td class="num"><strong>6,187 / 6,236 (99.21٪)</strong></td>
+            <td><span class="badge badge-win">+200 آية عن AGY</span></td>
+          </tr>
+          <tr>
+            <td><strong>تغطية السور</strong></td>
+            <td class="num">114 / 114</td>
+            <td class="num">114 / 114</td>
+            <td class="num"><strong>114 / 114 (100٪)</strong></td>
+            <td><span class="badge badge-tie">كاملة</span></td>
+          </tr>
+          <tr>
+            <td><strong>توثيق الصفحة والعمود والتقديم (ص ٢)</strong></td>
+            <td class="num">أخطأ في اسم المشرف واقتطع التقديم</td>
+            <td class="num">نص حرفي دقيق «الدكتور علي أبو الخير»</td>
+            <td class="num"><strong>كامل + 41 نقطة فصل للأعمدة</strong></td>
+            <td><span class="badge badge-win">مطابقة للأصل الورقي</span></td>
+          </tr>
+          <tr>
+            <td><strong>التوافق مع معيار Marqoom</strong></td>
+            <td class="num"><code>"total_verse_references"</code><!-- terminology: ignore --></td>
+            <td class="num"><code>"sura"</code><!-- terminology: ignore --></td>
+            <td class="num"><strong><code>surah_number</code> + <code>hafs_an_asim</code></strong></td>
+            <td><span class="badge badge-win">اجتاز فحص pre-commit</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="commonalities">
+    <h2><span class="sec-num">٢</span> أوجه الاتفاق والمشترك بين المستخرجين</h2>
+    <div class="common-list">
+      <div class="common-item">
+        <strong class="title">١. البنية الكبرى وتغطية جميع السور (114 / 114)</strong>
+        التقط كلا المستخرجين الأبواب الـ ١٤ ذاتها (<span class="ar">الباب الأول</span> حتى <span class="ar">الباب الرابع عشر</span>) عبر الصفحات ٣–٣٢، وبلغت تغطية السور ١٠٠٪ في كليهما بعد معالجة صيغة المديات في AGY.
+      </div>
+      <div class="common-item">
+        <strong class="title">٢. تقاطع الآيات الفريدة (96.32٪ Jaccard)</strong>
+        تشترك النسختان في <strong>5,970 آية فريدة</strong> من أصل <strong>6,198</strong> آية في الاتحاد؛ بينما تنفرد AGY بـ <strong>17 آية فقط</strong> (كثير منها ناتج عن اختلاق أو خطأ تحليل)، مقابل <strong>211 آية</strong> انفرد بها CLAUDE.
+      </div>
+      <div class="common-item">
+        <strong class="title">٣. التطابق على مستوى الموضوعات (466 زوجاً)</strong>
+        أمكنت مطابقة <strong>466 موضوعاً</strong> داخل الأبواب المتناظرة (266 تطابقاً حرفياً + 200 تطابق مقارب)، وتطابقت مجموعة الآيات الموسّعة <strong>100٪ في 244 موضوعاً (52.4٪)</strong>.
+      </div>
+      <div class="common-item">
+        <strong class="title">٤. المديات القصصية الكبرى في الباب الرابع عشر</strong>
+        اتفقا على المديات الطويلة الأصيلة في <span class="ar">«تذكيره ﷺ بقصص الأقوام السابقة»</span> (مثل <code>7:59–156</code>، <code>11:25–102</code>، <code>12:3–103</code>، <code>26:104–192</code>) كما ثبت على ص ٣٠.
+      </div>
+      <div class="common-item">
+        <strong class="title">٥. ١٦ خطأً مشتركاً خارج النطاق (بصمة الطبعة الأصلية)</strong>
+        أنتج كلا المستخرجين <strong>١٦ إحالة غير صالحة متطابقة تماماً</strong> — وهو دليل مستقل قوي على كونها أخطاء مطبعية في أصل الكتاب المصوّر (وكلها مؤكدة بصرياً الآن في <a href="ERRATA_REPORT.html">تقرير الاستدراكات</a>).
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="differences">
+    <h2><span class="sec-num">٣</span> الفروق التفصيلية بين <code>AGY-extract</code> و <code>CLAUDE-extract</code></h2>
+
+    <h3>٣.١ المقارنة التفصيلية باباً بباب</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="ctr">الباب</th>
+            <th>عنوان الباب</th>
+            <th class="num">موضوعات AGY</th>
+            <th class="num">إحالات AGY</th>
+            <th class="num">موضوعات CLAUDE</th>
+            <th class="num">إحالات CLAUDE</th>
+            <th>مقارنة الإحالات</th>
+            <th class="ctr">الصفحات</th>
+            <th>السبب الرئيس للفارق</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="ctr">١</td><td class="ar">الباب الأول: أركان الإسلام</td><td class="num">116</td><td class="num">3,598</td><td class="num"><strong>292</strong></td><td class="num">2,827</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:78.6%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:100%"></div></div></div></div></td><td class="ctr">٣–١١</td><td>دمج AGY 80 صفة مضافة + 96 صفة مفردة في موضوعين فقط، وكرّر «الجاهلون بالدين»، واختلق إحالات في ص ٧</td></tr>
+          <tr><td class="ctr">٢</td><td class="ar">الباب الثاني: الإيمان</td><td class="num">96</td><td class="num">1,987</td><td class="num"><strong>138</strong></td><td class="num">2,475</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:68.8%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:55.2%"></div></div></div></div></td><td class="ctr">١١–١٧</td><td>دمج AGY 21 اسماً للجنة + 22 اسماً للنار في موضوعين وأسقط/دمج 55 موضوعاً فرعياً</td></tr>
+          <tr><td class="ctr">٣</td><td class="ar">الباب الثالث: العلوم</td><td class="num">12</td><td class="num">90</td><td class="num">12</td><td class="num">92</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:2.6%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:2.5%"></div></div></div></div></td><td class="ctr">١٨</td><td>شبه متطابقين (12 مقابل 12)</td></tr>
+          <tr><td class="ctr">٤</td><td class="ar">الباب الرابع: العمل (أس الحياة)</td><td class="num">16</td><td class="num">638</td><td class="num"><strong>40</strong></td><td class="num">637</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:17.7%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:17.7%"></div></div></div></div></td><td class="ctr">١٨–٢٠</td><td>دمج AGY 6 موضوعات تحت «حركة المال» وتفريعات «النكاح» و«الحرب والقتال»</td></tr>
+          <tr><td class="ctr">٥</td><td class="ar">الباب الخامس: الدعوة إلى الله</td><td class="num">10</td><td class="num">186</td><td class="num">10</td><td class="num">185</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:5.1%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:5.2%"></div></div></div></div></td><td class="ctr">٢٠</td><td>شبه متطابقين</td></tr>
+          <tr><td class="ctr">٦</td><td class="ar">الباب السادس: الجهاد</td><td class="num">23</td><td class="num">223</td><td class="num">23</td><td class="num">220</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:6.1%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:6.2%"></div></div></div></div></td><td class="ctr">٢٠–٢١</td><td>شبه متطابقين</td></tr>
+          <tr><td class="ctr">٧</td><td class="ar">الباب السابع: الإنسان والعلاقات الاجتماعية</td><td class="num">44</td><td class="num">641</td><td class="num">44</td><td class="num">681</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:18.9%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:17.8%"></div></div></div></div></td><td class="ctr">٢١–٢٣</td><td>العدد نفسه؛ استوعب CLAUDE +40 إحالة</td></tr>
+          <tr><td class="ctr">٨</td><td class="ar">الباب الثامن: العلاقات الأخلاقية</td><td class="num">37</td><td class="num">515</td><td class="num">37</td><td class="num">627</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:17.4%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:14.3%"></div></div></div></div></td><td class="ctr">٢٣–٢٤</td><td>العدد نفسه؛ استوعب CLAUDE +112 إحالة</td></tr>
+          <tr><td class="ctr">٩</td><td class="ar">الباب التاسع: تنظيم العلاقات المالية</td><td class="num">12</td><td class="num">200</td><td class="num">13</td><td class="num">252</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:7.0%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:5.6%"></div></div></div></div></td><td class="ctr">٢٤–٢٥</td><td>أسقط AGY موضوع «٤ ـ جحود الأغنياء» (ص ٢٥) و 52 إحالة</td></tr>
+          <tr><td class="ctr">١٠</td><td class="ar">الباب العاشر: العلاقات القضائية</td><td class="num">28</td><td class="num">220</td><td class="num">28</td><td class="num">223</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:6.2%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:6.1%"></div></div></div></div></td><td class="ctr">٢٥–٢٦</td><td>شبه متطابقين</td></tr>
+          <tr><td class="ctr">١١</td><td class="ar">الباب الحادي عشر: العلاقات السياسية</td><td class="num">6</td><td class="num">35</td><td class="num">6</td><td class="num">36</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:1.0%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:1.0%"></div></div></div></div></td><td class="ctr">٢٦</td><td>شبه متطابقين</td></tr>
+          <tr><td class="ctr">١٢</td><td class="ar">الباب الثاني عشر: القصص القرآني</td><td class="num">51</td><td class="num">303</td><td class="num">51</td><td class="num">347</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:9.6%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:8.4%"></div></div></div></div></td><td class="ctr">٢٦–٢٧</td><td>استوعب CLAUDE +44 إحالة ومطابقة أدق لتفريعات قصة موسى</td></tr>
+          <tr><td class="ctr">١٣</td><td class="ar">الباب الثالث عشر: الديانات السابقة</td><td class="num">22</td><td class="num">225</td><td class="num">22</td><td class="num">225</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:6.3%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:6.3%"></div></div></div></div></td><td class="ctr">٢٧–٢٨</td><td>تطابق تام في الأعداد (22 موضوعاً، 225 إحالة)</td></tr>
+          <tr><td class="ctr">١٤</td><td class="ar">الباب الرابع عشر: تنوع الخطاب الإلهي</td><td class="num">28</td><td class="num">1,504</td><td class="num">28</td><td class="num">1,745</td><td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:48.5%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:41.8%"></div></div></div></div></td><td class="ctr">٢٨–٣٢</td><td>عكس AGY عمودي ص ٢٩ بين الموضوعين ١ و ٢ وفقد ~241 إحالة</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="ctr">المجموع</td><td>١٤ باباً</td><td class="num">501</td><td class="num">10,365</td><td class="num">744</td><td class="num">10,572</td>
+            <td><span style="font-size:11px;color:var(--muted);">أخضر = CLAUDE &bull; ذهبي = AGY</span></td>
+            <td class="ctr">٣–٣٢</td><td>—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <h3>٣.٢ خمس علل مؤكدة بالصور في <code>AGY-extract</code></h3>
+    <div class="card-grid">
+      <div class="failure-card">
+        <h4><span>١. دمج قرابة ٢٢٥+ موضوعاً مستقلاً</span> <span class="badge badge-pdf">ص ٣–٥، ١٦–١٩</span></h4>
+        <ul>
+          <li><span class="ar">الصفات المضافة</span> (80 موضوعاً في ص ٣–٤) &larr; دُمجت في موضوع واحد بـ 95 إحالة فقط.</li>
+          <li><span class="ar">الصفات المفردة</span> (96 موضوعاً في ص ٤–٥) &larr; دُمجت في موضوع واحد بـ 76 إحالة (أقل من إحالة لكل اسم!).</li>
+          <li><span class="ar">أسماء الجنة</span> (21 موضوعاً) و<span class="ar">أسماء النار</span> (22 موضوعاً) و<span class="ar">حركة المال</span> (6 موضوعات) &larr; دُمجت وفُقدت تفريعاتها.</li>
+        </ul>
+      </div>
+      <div class="failure-card">
+        <h4><span>٢. اختلاق إحالات من الذاكرة (هلوسة)</span> <span class="badge badge-pdf">ثبت على ص ٧</span></h4>
+        <p>في ص ٧ أيمن يحتوي <span class="ar">«٢٠ ـ الوعد والوعيد»</span> على <strong>69 إحالة مطبوعة</strong> تنتهي عند <code>98:6</code> (طابقها CLAUDE تماماً)، بينما أنتج AGY <strong>323 إحالة</strong> مخترعاً السور 99–108 غير الموجودة أصلاً! ويفسّر ذلك أغلب أخطائه المنفردة (<strong>159 خطأً</strong> خارج النطاق).</p>
+      </div>
+      <div class="failure-card">
+        <h4><span>٣. عكس العمودين في ص ٢٩ وقلب اتجاه المديات</span> <span class="badge badge-pdf">ثبت على ص ٢٨–٢٩</span></h4>
+        <p>عكس AGY العمود الأيمن والأيسر في ص ٢٩ فخلط ~950 آية بين الموضوعين ١ و ٢ في الباب الرابع عشر، كما قرأ <span class="ar">(١٠٢-١١٠) ـ ١٩/(٦٦-٧٦)</span> من اليسار لليمين كـ <code>19/(102-110)</code> (ومريم 98 آية فقط!).</p>
+      </div>
+      <div class="failure-card">
+        <h4><span>٤. تكرار قسم كامل في الباب الأول</span> <span class="badge badge-pdf">الباب الأول</span></h4>
+        <p>كرّر AGY قسم <span class="ar">«الجاهلون بالدين»</span> (<span class="ar">الإعراض عنهم، قبول توبتهم</span>) مرتين بصفته <span class="ar">«ثانياً»</span> ثم <span class="ar">«تاسعاً»</span>.</p>
+      </div>
+      <div class="failure-card">
+        <h4><span>٥. تحريف التقديم واسم المشرف (ص ٢)</span> <span class="badge badge-pdf">ثبت على ص ٢</span></h4>
+        <p>قرأ AGY العنوان الأحمر <span class="ar">«الدكتور علي أبو الخير»</span> خطأً كـ <span class="ar">«الركن معالي أبو الخير»</span> واقتطع نقاط المنهج الـ ١١ والآيات الختامية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="errata">
+    <h2><span class="sec-num">٤</span> سجل الاستدراكات وتصحيحات القراءة الآلية</h2>
+    <div class="callout">
+      <div class="callout-title">سجل الاستدراكات المطبعية المفصّل متاح في تقرير مستقل مصوّر</div>
+      <p style="margin:0;">
+        تم التحقق البصري من جميع البنود الـ ٥٣ عبر ٢٦ صفحة مصوّرة، وفصل <strong>٣٠ استدراكاً مطبعياً مؤكداً في الأصل المطبوع</strong> (أُبقيت كما طُبعت حرفياً مع حواشٍ استدراكية في <a href="ERRATA_REPORT.html"><strong>ERRATA_REPORT.html</strong></a> و<a href="ERRATA_REPORT.md"><strong>ERRATA_REPORT.md</strong></a>) عن <strong>١٢ تصحيحاً للقراءة الآلية</strong> (طُبّقت في <a href="mujam_curated.json"><code>mujam_curated.json</code></a> لتطابق الكتاب حرفياً)، وعن <strong>١٢ إنذاراً كاذباً</strong> ثبتت سلامتها في المصوّرة.
+      </p>
+    </div>
+
+    <h3>٤.١ ملخص تصحيحات القراءة الآلية الـ ١٢ (طُبّقت في النسخة المعتمدة)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th class="ctr">الصفحة</th><th class="ctr">المعرّف</th><th>الموضوع</th><th>التصحيح المطبّق لمطابقة الكتاب حرفياً</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ctr">ص ٣ أيمن</td><td class="ctr"><code>t0004</code></td><td class="ar">١ ـ وجوده تعالى</td><td>استعادة <code>36:44</code> و <code>39:39</code> (سقوط الشرطة الفاصلة في المطبوع)</td></tr>
+          <tr><td class="ctr">ص ١١ أيسر</td><td class="ctr"><code>t0308</code></td><td class="ar">١ ـ فرضية الحج وآدابه</td><td>استعادة رقم السورة «٢/» الساقط للآيات <code>2:158, 189, 196, 200, 203</code></td></tr>
+          <tr><td class="ctr">ص ١٤ أيسر</td><td class="ctr"><code>t0371</code></td><td class="ar">أ ـ بيان حقيقته وارتباطه بالكتب السابقة</td><td>استبدال التكرار الخاطئ <code>26:2</code> و <code>26:15</code> بالمطبوع <code>26:192</code></td></tr>
+          <tr><td class="ctr">ص ١٧ أيسر</td><td class="ctr"><code>t0468</code></td><td class="ar">د ـ الفؤاد</td><td>تصحيح <code>28:0</code> إلى المطبوع <code>28:10</code></td></tr>
+          <tr><td class="ctr">ص ١٨ أيمن</td><td class="ctr"><code>t0492</code></td><td class="ar">٢ ـ الفلك</td><td>استعادة <code>16:16</code> و <code>17:12</code> (اندمجتا في رقم وهمي 1716)</td></tr>
+          <tr><td class="ctr">ص ١٨ أيمن</td><td class="ctr"><code>t0495</code></td><td class="ar">١ ـ الثبات على المبدأ والصبر عليه</td><td>استعادة رقم السورة «٣» الساقط للآية <code>3:146</code></td></tr>
+          <tr><td class="ctr">ص ٢٤ أيسر</td><td class="ctr"><code>t0687</code></td><td class="ar">١ ـ وظيفة المال وفتنته</td><td>استعادة رقم السورة «٢» الساقط للآيات <code>2:155, 188, 279</code></td></tr>
+          <tr><td class="ctr">ص ٢٧ أيمن</td><td class="ctr"><code>t0794</code></td><td class="ar">٢٤ ـ قارون</td><td>استعادة رقم السورة «٢٨/» الساقط للآيتين <code>28:76, 28:83</code></td></tr>
+          <tr><td class="ctr">ص ٢٨–٢٩</td><td class="ctr"><code>t0838</code></td><td class="ar">١ ـ خطاب النبي ﷺ...</td><td>تصحيح <code>74:7 → 74:27</code>، وحذف <code>75:676</code>، وإرجاع <code>76:23–26</code> إلى سورة الإنسان</td></tr>
+          <tr><td class="ctr">ص ٢٩ أيسر</td><td class="ctr"><code>t0839</code></td><td class="ar">٢ ـ بيان أحوال الناس...</td><td>استعادة المدى المطبوع <code>74:8–10</code></td></tr>
+          <tr><td class="ctr">ص ٣٠–٣١</td><td class="ctr"><code>t0843</code></td><td class="ar">٦ ـ خطاب قومه ﷺ...</td><td><strong>مراجعة كاملة لصفحة ٣٠ (٦ تصحيحات):</strong> استعادة <code>7:175–179</code>، تصحيح <code>8:5–59 → 8:55–59</code>، استعادة <code>9:42–71</code> وإرجاع 5 إحالات من 71 إلى 9، استعادة <code>13:14–19</code> وإرجاع <code>13:26–34, 36–43</code> من 19 إلى 13، نقل <code>28:51–75</code> من 27، وحذف <code>39:0</code> وإرجاع 4 مديات إلى سورة 40</td></tr>
+          <tr><td class="ctr">ص ٣٢ أيسر</td><td class="ctr"><code>t0868</code></td><td class="ar">٦ ـ خطابه تعالى لعباده</td><td>إزالة شائبتي زخرفة النجوم (<code>43:7</code> و <code>43:8555</code>) والإبقاء على <code>29:56</code> و <code>43:68</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger" style="margin-bottom:0;">
+      <div class="callout-title">ملخص أخطاء <code>AGY-extract</code> الخارجة عن النطاق (175 خطأً)</div>
+      <ul style="margin:4px 0 0;padding-right:20px;">
+        <li><strong>16 خطأً</strong> مشتركة مع الأصل المطبوع (مطبعي في الكتاب).</li>
+        <li><strong>159 خطأً</strong> منفرداً بـ AGY وحده، تتركز في الباب الثاني (66) والرابع عشر (32) والأول (29) والسابع (15).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="action-plan">
+    <h2><span class="sec-num">٥</span> خطة العمل وحالة الإنجاز</h2>
+    <div class="phase-list">
+      <div class="phase-card">
+        <h4>الخطوة ١ — اعتماد <code>CLAUDE-extract</code> أساساً رسمياً <span class="badge badge-win">مكتمل ✓</span></h4>
+        <p style="margin:0;">تم توثيق الأساس المعتمد وسياسة التحرير في <a href="BASELINE.md"><code>BASELINE.md</code></a> وأرشفة <code>AGY-extract</code> للمرجعية فقط.</p>
+      </div>
+      <div class="phase-card">
+        <h4>المرحلة (أ) — التحقق البصري والمراجعة البشرية الشاملة (53 بنداً) <span class="badge badge-win">مكتمل ✓</span></h4>
+        <p style="margin:0;">أُنجزت مراجعة الـ ٥٣ بنداً بالكامل (<a href="phase_a_decisions.json"><code>phase_a_decisions.json</code></a>) مع مراجعة سطرية شاملة لصفحة ٣٠ (<code>t0843</code>) وتأكيد <code>76:23–26</code> (<code>t0838</code>).</p>
+      </div>
+      <div class="phase-card gold">
+        <h4>المرحلة (ب) — توثيق الاستدراكات المطبعية وتوليد النسخة المعتمدة <span class="badge badge-win">مكتمل ✓</span></h4>
+        <p style="margin:0;">أُنتجت قاعدة البيانات <a href="mujam_curated.json"><code>mujam_curated.json</code></a>، وتقرير الاستدراكات المصوّر <a href="ERRATA_REPORT.html"><code>ERRATA_REPORT.html</code></a>، ونسخة Markdown <a href="mujam_curated.md"><code>mujam_curated.md</code></a>، والكتاب الرقمي المطابق للعمودين <a href="mujam_book.html"><code>mujam_book.html</code></a> (بجميع نقاط الفصل الـ ٤١).</p>
+      </div>
+      <div class="phase-card info">
+        <h4>المرحلة (ج) — الدمج متعدد الكتب (v3.0) مع الكتاب الأول <span class="badge badge-gold">الخطوة التالية الاختيارية</span></h4>
+        <p style="margin:0;">إدماج <code>mujam_curated.json</code> في قاعدة بيانات SQLite ومستكشف الموقع ولوحة الإحصائيات لرفع التغطية المجمّعة للقرآن الكريم من <strong>88.74٪</strong> إلى <strong>99.90٪ (6,230 / 6,236 آية)</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="phase-a-showcase">
+    <h2><span class="sec-num">٦</span> اعتماد المراجعة البشرية وشواهد الدقة المصوّرة (2026-12-04)</h2>
+    <p>
+      تُظهر اللقطات الثلاث التالية (المحفوظة أثناء المراجعة البشرية) كيف كشف التدقيق المعياري أخطاء مطبعية واضحة في أصل الكتاب، وتم توثيقها بدقة مع الإبقاء على نص الكتاب كما طُبع:
+    </p>
+    <div class="card-grid">
+      <div class="common-item">
+        <strong class="title">١) البند <code>t0201</code> (ص ٦ أيسر) — طُبع «١١٩ / ٣» والمقصود <code>110:3</code> (النصر)</strong>
+        <a href="../screenshots/Screenshot%202026-12-04%20012756.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20012756.png" alt="شاهد الدقة t0201" class="showcase-img" /></a>
+      </div>
+      <div class="common-item">
+        <strong class="title">٢) البند <code>t0288</code> (ص ١٠–١١) — طُبع «٥٢ / ٦٢» والمقصود <code>53:62</code> (سجدة النجم)</strong>
+        <a href="../screenshots/Screenshot%202026-12-04%20014328.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20014328.png" alt="شاهد الدقة t0288" class="showcase-img" /></a>
+      </div>
+      <div class="common-item">
+        <strong class="title">٣) البند <code>t0599</code> (ص ٢١–٢٢) — طُبع «٥٧ / ٣٩» والمقصود <code>75:39</code> (القيامة)</strong>
+        <a href="../screenshots/Screenshot%202026-12-04%20020706.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20020706.png" alt="شاهد الدقة t0599" class="showcase-img" /></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    تقرير المقارنة والتدقيق — معجم مواضيع القرآن الكريم &bull; العد الكوفي (حفص عن عاصم: ١١٤ سورة، ٦٬٢٣٦ آية) &bull; الفرع <code>feat/mujam-mawadi-audit</code>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('mujam-audit-theme');
+    if (saved === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      btn.textContent = 'الوضع النهاري';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('mujam-audit-theme', isDark ? 'light' : 'dark');
+      btn.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    });
+  })();
+</script>
+</body>
+</html>

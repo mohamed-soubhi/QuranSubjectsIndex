@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates data/quran_topics_with_ayahs.json embedding the full Quranic text
-(Rasm Uthmani, Hafs 'an 'Asim) directly into each topic and citation.
+(RasmUthmani, Hafs 'an 'Asim) directly into each topic and citation.
 """
 
 import json
@@ -80,14 +80,14 @@ def generate_topics_with_ayahs(output_path: str = OUTPUT_JSON_PATH) -> Dict[str,
         topic_ayahs_count = 0
 
         for ref in item.get("references", []):
-            surah_num = int(ref.get("surah_number"))
-            surah_meta = SURAHS.get(surah_num, {})
-            name_ar = str(surah_meta.get("name", f"سورة {surah_num}"))
-            name_en = SURAH_NAMES_EN.get(surah_num, f"Surah {surah_num}")
+            surah_number = int(ref.get("surah_number"))
+            surah_meta = SURAHS.get(surah_number, {})
+            name_ar = str(surah_meta.get("name", f"سورة {surah_number}"))
+            name_en = SURAH_NAMES_EN.get(surah_number, f"Surah {surah_number}")
             max_ayahs = int(surah_meta.get("total_ayahs", 0))
 
             ref_entry: Dict[str, Any] = {
-                "surah_number": surah_num,
+                "surah_number": surah_number,
                 "surah_name_ar": name_ar,
                 "surah_name_en": name_en,
                 "citations": [],
@@ -119,7 +119,7 @@ def generate_topics_with_ayahs(output_path: str = OUTPUT_JSON_PATH) -> Dict[str,
                     citation_obj["erratum_note"] = f"خطأ مطبعي في أصل الكتاب الورقي (سورة {name_ar} تنتهي عند الآية {max_ayahs})"
 
                 for a_num in range(from_a, to_a + 1):
-                    key = f"{surah_num}:{a_num}"
+                    key = f"{surah_number}:{a_num}"
                     text = quran_text.get(key)
                     if text:
                         ayah_item = {
@@ -146,7 +146,7 @@ def generate_topics_with_ayahs(output_path: str = OUTPUT_JSON_PATH) -> Dict[str,
             "title_en": "Quran Thematic Index with Embedded Canonical Ayah Texts",
             "version": topics_data.get("version", "1.0.2"),
             "riwayah": "hafs_an_asim",
-            "script": "Rasm Uthmani (حفص عن عاصم بالرسم العثماني)",
+            "script": "RasmUthmani (حفص عن عاصم بالرسم العثماني)",
             "kufi_total_ayahs": 6236,
             "total_surahs_indexed": 114,
             "total_topics": len(enriched_topics),

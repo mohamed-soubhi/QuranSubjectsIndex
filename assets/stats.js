@@ -442,7 +442,9 @@
             const label = TopicLabels.getChipDisplayText(t, row.topics);
             const tip = TopicLabels.formatTopicTooltip(t, isEn);
             const page = t.page || '';
-            const href = `${bookPage}?page=${page}&tid=${t.id}#page-${page}`;
+            const href = typeof STATS_TEXT.topicHref === 'function'
+              ? STATS_TEXT.topicHref(t)
+              : `${bookPage}?page=${page}&tid=${t.id}#page-${page}`;
             return `<a href="${href}" class="stat-topic-chip" title="${escapeHtml(tip)}">${escapeHtml(label)}</a>`;
           }).join('')}</div>`;
 
@@ -852,8 +854,9 @@
 
   async function init() {
     bindEvents();
+    const statsUrl = STATS_TEXT.statsUrl || 'data/quran_ayah_statistics.json?v=2.0.2';
     try {
-      const resp = await fetch('data/quran_ayah_statistics.json?v=2.0.2');
+      const resp = await fetch(statsUrl);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       statsData = await resp.json();
 
@@ -861,6 +864,9 @@
       buildAllAyahRows();
       applyUrlParams();
       hydrateKpis(statsData.summary, statsData.top_ayahs, statsData.top_cross_major_ayahs);
+      if (typeof STATS_TEXT.onStatsLoaded === 'function') {
+        STATS_TEXT.onStatsLoaded(statsData);
+      }
       renderDistribution(statsData.distribution);
       renderMajorTopicBars(statsData.major_topic_stats);
       renderSurahTable();
@@ -875,7 +881,7 @@
         }
       }
     } catch (err) {
-      console.warn('Could not load data/quran_ayah_statistics.json directly.', err);
+      console.warn('Could not load statistics JSON directly:', statsUrl, err);
       const container = document.getElementById('ayahStatsList');
       if (container) container.innerHTML = STATS_TEXT.loadFailedHtml;
     }
