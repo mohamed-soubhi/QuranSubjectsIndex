@@ -117,6 +117,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html" />
   </url>
 
+  <!-- Developers & Open Data Hub (Arabic & English) -->
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html" />
+  </url>
+
+  <url>
+    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html" />
+  </url>
+
   <!-- Audit & Errata Reports -->
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html</loc>

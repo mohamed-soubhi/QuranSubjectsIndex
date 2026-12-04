@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>للمطورين والباحثين — البيانات المفتوحة وقاعدة SQLite وتقارير التدقيق | فهارس مواضيع القرآن الكريم</title>
+
+  <meta name="description" content="مركز المطورين والباحثين لمشروع فهارس مواضيع القرآن الكريم: تحميل قاعدة بيانات SQLite الموحدة وملفات JSON للكتابين، توثيق المخطط العلائقي، تقارير التدقيق والاستدراكات، وأوامر إعادة البناء والتحقق.">
+  <meta name="keywords" content="بيانات القرآن المفتوحة, SQLite القرآن, JSON مواضيع القرآن, مرقوم, تقارير التدقيق, QuranSubjectsIndex">
+  <meta name="author" content="Mohamed Soubhi / QuranSubjectsIndex Project">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html">
+  <link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html">
+  <link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0f5c4c">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    body {
+      margin: 0;
+      padding-top: var(--nav-height);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      line-height: 1.72;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .dev-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f5c4c 65%, #0d9488 100%);
+      color: #ffffff;
+      padding: 2.4rem 1.25rem 2.6rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .dev-hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9999px;
+      padding: 0.25rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .dev-hero h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 900; margin: 0 0 0.6rem; }
+    .dev-hero p { max-width: 820px; color: #e2e8f0; margin: 0 0 1.25rem; font-size: 1rem; }
+    .hero-quick-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hero-pill-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.52rem 1.05rem; border-radius: 9px;
+      font-weight: 700; font-size: 0.88rem; text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .hero-pill-btn.primary { background: var(--accent); color: #ffffff; }
+    .hero-pill-btn.primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .hero-pill-btn.outline { background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); }
+    .hero-pill-btn.outline:hover { background: rgba(255,255,255,0.22); }
+
+    main { padding: 2rem 0 1rem; }
+    .dev-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .dev-card h2 {
+      font-size: 1.32rem; font-weight: 800; color: var(--primary-dark);
+      margin: 0 0 0.4rem; display: flex; align-items: center; gap: 0.45rem;
+    }
+    .dev-card-sub { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 1.15rem; }
+
+    .dev-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .dev-table th, .dev-table td {
+      padding: 0.72rem 0.85rem; text-align: right; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .dev-table th { background: var(--surface-alt); font-weight: 800; color: var(--text); white-space: nowrap; }
+    .dev-table tr:hover td { background: #f8fafc; }
+    .dev-table code {
+      background: #f1f5f9; color: #0f172a; padding: 0.12rem 0.42rem;
+      border-radius: 5px; font-size: 0.83rem; direction: ltr; display: inline-block;
+    }
+    .dl-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: #f0fdfa; color: var(--primary-dark); border: 1px solid #99f6e4;
+      border-radius: 7px; padding: 0.28rem 0.68rem; font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+    }
+    .dl-btn:hover { background: var(--primary-dark); color: #ffffff; border-color: var(--primary-dark); }
+    .badge-b1 { background: var(--b1-bg); color: var(--primary-dark); border: 1px solid var(--b1-border); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+    .badge-b2 { background: var(--b2-bg); color: #166534; border: 1px solid var(--b2-border); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+    .badge-both { background: var(--combined-bg); color: #1e40af; border: 1px solid var(--combined-border); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+
+    .reports-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1rem;
+    }
+    .report-tile {
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 1.1rem 1.15rem; background: #fbfdff; text-decoration: none; color: inherit;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .report-tile:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .report-tile h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin: 0.45rem 0 0.35rem; }
+    .report-tile p { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 0.75rem; }
+    .report-tile-cta { font-size: 0.84rem; font-weight: 700; color: var(--primary-dark); }
+
+    .schema-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .schema-box {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 1rem 1.15rem; background: var(--bg); min-width: 0;
+    }
+    .schema-box h3 { font-size: 0.96rem; font-weight: 800; color: var(--text); margin: 0 0 0.5rem; }
+    .schema-box ul { margin: 0; padding-inline-start: 1.2rem; font-size: 0.87rem; color: #334155; }
+    .schema-box li { margin-bottom: 0.3rem; overflow-wrap: anywhere; }
+    .schema-box code { background: #e2e8f0; padding: 0.08rem 0.35rem; border-radius: 4px; font-size: 0.8rem; direction: ltr; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+    .dev-card { min-width: 0; overflow-wrap: anywhere; }
+    .hero-pill-btn { max-width: 100%; }
+
+    pre.code-block {
+      background: #0f172a; color: #e2e8f0; padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md); overflow-x: auto; direction: ltr; text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem; line-height: 1.6; margin: 0.75rem 0 0;
+    }
+    .code-label { font-size: 0.85rem; font-weight: 800; color: var(--text); margin-top: 1rem; }
+
+    @media (max-width: 640px) {
+      .dev-card { padding: 1.1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="global-nav" id="globalNav">
+    <div class="global-nav-container">
+      <div class="nav-right-group">
+        <a href="index.html" class="nav-brand-title" title="العودة للرئيسية">📖 فهارس مواضيع القرآن الكريم</a>
+      </div>
+
+      <nav class="nav-center-menu" id="navCenterMenu" aria-label="أقسام الموقع">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="fahras_book.html" class="nav-link">الفهرس</a>
+        <a href="mujam_book.html" class="nav-link">المعجم</a>
+        <a href="stats.html" class="nav-link">الإحصائيات</a>
+        <a href="combined_stats.html" class="nav-link">المدمجة</a>
+        <a href="developers.html" class="nav-link active" aria-current="page">للمطورين</a>
+      </nav>
+
+      <div class="nav-left-utility">
+        <a href="developers_en.html" class="nav-lang-pill" lang="en" hreflang="en" title="English Developers Page">🌐 English</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="قائمة التصفح" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="dev-hero">
+    <div class="container">
+      <span class="dev-hero-badge">بيانات مفتوحة &bull; رواية حفص عن عاصم (٦,٢٣٦ آية) &bull; معايير مرقوم &bull; MIT / CC BY 4.0</span>
+      <h1>مركز المطورين والباحثين والبيانات المفتوحة</h1>
+      <p>
+        كل ما تحتاجه للبناء فوق بيانات الكتابين الموحدين: قاعدة بيانات <strong>SQLite</strong> متعددة الكتب بفهارس بحث <code>FTS5</code>، ملفات <strong>JSON</strong> و<strong>Markdown</strong> المعيارية، تقارير التدقيق والاستدراكات للكتابين، وخطوات إعادة البناء والتحقق محلياً.
+      </p>
+      <div class="hero-quick-links">
+        <a href="data/quran_topics.db" download class="hero-pill-btn primary">🗄️ تحميل قاعدة SQLite الموحدة (33.15 ميجابايت)</a>
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest" target="_blank" rel="noopener" class="hero-pill-btn outline">📦 أحدث إصدار على GitHub</a>
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener" class="hero-pill-btn outline">💻 المستودع البرمجي</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 1. Datasets & Downloads -->
+    <section class="dev-card" id="downloads">
+      <h2>📦 ملفات البيانات والمصادر المصوّرة للتحميل المباشر</h2>
+      <p class="dev-card-sub">جميع ملفات البيانات مضبوطة على العد الكوفي برواية حفص عن عاصم (١١٤ سورة / ٦,٢٣٦ آية) ومجتازة لمدققات مرقوم (<code>quranic-data</code>).</p>
+      <div class="table-scroll">
+        <table class="dev-table">
+          <thead>
+            <tr>
+              <th scope="col">الملف</th>
+              <th scope="col">النطاق</th>
+              <th scope="col">الوصف والأرقام المعتمدة</th>
+              <th scope="col">التحميل</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>data/quran_topics.db</code></td>
+              <td><span class="badge-both">الكتابان معاً</span></td>
+              <td>قاعدة بيانات SQLite الموحدة (٣٣.١٥ ميجابايت): <strong>٢,١٦٠</strong> موضوعاً، <strong>٣٦,١٩٧</strong> ارتباطاً، <strong>٣١</strong> استدراكاً، <strong>١٢</strong> تصحيحاً، وفهارس <code>FTS5 (trigram)</code>.</td>
+              <td><a href="data/quran_topics.db" download class="dl-btn">⬇ SQLite</a></td>
+            </tr>
+            <tr>
+              <td><code>data/combined_ayah_statistics.json</code></td>
+              <td><span class="badge-both">الكتابان معاً</span></td>
+              <td>الإحصائيات المدمجة وتقاطع التغطية: <strong>٦,٢٣٠ / ٦,٢٣٦ آية (٩٩.٩٠٪)</strong>، ٥,٤٩١ مشتركة، ٦٩٦ للمعجم، ٤٣ للفهرس، و٦ غير مفهرسة.</td>
+              <td><a href="data/combined_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>data/quran_topics.json</code></td>
+              <td><span class="badge-b1">الكتاب الأول</span></td>
+              <td>بيانات «فهرس مواضيع القرآن الكريم» المعيارية: <strong>١,٢٩٢</strong> موضوعاً، <strong>١٢,٦٩٦</strong> استشهاداً، <strong>٥,٥٣٤</strong> آية (٨٨.٧٤٪).</td>
+              <td><a href="data/quran_topics.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>data/quran_topics_with_ayahs.json</code></td>
+              <td><span class="badge-b1">الكتاب الأول</span></td>
+              <td>بيانات الكتاب الأول مدمجة مع نصوص الآيات القرآنية الكاملة بالرسم العثماني (١٧.٥٤ ميجابايت).</td>
+              <td><a href="data/quran_topics_with_ayahs.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>data/quran_topics_book.json</code></td>
+              <td><span class="badge-b1">الكتاب الأول</span></td>
+              <td>الكتاب الأول مهيكلاً حسب الصفحات والأعمدة المطابقة للمطبوع (ص ٢ – ص ٤٩).</td>
+              <td><a href="data/quran_topics_book.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>data/quran_ayah_statistics.json</code></td>
+              <td><span class="badge-b1">الكتاب الأول</span></td>
+              <td>الإحصائيات المستقلة للكتاب الأول: ١٨,٥٢١ ارتباطاً، ٥,٥٣٤ آية مغطاة، ٧٠٢ غير مفهرسة.</td>
+              <td><a href="data/quran_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>data/mujam_curated.json</code></td>
+              <td><span class="badge-b2">الكتاب الثاني</span></td>
+              <td>بيانات «معجم مواضيع القرآن الكريم» المدقّقة: <strong>٨٦٨</strong> موضوعاً، <strong>١٧,٦٧٦</strong> ارتباطاً، <strong>٦,١٨٧</strong> آية (٩٩.٢١٪)، مع سجل الاستدراكات والتصحيحات.</td>
+              <td><a href="data/mujam_curated.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>data/mujam_curated.md</code></td>
+              <td><span class="badge-b2">الكتاب الثاني</span></td>
+              <td>نسخة Markdown نصية كاملة ومنظمة لجميع الأبواب والمواضيع في الكتاب الثاني.</td>
+              <td><a href="data/mujam_curated.md" download class="dl-btn">⬇ Markdown</a></td>
+            </tr>
+            <tr>
+              <td><code>data/mujam_ayah_statistics.json</code></td>
+              <td><span class="badge-b2">الكتاب الثاني</span></td>
+              <td>الإحصائيات المستقلة للكتاب الثاني: ٦,١٨٧ آية مغطاة، ٤٩ غير مفهرسة، ١٠٦ سور بتغطية ١٠٠٪.</td>
+              <td><a href="data/mujam_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>data/quran_text_hafs.json</code></td>
+              <td><span class="badge-both">مرجعي</span></td>
+              <td>النص القرآني الكامل برواية حفص عن عاصم بالرسم العثماني (٦,٢٣٦ آية).</td>
+              <td><a href="data/quran_text_hafs.json" download class="dl-btn">⬇ JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>BOOK_27464_1.pdf</code></td>
+              <td><span class="badge-b1">أصل مصوّر</span></td>
+              <td>النسخة المصوّرة للكتاب الأول «فهرس مواضيع القرآن الكريم» (٤٨ صفحة، ١٥ ميجابايت).</td>
+              <td><a href="BOOK_27464_1.pdf" download class="dl-btn">⬇ PDF</a></td>
+            </tr>
+            <tr>
+              <td><code>muallim-tajwid معجم مواضيع القرأن.pdf</code></td>
+              <td><span class="badge-b2">أصل مصوّر</span></td>
+              <td>النسخة المصوّرة لملحق الكتاب الثاني «معجم مواضيع القرآن الكريم» (٣٢ صفحة، ٦ ميجابايت).</td>
+              <td><a href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" download class="dl-btn">⬇ PDF</a></td>
+            </tr>
+            <tr>
+              <td><code>mujam_mawadi_alquran/muallim-tajwid.pdf</code></td>
+              <td><span class="badge-b2">مصحف كامل</span></td>
+              <td>مصحف «معلم التجويد» الكامل المصوّر (١٤٠ ميجابايت، مستضاف على GitHub LFS).</td>
+              <td><a href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Verification & Audit Reports -->
+    <section class="dev-card" id="reports">
+      <h2>🔬 تقارير التدقيق والتحقق العلمي والاستدراكات</h2>
+      <p class="dev-card-sub">نوثّق جميع مقارنات النماذج والأخطاء المطبعية المؤكدة في الأصول الورقية دون أي تعديل صامت على نصوص الكتب.</p>
+      <div class="reports-grid">
+        <a href="report.html" class="report-tile">
+          <div>
+            <span class="badge-b1">الكتاب الأول — الفهرس</span>
+            <h3>تقرير التدقيق المقارن الثلاثي</h3>
+            <p>مضاهاة استخراجات Claude وGemini وDeepSeek على ٤٨ صفحة بدقة ٩٩.٩٩١٪ وتوثيق استدراك ص ٢٥ (سورة ٧٧:٧٨).</p>
+          </div>
+          <span class="report-tile-cta">فتح التقرير ←</span>
+        </a>
+
+        <a href="reports/mujam_errata.html" class="report-tile">
+          <div>
+            <span class="badge-b2">الكتاب الثاني — المعجم</span>
+            <h3>تقرير الاستدراكات المطبعية الـ ٣٠</h3>
+            <p>توثيق بصري لـ ٣٠ موضوعاً (٣٩ إحالة) فيها أخطاء مطبعية مؤكدة في الأصل الورقي مع لقطات الصفحات والمقصود المرجّح.</p>
+          </div>
+          <span class="report-tile-cta">فتح تقرير الاستدراكات ←</span>
+        </a>
+
+        <a href="reports/mujam_audit.html" class="report-tile">
+          <div>
+            <span class="badge-b2">الكتاب الثاني — المعجم</span>
+            <h3>تقرير المقارنة والتدقيق البصري</h3>
+            <p>تحليل الفروقات بين الاستخراجات الآلية والمراجعة البصرية (Phase A) وسجل تصحيحات القراءة الـ ١٢.</p>
+          </div>
+          <span class="report-tile-cta">فتح تقرير التدقيق ←</span>
+        </a>
+
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/docs/UNTAGGED_AYAHS_VERIFICATION_REPORT.md" target="_blank" rel="noopener" class="report-tile">
+          <div>
+            <span class="badge-b1">الكتاب الأول — تحقق رباعي</span>
+            <h3>تقرير التحقق من الآيات الـ ٧٠٢ غير المفهرسة</h3>
+            <p>فحص رباعي المصادر يؤكد أن الآيات الـ ٧٠٢ غير المفهرسة في الكتاب الأول غير مذكورة فعلاً في الأصل الورقي.</p>
+          </div>
+          <span class="report-tile-cta">عرض على GitHub ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. SQLite Schema & Query Examples -->
+    <section class="dev-card" id="schema">
+      <h2>🗄️ مخطط قاعدة البيانات متعددة الكتب (<code>data/quran_topics.db</code>)</h2>
+      <p class="dev-card-sub">صُمّم المخطط لاستيعاب أي عدد من كتب التبويب الموضوعي عبر عمود <code>book_id</code> مع الحفاظ الكامل على التوافق الخلفي لمعرفات الكتاب الأول (<code>1..1292</code>).</p>
+
+      <div class="schema-grid">
+        <div class="schema-box">
+          <h3>الجداول الأساسية</h3>
+          <ul>
+            <li><code>books</code>: سجل الكتب (<code>book_1</code> = الفهرس، <code>book_2</code> = المعجم) مع المؤلفين وعدد الصفحات والروابط.</li>
+            <li><code>surahs</code> (114) و<code>ayahs</code> (6,236): النص العثماني <code>text_rasmUthmani</code> + <code>text_search</code> الموحّد.</li>
+            <li><code>topics</code> (2,160): يتضمن <code>book_id</code> و<code>source_topic_id</code> و<code>level</code> و<code>page_number</code> و<code>column</code>.</li>
+            <li><code>topic_references</code> (13,878)، <code>reference_ayahs</code> (23,280 مع <code>is_erratum</code>)، و<code>topic_ayahs</code> (36,197 بدون تكرار).</li>
+            <li><code>errata</code> (31 استدراكاً مطبعياً) و<code>extraction_fixes</code> (12 تصحيح قراءة آلية).</li>
+          </ul>
+        </div>
+        <div class="schema-box">
+          <h3>الفهارس والعروض التحليلية (Views)</h3>
+          <ul>
+            <li><strong>فهارس البحث الكامل FTS5:</strong> <code>topics_fts</code> و<code>ayahs_fts</code> (بمقطع <code>trigram</code> للبحث الجزئي السريع).</li>
+            <li><code>v_books_summary</code>: ملخص إحصائي فوري لكل كتاب.</li>
+            <li><code>v_topics_summary</code> و<code>v_topic_citations</code> و<code>v_topic_ayahs</code>.</li>
+            <li><code>v_ayah_topic_stats</code> (توافق خلفي للكتاب الأول).</li>
+            <li><code>v_ayah_topic_stats_by_book</code> و<code>v_ayah_topic_stats_combined</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code-label">مثال Python باستخدام طبقة الاستعلام <code>src/db.py</code>:</div>
+      <pre class="code-block">from src.db import get_books, search_topics, get_topics_by_ayah, get_combined_coverage_summary
+
+print(get_books())                                  # [book_1 (fahras_mawadi), book_2 (mujam_mawadi)]
+print(search_topics("الصلاة", limit=20))            # بحث شامل في الكتابين معاً (55 موضوعاً)
+print(search_topics("الصلاة", book_id="book_2"))    # بحث في المعجم فقط (26 موضوعاً)
+print(get_topics_by_ayah(2, 177))                   # جميع الوسوم الـ 40 لآية البر في الكتابين
+print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 للمعجم، 43 للفهرس، 6 غير مفهرسة</pre>
+
+      <div class="code-label">مثال SQL مباشر على <code>data/quran_topics.db</code>:</div>
+      <pre class="code-block">SELECT book_id, code, topic_count, unique_ayahs_covered, coverage_pct, errata_count
+FROM v_books_summary;
+
+SELECT surah_number, ayah_number, combined_tag_count, book_1_tag_count, book_2_tag_count
+FROM v_ayah_topic_stats_combined
+ORDER BY combined_tag_count DESC
+LIMIT 10;</pre>
+    </section>
+
+    <!-- 4. How to Rebuild Locally -->
+    <section class="dev-card" id="rebuild">
+      <h2>⚙️ إعادة البناء والتحقق محلياً</h2>
+      <p class="dev-card-sub">تُبنى جميع ملفات الموقع وقواعد البيانات بمسارات قابلة لإعادة الإنتاج بالكامل وتُختبر تلقائياً قبل كل نشر.</p>
+      <pre class="code-block"># 1. تثبيت الاعتماديات وسحب ملفات Git LFS (مع استثناء المصحف المصوّر 140MB اختيارياً)
+pip install -r requirements.txt
+git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf
+
+# 2. إعادة توليد قارئ الكتاب الثاني وإحصائيات الكتابين وقاعدة SQLite الموحدة
+python mujam_mawadi_alquran/export_mujam_book.py
+python mujam_mawadi_alquran/export_mujam_statistics.py
+python export_combined_statistics.py
+python build_db.py
+
+# 3. بناء نسخة النشر النظيفة (_site/) مع التحقق من الروابط ومؤشرات LFS
+python scripts/build_site.py
+
+# 4. تشغيل جميع الاختبارات (194+ اختباراً) ومدققات مرقوم
+pytest -q
+pre-commit run --all-files</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>مشروع فهارس مواضيع القرآن الكريم (QuranSubjectsIndex) &copy; 2026 &bull; الكود برخصة <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> والبيانات برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+      <p style="margin-top: 0.35rem; font-size: 0.82rem; color: #94a3b8;">
+        الكتاب الأول: فهرس مواضيع القرآن الكريم (ملحق المصحف) &bull; الكتاب الثاني: معجم مواضيع القرآن الكريم (إعداد محمد فايز كامل، مراجعة د. علي أبو الخير).
+        تعذر الوصول إلى المؤلفين؛ نرحب بتواصل أصحاب الحقوق والباحثين عبر <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('navMobileToggle');
+      const menu = document.getElementById('navCenterMenu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => {
+          const open = menu.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? '✕' : '☰';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

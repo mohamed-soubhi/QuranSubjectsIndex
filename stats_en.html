@@ -52,6 +52,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="assets/site.css">
   <style>
     :root {
       --primary: #0d9488;
@@ -79,120 +80,6 @@
       color: var(--text);
       line-height: 1.65;
       padding-top: var(--nav-height);
-    }
-
-    /* Fixed Global Top Navigation Bar */
-    .global-nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      width: 100%;
-      height: var(--nav-height);
-      background-color: var(--nav-bg);
-      color: #ffffff;
-      z-index: 1000;
-      box-shadow: 0 4px 16px rgba(15, 92, 76, 0.28);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-    }
-    .global-nav-container {
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .nav-left-group {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-shrink: 0;
-    }
-    .nav-brand-title {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 1.2rem;
-      font-weight: 800;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .nav-cta-orange {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: linear-gradient(135deg, #f97316 0%, var(--accent) 100%);
-      color: #ffffff !important;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 0.4rem 1rem;
-      border-radius: 9999px;
-      text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.35);
-      transition: all 0.2s ease;
-    }
-    .nav-cta-orange:hover {
-      background: linear-gradient(135deg, #fb923c 0%, var(--accent-hover) 100%);
-      transform: translateY(-1px);
-    }
-    .nav-center-menu {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-    .nav-link {
-      color: rgba(255, 255, 255, 0.88);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 0.42rem 0.75rem;
-      border-radius: 6px;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-      position: relative;
-    }
-    .nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
-    .nav-link.active { color: #ffffff; background: rgba(255, 255, 255, 0.2); font-weight: 700; }
-    .nav-link.active::after {
-      content: '';
-      position: absolute;
-      bottom: 2px; right: 15%; left: 15%;
-      height: 2px;
-      background: #f97316;
-      border-radius: 2px;
-    }
-    .nav-right-utility {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-shrink: 0;
-    }
-    .nav-lang-pill {
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 9999px;
-      color: #ffffff;
-      padding: 0.32rem 0.8rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .nav-lang-pill:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.8); }
-    .nav-mobile-toggle {
-      display: none;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      cursor: pointer;
-      padding: 0.4rem;
-      border-radius: 6px;
-      font-size: 1.4rem;
-      line-height: 1;
     }
 
     /* Hero Banner */
@@ -263,49 +150,6 @@
       border: 1px solid rgba(255, 255, 255, 0.4);
     }
     .hero-btn-outline:hover { background: rgba(255, 255, 255, 0.24); }
-
-    /* Statistics Scope Switcher Bar */
-    .stats-switcher-bar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-    .stats-switcher-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0.72rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-    }
-    .stats-switcher-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-right: 0.35rem;
-    }
-    .stats-scope-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.42rem 0.95rem;
-      border-radius: 9999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .stats-scope-tab:hover { border-color: #0f5c4c; color: #0f5c4c; background: #f0fdfa; }
-    .stats-scope-tab.active {
-      background: #0f5c4c;
-      color: #ffffff;
-      border-color: #0f5c4c;
-      box-shadow: 0 2px 8px rgba(15, 92, 76, 0.22);
-    }
 
     /* Main Sections */
     main { padding: 2rem 0 3.5rem; }
@@ -681,83 +525,6 @@
     }
     .surah-top-ref:hover { background: #0f766e; color: #ffffff; }
 
-    /* Floating Ayah Popover */
-    .ayah-popover {
-      position: absolute;
-      z-index: 2000;
-      width: 420px;
-      max-width: 92vw;
-      background: #fffdfa;
-      border: 1.5px solid #10b981;
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-      font-family: var(--font-quran);
-      direction: rtl;
-      text-align: right;
-      overflow: hidden;
-      display: none;
-    }
-    .popover-header {
-      background: #0f766e;
-      color: #ffffff;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-ui);
-      font-size: 0.88rem;
-      font-weight: 700;
-      direction: ltr;
-    }
-    .popover-close {
-      background: transparent; border: none; color: #ecfdf5; cursor: pointer;
-      font-size: 1.1rem; padding: 2px 6px; border-radius: 4px;
-    }
-    .popover-close:hover { background: rgba(255, 255, 255, 0.2); }
-    .popover-body {
-      padding: 14px 18px;
-      max-height: 380px;
-      overflow-y: auto;
-      font-size: 1.25rem;
-      line-height: 2;
-      color: #1e293b;
-    }
-    .popover-ayah-item { margin-bottom: 10px; }
-    .popover-ayah-badge { color: #059669; font-weight: 700; font-size: 1rem; margin-left: 6px; }
-    .popover-tags-section {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #cbd5e1;
-      font-family: var(--font-ui);
-      direction: rtl;
-      text-align: right;
-    }
-    .popover-tags-header { font-size: 0.8rem; font-weight: 700; color: #0f766e; margin-bottom: 6px; direction: ltr; text-align: left; }
-    .popover-tags-list { display: flex; flex-wrap: wrap; gap: 5px; }
-    .popover-tag-chip {
-      display: inline-flex; align-items: center; background: #ecfdf5; color: #065f46;
-      border: 1px solid #a7f3d0; border-radius: 9999px; padding: 2px 9px;
-      font-size: 0.78rem; font-weight: 600; font-family: var(--font-ui); text-decoration: none; cursor: pointer;
-    }
-    .popover-tag-chip:hover { background: #0f766e; color: #ffffff; border-color: #0f766e; }
-    .popover-tag-hidden { display: none !important; }
-    .popover-tag-more {
-      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
-      border-radius: 9999px; padding: 2px 9px; font-size: 0.75rem; font-weight: 700;
-      font-family: var(--font-ui); cursor: pointer;
-    }
-    .a-ref:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; border-radius: 4px; }
-
-    footer {
-      background: #0f172a;
-      color: #cbd5e1;
-      padding: 2rem 1.25rem;
-      text-align: center;
-      font-size: 0.86rem;
-    }
-    footer a { color: #5eead4; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
     @media (max-width: 960px) {
       .analytics-grid { grid-template-columns: 1fr; }
       .toolbar-grid { grid-template-columns: 1fr 1fr; }
@@ -813,7 +580,7 @@
         <a href="stats_en.html" class="nav-link active" aria-current="page">Statistics</a>
         <a href="fahras_book_en.html" class="nav-link">Book 1: Fahras</a>
         <a href="mujam_book_en.html" class="nav-link">Book 2: Mujam</a>
-        <a href="report_en.html" class="nav-link">Audit Report</a>
+        <a href="developers_en.html" class="nav-link">Developers</a>
       </nav>
 
       <div class="nav-right-utility">

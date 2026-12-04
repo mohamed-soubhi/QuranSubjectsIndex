@@ -521,11 +521,9 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
         nav_links_html = """        <a class="nav-link" href="index_en.html">Home</a>
         <a class="nav-link" href="fahras_book_en.html">Book 1: Fahras</a>
         <a class="nav-link active" href="mujam_book_en.html" aria-current="page">Book 2: Mujam</a>
-        <a class="nav-link" href="mujam_stats_en.html">Mujam Stats</a>
-        <a class="nav-link" href="combined_stats_en.html">Combined Stats</a>
-        <a class="nav-link" href="reports/mujam_errata.html" title="Arabic report">Errata (30)</a>
-        <a class="nav-link" href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">Mujam PDF</a>
-        <a class="nav-link" href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank">Full Scan PDF</a>
+        <a class="nav-link" href="mujam_stats_en.html">Statistics</a>
+        <a class="nav-link" href="combined_stats_en.html">Combined</a>
+        <a class="nav-link" href="developers_en.html">Developers</a>
         <a class="nav-link nav-lang-btn" href="mujam_book.html" lang="ar" hreflang="ar">العربية</a>"""
         h1_text = "Mujam Mawadi Al-Quran — Verified Digital Book Replica (Pages 2–32)"
         bab_aria = "Jump to chapter"
@@ -548,8 +546,8 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <a class="notice-pill warn" href="reports/mujam_errata.html">⚠ {stats['confirmed_source_misprints_topics']} documented errata (AR)</a>
         <span class="notice-pill">✎ {stats['extraction_fixes_applied']} verified OCR fixes</span>
-        <a class="notice-pill" href="data/mujam_curated.json" download>⬇ Curated JSON</a>
-        <a class="notice-pill" href="data/mujam_curated.md" download>⬇ Markdown</a>
+        <a class="notice-pill" href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener">📄 Full Scan PDF</a>
+        <a class="notice-pill" href="developers_en.html#downloads">⬇ Data &amp; Reports</a>
       </div>
       <div style="width:100%;font-size:0.8rem;color:#475569;border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:2px;">
         <strong>Credits &amp; Contact:</strong> <em>Mujam Mawadi Quran</em> — prepared by <strong>Muhammad Fayiz Kamil</strong>, reviewed and introduced by <strong>Dr. Ali Abu Al-Khayr</strong> (appended to <em>Muallim Tajwid</em> Mushaf). Published openly to serve Quranic scholarship after being unable to reach the authors; we warmly welcome contact from the authors, rights holders, and readers via
@@ -562,12 +560,9 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
         nav_links_html = """        <a class="nav-link" href="index.html">الرئيسية</a>
         <a class="nav-link" href="fahras_book.html">الفهرس (الكتاب الأول)</a>
         <a class="nav-link active" href="mujam_book.html" aria-current="page">المعجم (الكتاب الثاني)</a>
-        <a class="nav-link" href="mujam_stats.html">إحصائيات المعجم</a>
-        <a class="nav-link" href="combined_stats.html">الإحصائيات المدمجة</a>
-        <a class="nav-link" href="reports/mujam_errata.html">الاستدراكات (30)</a>
-        <a class="nav-link" href="reports/mujam_audit.html">تقرير التدقيق</a>
-        <a class="nav-link" href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
-        <a class="nav-link" href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank">المصحف الكامل PDF</a>
+        <a class="nav-link" href="mujam_stats.html">الإحصائيات</a>
+        <a class="nav-link" href="combined_stats.html">المدمجة</a>
+        <a class="nav-link" href="developers.html">للمطورين</a>
         <a class="nav-link nav-lang-btn" href="mujam_book_en.html" lang="en" hreflang="en">English</a>"""
         h1_text = "معجم مواضيع القرآن الكريم — النسخة الرقمية المطابقة للأصل الورقي"
         bab_aria = "الانتقال إلى باب"
@@ -590,8 +585,8 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <a class="notice-pill warn" href="reports/mujam_errata.html">⚠ {stats['confirmed_source_misprints_topics']} استدراكاً مطبعياً موثّقاً</a>
         <span class="notice-pill">✎ {stats['extraction_fixes_applied']} تصحيح قراءة آلية</span>
-        <a class="notice-pill" href="data/mujam_curated.json" download>⬇ قاعدة البيانات JSON</a>
-        <a class="notice-pill" href="data/mujam_curated.md" download>⬇ نسخة Markdown</a>
+        <a class="notice-pill" href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener">📄 المصحف المصوّر PDF</a>
+        <a class="notice-pill" href="developers.html#downloads">⬇ البيانات والتقارير</a>
       </div>
       <div style="width:100%;font-size:0.8rem;color:#475569;border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:2px;">
         <strong>الحقوق والتواصل:</strong> معجم مواضيع القرآن الكريم — إعداد: <strong>محمد فايز كامل</strong>، مراجعة وتقديم: <strong>الدكتور علي أبو الخير</strong> (ملحق بمصحف «معلم التجويد»). نُشرت هذه النسخة الرقمية المفتوحة لخدمة القرآن الكريم وباحثي علومه بعد تعذر الوصول إلى المؤلفين، ونرحب بتواصل أصحاب الحقوق والقراء وتصويباتهم عبر
@@ -644,21 +639,16 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="{fonts_href}" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
   <style>
     :root {{
-      --nav-bg: #0f5c4c;
-      --nav-height: 60px;
       --primary: #10b981;
       --primary-dark: #059669;
       --crimson: #b3261e;
-      --accent: #ea580c;
       --parchment: #fffdf4;
       --border-green: #2e7d4f;
-      --font-quran: 'Amiri', 'Traditional Arabic', serif;
       --font-ui: {ui_font_stack};
     }}
-    * {{ box-sizing: border-box; }}
-    html {{ scroll-behavior: smooth; }}
     body {{
       font-family: var(--font-quran);
       background: #e5e7eb;
@@ -667,102 +657,7 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
       color: #111827;
     }}
 
-    /* Fixed Global Top Navigation Bar (matching Book 1 book.html) */
-    .global-nav {{
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--nav-height);
-      background: var(--nav-bg);
-      color: #ffffff;
-      z-index: 1000;
-      box-shadow: 0 4px 16px rgba(15, 92, 76, 0.28);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      font-family: var(--font-ui);
-    }}
-    .global-nav-container {{
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }}
-    .nav-brand-title {{
-      color: #ffffff;
-      text-decoration: none;
-      font-family: var(--font-quran);
-      font-size: 1.35rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }}
-    .nav-center-menu {{
-      display: flex;
-      align-items: center;
-      flex-wrap: nowrap;
-      gap: 0.22rem;
-    }}
-    .nav-mobile-toggle {{
-      display: none;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      cursor: pointer;
-      padding: 0.35rem;
-      font-size: 1.4rem;
-      line-height: 1;
-    }}
-    .sr-only {{
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }}
-    @media (max-width: 1080px) {{
-      .nav-mobile-toggle {{ display: inline-flex; align-items: center; justify-content: center; }}
-      .nav-center-menu {{
-        display: none;
-        position: absolute;
-        top: var(--nav-height);
-        right: 0; left: 0;
-        background: var(--nav-bg);
-        flex-direction: column;
-        padding: 0.85rem 1rem 1rem;
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-      }}
-      .nav-center-menu.open {{ display: flex; }}
-      .nav-link {{ width: 100%; padding: 0.5rem 0.75rem; }}
-    }}
-    .nav-link {{
-      color: #e2f5ee;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.32rem 0.52rem;
-      border-radius: 7px;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }}
-    .nav-link:hover {{ background: rgba(255,255,255,0.14); color: #fff; }}
-    .nav-link.active {{ background: rgba(255,255,255,0.2); color: #fff; }}
-    .nav-lang-btn {{
-      border: 1px solid rgba(255,255,255,0.45);
-      background: rgba(255,255,255,0.08);
-      color: #ffffff;
-      font-weight: 700;
-    }}
-    .nav-lang-btn:hover {{ background: rgba(255,255,255,0.22); }}
-
-    /* Secondary Book Controls Bar (matching Book 1 book.html) */
+    /* Secondary Book Controls Bar (matching Book 1) */
     .controls-bar {{
       position: sticky;
       top: var(--nav-height);
@@ -1120,115 +1015,15 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
       transition: background-color 0.4s;
     }}
 
-    /* Floating Ayah & Cross-Topic Popover (matching Book 1 book.html) */
+    /* Book-specific popover surface tint (base styles in assets/site.css) */
     .ayah-popover {{
-      position: absolute;
-      z-index: 2000;
-      width: 440px;
-      max-width: 93vw;
       background: #fffdfa;
       border: 1.5px solid var(--primary);
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-      font-family: var(--font-quran);
       {popover_dir_css}
-      overflow: hidden;
-      display: none;
-    }}
-    .popover-header {{
-      background: #0f766e;
-      color: #ffffff;
-      padding: 9px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-ui);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }}
-    .popover-header.is-erratum {{ background: #b45309; }}
-    .popover-close {{
-      background: transparent;
-      border: none;
-      color: #fff;
-      cursor: pointer;
-      font-size: 1.1rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }}
-    .popover-close:hover {{ background: rgba(255,255,255,0.2); }}
-    .popover-body {{
-      padding: 13px 16px;
-      max-height: 410px;
-      overflow-y: auto;
-      font-size: 1.22rem;
-      line-height: 2;
-      color: #1e293b;
-    }}
-    .popover-ayah-item {{ margin-bottom: 8px; direction: rtl; text-align: right; font-family: var(--font-quran); }}
-    .popover-ayah-badge {{ color: #059669; font-weight: 700; font-size: 0.95rem; margin-left: 6px; }}
-    .popover-book-badge {{
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-      border-radius: 9999px;
-      padding: 0 6px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      margin-inline-end: 5px;
-    }}
-    .popover-alert {{
-      background: #fefce8;
-      border: 1px solid #fde047;
-      color: #854d0e;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-family: var(--font-ui);
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }}
-    .popover-tags-section {{
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #cbd5e1;
-      font-family: var(--font-ui);
-    }}
-    .popover-tags-header {{
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #0f766e;
-      margin-bottom: 6px;
-    }}
-    .popover-tags-list {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }}
-    .popover-tag-chip {{
-      display: inline-flex;
-      align-items: center;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      border-radius: 9999px;
-      padding: 2px 9px;
-      font-size: 0.77rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }}
-    .popover-tag-chip:hover {{ background: #0f766e; color: #fff; border-color: #0f766e; }}
-    .popover-tag-current {{
-      background: #fff7ed;
-      color: #9a3412;
-      border-color: #fb923c;
-      font-weight: 800;
     }}
 
     @media print {{
-      .global-nav, .controls-bar, .book-notice, .ayah-popover {{ display: none !important; }}
+      .controls-bar, .book-notice {{ display: none !important; }}
       body {{ background: #fff; padding: 0; }}
       section.book-page {{ box-shadow: none; break-after: page; margin: 0 auto 12px; }}
     }}
