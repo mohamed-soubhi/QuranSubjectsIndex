@@ -96,3 +96,59 @@ def test_printed_book_errata_preserved_with_reviewer_notes():
     # t0843 preserves printed range 3:76-180 with erratum notation -> 3:176-180
     r843_3 = [r for r in by_id["t0843"]["refs"] if r["surah_number"] == 3 and r["ayah_from"] == 76 and r["ayah_to"] == 180]
     assert len(r843_3) == 1 and r843_3[0]["is_erratum"] is True and r843_3[0]["suggested_ref"] == "3:176-180"
+
+
+def test_curated_markdown_and_book_html_complete():
+    from html.parser import HTMLParser
+    import re
+
+    md_path = Path("mujam_mawadi_alquran/mujam_curated.md")
+    html_path = Path("mujam_mawadi_alquran/mujam_book.html")
+    assert md_path.exists() and html_path.exists()
+
+    md = md_path.read_text(encoding="utf-8")
+    assert "الدكتور علي أبو الخير" in md
+    assert "الباب الأول" in md and "الباب الرابع عشر" in md
+    assert "ملحق أ: سجل الاستدراكات والأخطاء المطبعية المؤكدة في الأصل (30 موضوعاً)" in md
+    assert "ملحق ب: سجل تصحيحات القراءة الآلية (12 موضوعاً)" in md
+    assert "ضرورة هديوية" in md
+
+    html_text = html_path.read_text(encoding="utf-8")
+    # Balanced HTML tags
+    void_tags = {"meta", "link", "br", "hr", "input", "img"}
+    stack, errors = [], []
+
+    class TagChecker(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in void_tags:
+                stack.append(tag)
+
+        def handle_endtag(self, tag):
+            if tag in void_tags:
+                return
+            if not stack or stack[-1] != tag:
+                errors.append(tag)
+            else:
+                stack.pop()
+
+    TagChecker().feed(html_text)
+    assert not stack and not errors, f"HTML errors: unclosed={stack}, mismatched={errors}"
+
+    # All 31 pages (Preface p.2 + content pp.3..32)
+    pages_found = [int(m) for m in re.findall(r'<section class="book-page[^"]*" data-page="(\d+)"', html_text)]
+    assert pages_found == list(range(2, 33))
+
+    # Interactive Ayah refs, errata badges, and embedded cross-topic reverse index
+    assert 'class="a-ref"' in html_text
+    assert 'class="a-ref a-erratum"' in html_text
+    assert 'data-s="119" data-from="3" data-to="3" data-tid="t0201"' in html_text
+    assert 'data-s="52" data-from="62" data-to="62" data-tid="t0288"' in html_text
+    assert "const MUJAM_AYAH_TOPICS =" in html_text
+    assert "const MUJAM_TOPICS_META =" in html_text
+
+    # Exact column/page alignment: all 41 continuations rendered, exact 10,585 a-ref spans conserved, 0 empty columns
+    assert html_text.count('class="continuation-block"') == 41
+    assert len(re.findall(r'class="a-ref(?: a-erratum)?"', html_text)) == 10585
+    assert '<div class="col-left"></div>' not in html_text
+    assert '<div class="col-right"></div>' not in html_text
+
