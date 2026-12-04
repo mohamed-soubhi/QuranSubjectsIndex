@@ -153,6 +153,15 @@ Same rule as Book 1's English pages: **the interface is English; the printed ind
 - [ ] A Claude Code skill, `.claude/skills/add-index-book/SKILL.md`, that walks through adding a third book with the same steps and checks.
 - [ ] Split `requirements-dev.txt` and pin CI versions (#20).
 
+### Phase 7 — The Combined Index (الفهرس المجمع), future feature
+A new index built from both books: topics found in both are merged, conflicts are reviewed and resolved, and the result is published as a new JSON (`data/combined_index.json`), a new DB (`data/combined_index.db`) and new pages (`combined_index.html`, then `_en`). The source books are never edited. **Full plan: [`COMBINED_INDEX_PLAN.md`](COMBINED_INDEX_PLAN.md).**
+- [ ] 7a: matching and a candidates report. A first measurement: 392 shared titles, 310 Book 2 topics sharing ≥ 50% of their Ayahs with a Book 1 topic, and 78 same-title conflict candidates.
+- [ ] 7b: review loop; every merge, split and title choice is recorded in `data/combined_index_decisions.json`.
+- [ ] 7c: build the JSON and DB, with tests (every source topic accounted for, Ayah union, coverage 6,230 of 6,236).
+- [ ] 7d: Arabic page and site integration (landing card, menu, an «المجمع» explorer filter).
+- [ ] 7e: English page.
+- Starts after Phases 3–4. Owner questions are in §10 of that plan.
+
 ---
 
 ## 5. Findings → Phases
