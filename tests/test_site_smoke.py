@@ -31,6 +31,7 @@ PAGES = [
     "stats.html", "stats_en.html",
     "mujam_stats.html", "mujam_stats_en.html",
     "combined_stats.html", "combined_stats_en.html",
+    "developers.html", "developers_en.html",
     "report.html", "report_en.html",
     "404.html",
 ]
@@ -167,6 +168,7 @@ def test_legacy_book_redirect_preserves_query_and_hash(open_page, old_path, new_
     "stats.html", "stats_en.html",
     "mujam_stats.html", "mujam_stats_en.html",
     "combined_stats.html", "combined_stats_en.html",
+    "developers.html", "developers_en.html",
     "report.html", "report_en.html",
 ])
 def test_mobile_nav_stays_on_screen(open_page, path):

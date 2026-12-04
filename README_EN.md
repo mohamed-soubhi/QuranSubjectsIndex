@@ -1,6 +1,6 @@
 # QuranSubjectsIndex (فهارس مواضيع القرآن الكريم)
 
-[![Release](https://img.shields.io/badge/Release-v3.0.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
+[![Release](https://img.shields.io/badge/Release-v3.1.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
 [![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
 [![Combined Coverage](https://img.shields.io/badge/Combined_Coverage-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 [![Itqan Community](https://img.shields.io/badge/Itqan-Community_Page-0f5c4c.svg)](https://community.itqan.dev/d/1040)
@@ -15,13 +15,14 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 3. **🔗 Combined Coverage ([`combined_stats_en.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)):** **6,230 of 6,236 Ayahs covered (99.90%)** across **36,197 deduplicated topic–Ayah mappings** and **110 / 114 Surahs at 100% coverage** — leaving only **6 Ayahs** untagged in both books (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
 > 💬 **Project Discussion on Itqan Community:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
-> 📦 **Latest Release (`v3.0.0`):** [Direct Dataset & SQLite Downloads](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
+> 📦 **Latest Release (`v3.1.0`):** [Direct Dataset & SQLite Downloads](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
 
 ### Live Portal Links (GitHub Pages)
 - **Unified Multi-Book Explorer:** [Arabic (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Arabic README (`README.md`)](README.md)
 - **Book 1 (*Fahras*):** [Book Reader AR (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [Book Reader EN (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [Statistics AR (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [Statistics EN (`stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html) • [Audit Report EN (`report_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html)
 - **Book 2 (*Mujam*):** [Book Reader AR (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [Book Reader EN (`mujam_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book_en.html) • [Statistics AR (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [Statistics EN (`mujam_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats_en.html) • [Errata Report AR (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [Comparison Audit AR (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
 - **Combined Analytics:** [Combined Statistics AR (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html) • [Combined Statistics EN (`combined_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
+- **Developers & Open Data Hub:** [Arabic (`developers.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html) • [English (`developers_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html)
 
 ---
 

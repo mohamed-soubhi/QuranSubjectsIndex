@@ -9,13 +9,14 @@
 
 | Item | State |
 | :-- | :-- |
-| Branch | `feat/phase-2b-english-pages` (from `main` `aa960fa`, release `v3.0.0`) |
-| Pull request | PR #1 merged (`b56131d`), PR #2 merged (`8537b4c`, live verified, tagged `v3.0.0`). Phase 2b ready on local branch for owner review before pushing / opening PR #3. |
+| Branch | `feat/phase-3-shared-css-developers` (from `main` `55aee7f`, release `v3.1.0`) |
+| Pull request | PR #1 (`b56131d`), PR #2 (`8537b4c`, `v3.0.0`), PR #3 (`55aee7f`, `v3.1.0`) all merged & live verified. Phase 3 ready on local branch for owner review before pushing / opening PR #4. |
 | Phase 0 (line endings) | Done, commit `965217c` |
 | Phase 1 (fast deploy and CI) | Done & deployed on `main` (`b56131d`, live site verified) |
-| Phase 2 (Book 2 & combined stats in main site) | Done & deployed on `main` (`8537b4c`, released as `v3.0.0`): symmetric naming `fahras_book.html` + `mujam_book.html` (with query/hash-preserving redirect stubs at `book.html` / `book_en.html`), Book 2 moved to root/`data/`/`reports/`, multi-book explorer, credits/contact notes + `LICENSE`, merged `README.md`/`README_EN.md`, `README_AR.md` removed. |
-| Phase 2b (English pages for Book 2 & combined stats + README GIF demos) | Done on `feat/phase-2b-english-pages`: `mujam_book_en.html`, `mujam_stats_en.html`, `combined_stats_en.html`, `hreflang` pairs, language switchers, sitemap & smoke tests updated, plus 3 animated GIF demos in `screenshots/`. |
-| Phases 3, 4, 5, 6 | Not started |
+| Phase 2 (Book 2 & combined stats in main site) | Done & deployed on `main` (`8537b4c`, released as `v3.0.0`) |
+| Phase 2b (English pages for Book 2 & combined stats + README GIF demos) | Done & deployed on `main` (`55aee7f`, released as `v3.1.0`) |
+| Phase 3 (Shared `assets/site.css` + `developers.html` / `developers_en.html` + clean book toolbars) | Done on `feat/phase-3-shared-css-developers`: extracted shared tokens/nav/switcher/popover/footer into `assets/site.css` (removing 3,200+ duplicated inline CSS lines and fixing drifted report headers), created bilingual Developers & Open Data hub, and moved JSON/DB/report buttons out of book toolbars into Developers. |
+| Phases 4, 5, 6 | Not started |
 
 ### What Phase 0 and 1 changed
 - `.gitattributes`: `* text=auto`; text files are stored with LF.

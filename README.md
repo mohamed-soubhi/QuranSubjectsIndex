@@ -1,6 +1,6 @@
 # قاعدة بيانات فهارس مواضيع القرآن الكريم
 
-[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v3.0.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
+[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v3.1.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
 [![معايير مرقوم القياسية](https://img.shields.io/badge/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D9%85%D8%B1%D9%82%D9%88%D9%85-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
 [![تغطية مدمجة](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%AC%D8%A9-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
 [![مجتمع إتقان](https://img.shields.io/badge/%D9%85%D8%AC%D8%AA%D9%85%D8%B9_%D8%A5%D8%AA%D9%82%D8%A7%D9%86-%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B4-0f5c4c.svg)](https://community.itqan.dev/d/1040)
@@ -15,13 +15,14 @@
 3. **🔗 التغطية المدمجة للكتابين معاً (`combined_stats.html`):** **٦,٢٣٠ / ٦,٢٣٦ آية مغطاة (٩٩.٩٠٪)** عبر **٣٦,١٩٧ ارتباطاً موضوعياً** و**١١٠ / ١١٤ سورة بتغطية ١٠٠٪**، ولم يتبقَّ سوى **٦ آيات فقط** غير مفهرسة في كلا الكتابين (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
 > 💬 **صفحة المشروع والنقاش على مجتمع إتقان:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
-> 📦 **أحدث إصدار للتحميل المباشر (`v3.0.0`):** [صفحة الإصدار وملفات البيانات المرفقة](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
+> 📦 **أحدث إصدار للتحميل المباشر (`v3.1.0`):** [صفحة الإصدار وملفات البيانات المرفقة](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
 
 ### روابط البوابة الحية
 - **البوابة والمستعرض الموحد للكتابين:** [العربية (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [الإنجليزية (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [دليل المشروع بالإنجليزية (`README_EN.md`)](README_EN.md)
 - **الكتاب الأول — الفهرس:** [قارئ الكتاب (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [القارئ بالإنجليزية (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [الإحصائيات المستقلة (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [تقرير التدقيق (`report.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html)
 - **الكتاب الثاني — المعجم:** [قارئ الكتاب (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [القارئ بالإنجليزية (`mujam_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book_en.html) • [الإحصائيات المستقلة (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [الإحصائيات بالإنجليزية (`mujam_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats_en.html) • [تقرير الاستدراكات الـ ٣٠ (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [تقرير المقارنة والتدقيق (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
 - **التحليل المدمج:** [لوحة الإحصائيات المدمجة (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html) • [النسخة الإنجليزية (`combined_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
+- **للمطورين والباحثين:** [البيانات المفتوحة وقاعدة SQLite وتقارير التدقيق (`developers.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html) • [النسخة الإنجليزية (`developers_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html)
 
 ---
 

@@ -130,9 +130,9 @@ Same rule as Book 1's English pages: **the interface is English; the printed ind
 - **Done when:** every Arabic page has an English counterpart, and the language switch on each page leads to its own counterpart.
 
 ### Phase 3 — Shared styles and the Developers page (#7)
-- [ ] `assets/site.css`: colour tokens, nav, buttons, cards, popover. Remove the duplicated inline copies from all pages, including the Book 2 pages and `combined_stats.html`. Fixes the drifted report header.
-- [ ] `developers.html` / `developers_en.html`: the dataset docs (files, schema, `book_id`), downloads for both books (DB, JSON), the verification reports for both books, the untagged-Ayahs verification report, and how to rebuild.
-- [ ] Move the JSON/DB/report buttons out of the book toolbars into Developers.
+- [x] `assets/site.css`: colour tokens, nav, buttons, cards, popover. Remove the duplicated inline copies from all pages, including the Book 2 pages and `combined_stats.html`. Fixes the drifted report header.
+- [x] `developers.html` / `developers_en.html`: the dataset docs (files, schema, `book_id`), downloads for both books (DB, JSON), the verification reports for both books, the untagged-Ayahs verification report, and how to rebuild.
+- [x] Move the JSON/DB/report buttons out of the book toolbars into Developers.
 
 ### Phase 4 — Mobile (#4, #5, #6, #8–#12, #15), for all reader and statistics pages
 - [ ] **Bottom-sheet popover (#5, #12): built first on its own branch.** I send phone screenshots and a short recording before it is merged.

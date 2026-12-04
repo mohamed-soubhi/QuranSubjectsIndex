@@ -269,8 +269,7 @@ def test_mujam_stats_html_well_formed_and_wired():
         'assets/stats.js',
         'href="mujam_book.html"',
         'href="reports/mujam_errata.html"',
-        'href="reports/mujam_audit.html"',
-        'href="mujam_mawadi_alquran/muallim-tajwid.pdf"',
+        'href="developers.html"',
         'href="stats.html"',
         'href="combined_stats.html"',
         'class="stats-switcher-bar"',
@@ -342,19 +341,22 @@ def test_combined_statistics_json_and_switcher_tabs():
         for lnk in expected_links:
             assert lnk in txt, f"Missing tab link {lnk} in {page_path}"
 
-    # Verify well-formedness & hreflang parity on the Phase 2b English pages
+    # Verify well-formedness & hreflang parity on the Phase 2b & Phase 3 bilingual pages
     for ar_p, en_p in [
         ("mujam_book.html", "mujam_book_en.html"),
         ("mujam_stats.html", "mujam_stats_en.html"),
         ("combined_stats.html", "combined_stats_en.html"),
+        ("developers.html", "developers_en.html"),
     ]:
         ar_txt = Path(ar_p).read_text(encoding="utf-8")
         en_txt = Path(en_p).read_text(encoding="utf-8")
         assert f'href="{en_p}"' in ar_txt, f"Missing English switcher in {ar_p}"
         assert f'href="{ar_p}"' in en_txt, f"Missing Arabic switcher in {en_p}"
         assert 'hreflang="en"' in ar_txt and 'hreflang="ar"' in en_txt
-        stack.clear()
-        errors.clear()
-        TagChecker().feed(en_txt)
-        assert not stack and not errors, f"HTML errors in {en_p}: unclosed={stack}, mismatched={errors}"
+        assert 'href="assets/site.css"' in ar_txt and 'href="assets/site.css"' in en_txt
+        for p_name, txt in [(ar_p, ar_txt), (en_p, en_txt)]:
+            stack.clear()
+            errors.clear()
+            TagChecker().feed(txt)
+            assert not stack and not errors, f"HTML errors in {p_name}: unclosed={stack}, mismatched={errors}"
 
