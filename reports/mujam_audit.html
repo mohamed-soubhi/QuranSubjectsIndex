@@ -375,10 +375,10 @@
       <a href="#errata">٤. الاستدراكات</a>
       <a href="#action-plan">٥. خطة العمل</a>
       <a href="#phase-a-showcase">٦. شواهد الدقة</a>
-      <a href="mujam_book.html">الكتاب الرقمي</a>
-      <a href="mujam_stats.html">الإحصائيات</a>
-      <a href="muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
-      <a href="muallim-tajwid.pdf" target="_blank">المصحف الكامل PDF</a>
+      <a href="../mujam_book.html">الكتاب الرقمي</a>
+      <a href="../mujam_stats.html">الإحصائيات</a>
+      <a href="../mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
+      <a href="../mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank">المصحف الكامل PDF</a>
       <button type="button" class="theme-btn" id="themeToggle">الوضع الليلي</button>
     </nav>
   </div>
@@ -397,13 +397,13 @@
       <div><strong>الفرع والتاريخ:</strong> <code>feat/mujam-mawadi-audit</code> &bull; <strong>2026-12-04</strong> &bull; فحص بصري شامل لجميع الصفحات المعلّمة</div>
     </div>
     <div class="hero-links">
-      <a href="mujam_book.html">تصفح الكتاب الرقمي (بالعمودين)</a>
-      <a href="mujam_stats.html">لوحة الإحصائيات والوسوم</a>
-      <a href="mujam_curated.json">قاعدة البيانات المعتمدة JSON</a>
-      <a href="mujam_curated.md">النسخة المعتمدة Markdown</a>
-      <a href="ERRATA_REPORT.html">تقرير الاستدراكات المصوّر (30)</a>
-      <a href="PHASE_A_REVIEW_LOOP.html">حزمة المراجعة البشرية (53)</a>
-      <a href="COMPARISON_AUDIT_REPORT.md">نسخة Markdown الإنجليزية</a>
+      <a href="../mujam_book.html">تصفح الكتاب الرقمي (بالعمودين)</a>
+      <a href="../mujam_stats.html">لوحة الإحصائيات والوسوم</a>
+      <a href="../data/mujam_curated.json">قاعدة البيانات المعتمدة JSON</a>
+      <a href="../data/mujam_curated.md">النسخة المعتمدة Markdown</a>
+      <a href="mujam_errata.html">تقرير الاستدراكات المصوّر (30)</a>
+      <a href="../mujam_mawadi_alquran/PHASE_A_REVIEW_LOOP.html">حزمة المراجعة البشرية (53)</a>
+      <a href="../mujam_mawadi_alquran/COMPARISON_AUDIT_REPORT.md">نسخة Markdown الإنجليزية</a>
     </div>
   </section>
 
@@ -461,7 +461,7 @@
         <strong>(١) دمج قرابة ٢٢٥+ موضوعاً مستقلاً</strong> في ٥ موضوعات كبرى مع فقدان مئات الإحالات،
         <strong>(٢) اختلاق إحالات من ذاكرة النموذج</strong> (مثل تضخيم <span class="ar">«٢٠ ـ الوعد والوعيد»</span> في ص ٧ من ٦٩ إحالة مطبوعة إلى ٣٢٣ إحالة!)،
         <strong>(٣) عكس العمودين الأيمن والأيسر في صفحة ٢٩</strong>.
-        في المقابل حافظ <code>CLAUDE-extract</code> على البنية الهرمية الدقيقة للكتاب وأرفق قائمة مراجعة ذاتية (<code>review_list.csv</code>)، مما مكّننا من تصحيح جميع عيوب القراءة الآلية الـ ١٢ وتوثيق الأخطاء المطبعية الـ ٣٠ بأمانة كاملة في <a href="mujam_curated.json"><code>mujam_curated.json</code></a>.
+        في المقابل حافظ <code>CLAUDE-extract</code> على البنية الهرمية الدقيقة للكتاب وأرفق قائمة مراجعة ذاتية (<code>review_list.csv</code>)، مما مكّننا من تصحيح جميع عيوب القراءة الآلية الـ ١٢ وتوثيق الأخطاء المطبعية الـ ٣٠ بأمانة كاملة في <a href="../data/mujam_curated.json"><code>mujam_curated.json</code></a>.
       </p>
     </div>
 
@@ -567,7 +567,7 @@
       </div>
       <div class="common-item">
         <strong class="title">٥. ١٦ خطأً مشتركاً خارج النطاق (بصمة الطبعة الأصلية)</strong>
-        أنتج كلا المستخرجين <strong>١٦ إحالة غير صالحة متطابقة تماماً</strong> — وهو دليل مستقل قوي على كونها أخطاء مطبعية في أصل الكتاب المصوّر (وكلها مؤكدة بصرياً الآن في <a href="ERRATA_REPORT.html">تقرير الاستدراكات</a>).
+        أنتج كلا المستخرجين <strong>١٦ إحالة غير صالحة متطابقة تماماً</strong> — وهو دليل مستقل قوي على كونها أخطاء مطبعية في أصل الكتاب المصوّر (وكلها مؤكدة بصرياً الآن في <a href="mujam_errata.html">تقرير الاستدراكات</a>).
       </div>
     </div>
   </section>
@@ -653,7 +653,7 @@
     <div class="callout">
       <div class="callout-title">سجل الاستدراكات المطبعية المفصّل متاح في تقرير مستقل مصوّر</div>
       <p style="margin:0;">
-        تم التحقق البصري من جميع البنود الـ ٥٣ عبر ٢٦ صفحة مصوّرة، وفصل <strong>٣٠ استدراكاً مطبعياً مؤكداً في الأصل المطبوع</strong> (أُبقيت كما طُبعت حرفياً مع حواشٍ استدراكية في <a href="ERRATA_REPORT.html"><strong>ERRATA_REPORT.html</strong></a> و<a href="ERRATA_REPORT.md"><strong>ERRATA_REPORT.md</strong></a>) عن <strong>١٢ تصحيحاً للقراءة الآلية</strong> (طُبّقت في <a href="mujam_curated.json"><code>mujam_curated.json</code></a> لتطابق الكتاب حرفياً)، وعن <strong>١٢ إنذاراً كاذباً</strong> ثبتت سلامتها في المصوّرة.
+        تم التحقق البصري من جميع البنود الـ ٥٣ عبر ٢٦ صفحة مصوّرة، وفصل <strong>٣٠ استدراكاً مطبعياً مؤكداً في الأصل المطبوع</strong> (أُبقيت كما طُبعت حرفياً مع حواشٍ استدراكية في <a href="mujam_errata.html"><strong>ERRATA_REPORT.html</strong></a> و<a href="../mujam_mawadi_alquran/ERRATA_REPORT.md"><strong>ERRATA_REPORT.md</strong></a>) عن <strong>١٢ تصحيحاً للقراءة الآلية</strong> (طُبّقت في <a href="../data/mujam_curated.json"><code>mujam_curated.json</code></a> لتطابق الكتاب حرفياً)، وعن <strong>١٢ إنذاراً كاذباً</strong> ثبتت سلامتها في المصوّرة.
       </p>
     </div>
 
@@ -695,15 +695,15 @@
     <div class="phase-list">
       <div class="phase-card">
         <h4>الخطوة ١ — اعتماد <code>CLAUDE-extract</code> أساساً رسمياً <span class="badge badge-win">مكتمل ✓</span></h4>
-        <p style="margin:0;">تم توثيق الأساس المعتمد وسياسة التحرير في <a href="BASELINE.md"><code>BASELINE.md</code></a> وأرشفة <code>AGY-extract</code> للمرجعية فقط.</p>
+        <p style="margin:0;">تم توثيق الأساس المعتمد وسياسة التحرير في <a href="../mujam_mawadi_alquran/BASELINE.md"><code>BASELINE.md</code></a> وأرشفة <code>AGY-extract</code> للمرجعية فقط.</p>
       </div>
       <div class="phase-card">
         <h4>المرحلة (أ) — التحقق البصري والمراجعة البشرية الشاملة (53 بنداً) <span class="badge badge-win">مكتمل ✓</span></h4>
-        <p style="margin:0;">أُنجزت مراجعة الـ ٥٣ بنداً بالكامل (<a href="phase_a_decisions.json"><code>phase_a_decisions.json</code></a>) مع مراجعة سطرية شاملة لصفحة ٣٠ (<code>t0843</code>) وتأكيد <code>76:23–26</code> (<code>t0838</code>).</p>
+        <p style="margin:0;">أُنجزت مراجعة الـ ٥٣ بنداً بالكامل (<a href="../mujam_mawadi_alquran/phase_a_decisions.json"><code>phase_a_decisions.json</code></a>) مع مراجعة سطرية شاملة لصفحة ٣٠ (<code>t0843</code>) وتأكيد <code>76:23–26</code> (<code>t0838</code>).</p>
       </div>
       <div class="phase-card gold">
         <h4>المرحلة (ب) — توثيق الاستدراكات المطبعية وتوليد النسخة المعتمدة <span class="badge badge-win">مكتمل ✓</span></h4>
-        <p style="margin:0;">أُنتجت قاعدة البيانات <a href="mujam_curated.json"><code>mujam_curated.json</code></a>، وتقرير الاستدراكات المصوّر <a href="ERRATA_REPORT.html"><code>ERRATA_REPORT.html</code></a>، ونسخة Markdown <a href="mujam_curated.md"><code>mujam_curated.md</code></a>، والكتاب الرقمي المطابق للعمودين <a href="mujam_book.html"><code>mujam_book.html</code></a> (بجميع نقاط الفصل الـ ٤١).</p>
+        <p style="margin:0;">أُنتجت قاعدة البيانات <a href="../data/mujam_curated.json"><code>mujam_curated.json</code></a>، وتقرير الاستدراكات المصوّر <a href="mujam_errata.html"><code>ERRATA_REPORT.html</code></a>، ونسخة Markdown <a href="../data/mujam_curated.md"><code>mujam_curated.md</code></a>، والكتاب الرقمي المطابق للعمودين <a href="../mujam_book.html"><code>mujam_book.html</code></a> (بجميع نقاط الفصل الـ ٤١).</p>
       </div>
       <div class="phase-card info">
         <h4>المرحلة (ج) — الدمج متعدد الكتب (v3.0) مع الكتاب الأول <span class="badge badge-gold">الخطوة التالية الاختيارية</span></h4>

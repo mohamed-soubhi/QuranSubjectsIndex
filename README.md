@@ -1,21 +1,50 @@
-# قاعدة بيانات فهرس مواضيع القرآن الكريم (QuranSubjectsIndex)
+# قاعدة بيانات فهارس مواضيع القرآن الكريم (QuranSubjectsIndex)
 
 [![معايير مرقوم القياسية](https://img.shields.io/badge/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D9%85%D8%B1%D9%82%D9%88%D9%85-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v2.0.0-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
+[![تغطية مدمجة](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%AC%D8%A9-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
 [![مجتمع إتقان](https://img.shields.io/badge/%D9%85%D8%AC%D8%AA%D9%85%D8%B9_%D8%A5%D8%AA%D9%82%D8%A7%D9%86-Itqan_Community-0f5c4c.svg)](https://community.itqan.dev/d/1040)
-[![تغطية السور](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%88%D8%B1-114%2F114-blue.svg)](#إحصائيات-ومؤشرات-الأداء-kpis)
-[![الاختبارات الآلية](https://img.shields.io/badge/%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-153%2F153%20%D9%86%D8%A7%D8%AC%D8%AD%D8%A9-brightgreen.svg)](#تشغيل-المشروع-والتحقق-محلياً)
-[![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![تغطية السور](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%88%D8%B1-114%2F114-blue.svg)](#مقارنة-الكتابين-والتغطية-المدمجة)
+[![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D9%83%D9%88%D8%AF-MIT-lightgrey.svg)](LICENSE)
+[![ترخيص البيانات](https://img.shields.io/badge/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-مشروع علمي مفتوح المصدر لاستخراج، ورقمنة، وتدقيق، ومطابقة معيارية لكتاب **فهرس مواضيع القرآن الكريم** المطبوع، وتحويله إلى محتوى إلكتروني تفاعلي وقاعدة بيانات مفتوحة (JSON و SQLite) يمكن التعامل معها مباشرة من المتصفح أو البناء عليها وتطويرها لاحقاً — بربط كل موضوع بالآيات الكريمة بنصوصها الكاملة بالرسم العثماني المعتمد برواية حفص عن عاصم (العد الكوفي: ٦,٢٣٦ آية).
+مشروع علمي مفتوح المصدر لرقمنة وتدقيق وتوحيد **كتابين مطبوعين في التبويب الموضوعي للقرآن الكريم** في بوابة تفاعلية واحدة وقاعدة بيانات معيارية متعددة الكتب (**JSON** و **SQLite**) وفق رواية **حفص عن عاصم** (العد الكوفي: **١١٤ سورة / ٦,٢٣٦ آية**) وبالتزام كامل بمعايير **مرقوم (Marqoom)**:
+
+1. **📘 الكتاب الأول — فهرس مواضيع القرآن الكريم (`fahras_book.html`):** ملحق المصحف المفهرس موضوعياً (٤٨ صفحة مطبوعة، `BOOK_27464_1.pdf`) — **١,٢٩٢ موضوعاً**، **١٨,٥٢١ ارتباطاً**، **٥,٥٣٤ آية مغطاة (٨٨.٧٤٪)**.
+2. **📗 الكتاب الثاني — معجم مواضيع القرآن الكريم (`mujam_book.html`):** إعداد **محمد فايز كامل** ومراجعة وتقديم **الدكتور علي أبو الخير** (٣٢ صفحة مطبوعة ملحقة بمصحف «معلم التجويد») — **٨٦٨ موضوعاً**، **١٧,٦٧٦ ارتباطاً**، **٦,١٨٧ آية مغطاة (٩٩.٢١٪)** مع توثيق بصري كامل لـ **٣٠ استدراكاً مطبعياً** و**١٢ تصحيح قراءة آلية**.
+3. **🔗 التغطية المدمجة للكتابين معاً (`combined_stats.html`):** **٦,٢٣٠ / ٦,٢٣٦ آية مغطاة (٩٩.٩٠٪)** عبر **٣٦,١٩٧ ارتباطاً موضوعياً** و**١١٠ / ١١٤ سورة بتغطية ١٠٠٪**، ولم يتبقَّ سوى **٦ آيات فقط** غير مفهرسة في كلا الكتابين (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
 > 💬 **صفحة المشروع والنقاش على مجتمع إتقان (Itqan Community):** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
 
-[English Version (README_EN.md)](README_EN.md) • [💬 صفحة المشروع على إتقان](https://community.itqan.dev/d/1040) • [🌐 البوابة التفاعلية (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [🌐 البوابة التفاعلية (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [📖 نسخة الكتاب الورقي (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [📖 نسخة الكتاب الورقي (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [📈 الإحصائيات الشاملة (عربي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [📈 الإحصائيات الشاملة (إنجليزي)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html) • [📊 تقرير التدقيق المقارن](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [📑 وثيقة العرض التقديمي](PROJECT_PRESENTATION.md)
+### روابط البوابة الحية (GitHub Pages)
+- **البوابة والمستعرض الموحد للكتابين:** [عربي (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [English README (`README_EN.md`)](README_EN.md)
+- **الكتاب الأول — الفهرس:** [قارئ الكتاب (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [English Reader (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [الإحصائيات المستقلة (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [تقرير التدقيق (`report.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html)
+- **الكتاب الثاني — المعجم:** [قارئ الكتاب (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [الإحصائيات المستقلة (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [تقرير الاستدراكات الـ ٣٠ (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [تقرير المقارنة والتدقيق (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
+- **التحليل المدمج:** [لوحة الإحصائيات المدمجة (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
 
 ---
 
-## لقطات من الواجهة التفاعلية (الإصدار v2.0.0)
+## مقارنة الكتابين والتغطية المدمجة
+
+| المؤشر | 📘 الكتاب الأول (الفهرس) | 📗 الكتاب الثاني (المعجم) | 🔗 المدمج (الكتابان معاً) |
+| :--- | :---: | :---: | :---: |
+| **ملف القارئ الرقمي** | [`fahras_book.html`](fahras_book.html) | [`mujam_book.html`](mujam_book.html) | المستعرض الموحد [`index.html`](index.html) |
+| **لوحة الإحصائيات المستقلة** | [`stats.html`](stats.html) | [`mujam_stats.html`](mujam_stats.html) | [`combined_stats.html`](combined_stats.html) |
+| **المؤلف / المشرف** | ملحق المصحف المفهرس (٤٨ ص) | محمد فايز كامل / د. علي أبو الخير (٣٢ ص) | كتابان مدقّقان |
+| **إجمالي العقد / المواضيع** | **١,٢٩٢** (١,١٢٦ محيلاً) | **٨٦٨** (٧٤٤ محيلاً) | **٢,١٦٠** (١,٨٧٠ محيلاً) |
+| **الأبواب الرئيسية** | ١٥ باباً | ١٤ باباً | ٢٩ باباً |
+| **ارتباطات الآيات (بدون تكرار)** | **١٨,٥٢١** | **١٧,٦٧٦** | **٣٦,١٩٧** |
+| **الآيات الفريدة المغطاة (`/ ٦,٢٣٦`)** | **٥,٥٣٤** (٨٨.٧٤٪) | **٦,١٨٧** (٩٩.٢١٪) | **٦,٢٣٠** (**٩٩.٩٠٪**) |
+| **الآيات غير المفهرسة** | ٧٠٢ آية | ٤٩ آية | **٦ آيات فقط** |
+| **السور بتغطية ١٠٠٪ (`/ ١١٤`)** | ٥٢ سورة | ١٠٦ سور | **١١٠ سور** |
+| **أكثر آية ارتباطاً بالمواضيع** | البقرة `2:177` (٢٣ وسماً) | البقرة `2:177` (١٧ وسماً) | البقرة `2:177` (**٤٠ وسماً**) |
+| **الاستدراكات المطبعية الموثّقة** | ١ (`77:78`) | ٣٠ موضوعاً (٣٩ إحالة) | **٣١ استدراكاً** |
+| **تصحيحات القراءة الآلية المراجَعة** | — | **١٢ موضوعاً** (مراجَعة بصرياً) | **١٢ تصحيحاً** |
+
+- **تقاطع التغطية على الآيات الـ ٦,٢٣٦:** `5,491` مشتركة في الكتابين • `696` انفرد بها المعجم • `43` انفرد بها الفهرس • `6` غير مفهرسة في كلا الكتابين (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
+
+---
+
+## لقطات من الواجهة التفاعلية
 
 ### 1. البوابة الرئيسية والمستعرض التفاعلي (`index.html`)
 ![البوابة الرئيسية والمستعرض التفاعلي](screenshots/01_home_page.png)
@@ -23,168 +52,81 @@
 ### 2. لوحة الإحصائيات الشاملة وتوزيع الوسوم (`stats.html`)
 ![لوحة الإحصائيات الشاملة وتوزيع الوسوم](screenshots/02_stats_overview.png)
 
-### 3. أكثر الآيات ارتباطاً بالمواضيع وقائمة الآيات غير المفهرسة (`stats.html`)
-![أكثر الآيات ارتباطاً بالمواضيع ومستعرض الوسوم](screenshots/03_stats_top_ayahs.png)
-
-### 4. النسخة المطابقة للكتاب الورقي مع عرض نص الآية ووسوم مواضيعها عند التمرير (`book.html`)
+### 3. النسخة المطابقة للكتاب الورقي مع عرض نص الآية ووسوم مواضيعها (`fahras_book.html`)
 ![النسخة المطابقة للكتاب الورقي مع نافذة نص الآية ووسوم المواضيع](screenshots/04_book_first_page_with_tags.png)
 
 ---
 
-## أبرز مميزات وإنجازات المشروع (الإصدار v2.0.0)
+## قاعدة البيانات الموحدة متعددة الكتب (`data/quran_topics.db`)
 
-0. **إحصائيات ووسوم مواضيع الآيات (`stats.html` / `stats_en.html` و `data/quran_ayah_statistics.json`):**
-   - محرك إحصائي متكامل (`export_ayah_statistics.py`) يربط كل آية في القرآن الكريم (**٥,٥٣٤ آية موسومة بنسبة ٨٨.٧٤٪** من ٦,٢٣٦ آية، وتغطية **١٠٠٪ في ٥٢ سورة**) بجميع وسوم المواضيع المرتبطة بها مع ترتيب أكثر الآيات وسوماً:
-     - تتصدرها **آية البِرّ (البقرة ٢:١٧٧)** بـ **٢٣ موضوعاً مختلفاً** موزعة على **٩ أبواب رئيسية**.
-     - وأوسع آية تنوعاً عبر الأبواب هي **المائدة ٥:٤٨** بـ **١٩ موضوعاً** تمتد عبر **١١ باباً رئيسياً**.
-   - **رصد وتوثيق الآيات غير المفهرسة (٧٠٢ آية – ١١.٢٦٪):** قائمة كاملة قابلة للتصفح والتصفية حسب السورة (`stats.html?tags=0`) ومُتحقَّق من خلوّها من أي استشهاد مفرد أو نطاق في كافة المصادر ([تقرير التحقق الرباعي](docs/UNTAGGED_AYAHS_VERIFICATION_REPORT.md)) لتكون نقطة انطلاق مفتوحة لاستكمال التغطية إلى ١٠٠٪.
-   - لوحة إحصائيات تفاعلية ثنائية اللغة (`stats.html` و `stats_en.html`) تضم بطاقات مؤشرات، رسماً بيانياً تفاعلياً لتوزيع الوسوم، مستعرضاً قابلاً للبحث والتصفية، وجدولاً تفصيلياً لجميع السور الـ ١١٤.
-   - **عرض وسوم المواضيع عند التمرير في نسخة الكتاب والمستعرض:** التمرير أو النقر على أي آية في `book.html` أو `index.html` يعرض نص الآية بالرسم العثماني مع جميع وسوم المواضيع المرتبطة بها والانتقال الفوري الموضعي إلى أي موضوع داخل الكتاب دون إعادة تحميل الصفحة.
-   - عرض SQLite تحليلي `v_ayah_topic_stats` ودوال `get_top_tagged_ayahs()` و `get_ayah_tag_summary()` و `get_untagged_ayahs()` في `src/db.py`.
+تضم قاعدة بيانات SQLite ([`data/quran_topics.db`](data/quran_topics.db)) الكتابين معاً في مخطط علائقي واحد مع قيود مفاتيح أجنبية صارمة وفهارس بحث بالنص الكامل **FTS5 (trigram)**:
 
-1. **نصوص الآيات الكريمة مدمجة بالكامل (`data/quran_topics_with_ayahs.json`):**
-   - ملف JSON موسع بحجم **17.54 MB** يدمج النصوص القرآنية الأصيلة بالرسم العثماني مباشرة داخل كل موضوع واستشهاد بدلاً من الاكتفاء بالأرقام المجردة.
-   - يضم **١٨,٥٢١ آية مستشهد بها** عبر **١,٢٩٢ موضوعاً**.
-
-2. **قاعدة بيانات SQLite علائقية مهيكلة (`data/quran_topics.db`):**
-   - قاعدة بيانات SQLite متكاملة بحجم **16.25 MB**.
-   - جدول مخصص `topic_ayahs` (١٨,٥٢١ سطر) مع قيود المفاتيح الأجنبية الصارمة (`FOREIGN KEY`) لمنع أي تعارض.
-   - فهرسا البحث بالنص الكامل `ayahs_fts` و`topics_fts` بنظام **FTS5** (trigram) على النصوص الموحّدة بلا تشكيل، للبحث فائق السرعة في نصوص الآيات والعناوين.
-     يُوحَّد نص الاستعلام أولاً بالدالة `normalize_arabic` في `src/arabic.py`، مثال: `SELECT rowid FROM ayahs_fts WHERE ayahs_fts MATCH '"الصلاه"'` (يتطلب SQLite 3.34 أو أحدث).
-   - عروض تحليلية جاهزة (`v_topic_ayahs`, `v_topics_summary`, `v_topic_citations`).
-
-3. **محرك بحث متطور يدعم التعبيرات النمطية (Regex):**
-   - إمكانية البحث النصي المعتاد مع معالجة التشكيل العربي والألفات.
-   - زر تفعيل نمط Regex مدمج (`.* Regex`) مع دعم صيغة `/pattern/`.
-   - صندوق تلميحات تفاعلي يتيح تجربة أنماط سريعة بنقرة واحدة (مثل: `^(التوحيد|الصلاة)` أو `ص[لـ]+اة`).
-   - معالجة ذكية للأخطاء النحوية أثناء الكتابة دون توقف الصفحة.
-
-4. **ربط تفاعلي مباشر مع صفحة الكتاب (`book.html`):**
-   - كل عنوان موضوع وشارة صفحة في المستعرض مزودان برابط ينقل القارئ مباشرة إلى صفحته في الكتاب الورقي.
-   - تمرير تلقائي وسلس (`Smooth Scroll`) إلى الصفحة المحددة مع هالة توهج برتقالية مميزة.
-   - تظليل الموضوع المستهدف والبحث عنه داخل صفحة الكتاب فور الانتقال.
-
-5. **نوافذ عائمة فورية لعرض نصوص الآيات (Instant Popovers):**
-   - تعمل بدون أي زمن استجابة (0ms Latency) ودون الحاجة لاتصال بالإنترنت عند استضافة الموقع.
-   - تتيح قراءة الآيات الكريمة أو النطاقات بمجرد التمرير أو النقر بالفأرة.
-
-6. **التوافق الكامل مع محركات البحث والأرشفة العالمية (SEO & Geo-Reachability):**
-   - تضمين بيانات Schema.org المهيكلة (`Dataset` المعتمد في Google Dataset Search، و `WebSite` مع صندوق البحث `SearchAction`، و `Book`).
-   - خريطة موقع شاملة `sitemap.xml`، وملف توجيه العناكب `robots.txt`، ودعم خوادم GitHub Pages عبر `.nojekyll`.
-   - وسوم جغرافية ودولية (Geo-SEO) لاستهداف الباحثين في العالم العربي والإسلامي والدولي.
-
-7. **مطابقة شرعية كوفية بنسبة ٩٩.٩٩١٪:**
-   - فحص كل استشهاد بمحرك تدقيق صارم وفق العد الكوفي المعتمد.
-   - توثيق دقيق لخطأ مطبعي أصيل في أصل الكتاب الورقي (سورة ٧٧: ٧٨) وحمايته من التكرار البرمجي.
-
----
-
-## إحصائيات ومؤشرات الأداء (KPIs)
-
-| المؤشر | القيمة المحققة | البيان التوثيقي |
-| :--- | :---: | :--- |
-| **تغطية سور القرآن الكريم** | **١١٤ / ١١٤** | تغطية شاملة لكافة سور المصحف الشريف بنسبة ١٠٠٪ |
-| **إجمالي الآيات المفهرسة** | **٦,٢٣٦** | العد الكوفي المعتمد برواية حفص عن عاصم |
-| **الصفحات الممسوحة والمفهرسة** | **٤٨ صفحة** | الصفحات من ٢ إلى ٤٩ من أصل الكتاب المطبوع |
-| **الأعمدة المستخرجة** | **٩٦ عموداً** | اتباع نظام القراءة العربي (العمود الأيمن أولاً ثم الأيسر) |
-| **إجمالي المواضيع والتبويبات** | **١,٢٩٢** | أبواب رئيسية، وأقسام، ومواضيع، ومواضيع فرعية |
-| **إجمالي الاستشهادات المفردة والجامعة** | **١٢,٦٩٦** | استشهادات فردية ونطاقات آيات |
-| **إجمالي نصوص الآيات المدمجة** | **١٨,٥٢١** | نصوص الآيات بالرسم العثماني الموثق (٥,٥٣٤ آية موسومة + ٧٠٢ غير مفهرسة) |
-| **نسبة المطابقة الشرعية** | **٩٩.٩٩١٪** | مطابقة كاملة عدا خطأ مطبعي واحد موثق في أصل الكتاب الورقي |
-| **الاختبارات البرمجية المؤتمتة** | **١٥٣ / ١٥٣ ناجحة** | اختبارات قاعدة البيانات، إحصائيات الآيات، التحقق الرباعي، تطابق Python/JS، واختبارات المتصفح الشاملة |
-
----
-
-## هيكل ملفات ومخرجات المشروع
-
-```
-QuranSubjectsIndex/
-├── index.html                   # البوابة الرئيسية والبحث التفاعلي (باللغة العربية)
-├── index_en.html                # البوابة الرئيسية والبحث التفاعلي (باللغة الإنجليزية)
-├── book.html                    # قارئ صفحات الكتاب المطابق للأصل الورقي (باللغة العربية)
-├── book_en.html                 # قارئ صفحات الكتاب المطابق للأصل الورقي (باللغة الإنجليزية)
-├── stats.html                   # لوحة إحصائيات ووسوم مواضيع الآيات التفاعلية (باللغة العربية)
-├── stats_en.html                # لوحة إحصائيات ووسوم مواضيع الآيات التفاعلية (باللغة الإنجليزية)
-├── report.html                  # تقرير التدقيق والمقارنة المرئي الشامل (باللغة العربية)
-├── report_en.html               # تقرير التدقيق والمقارنة المرئي الشامل (باللغة الإنجليزية)
-├── 404.html                     # صفحة توجيه تفاعلية للأخطاء
-├── favicon.svg                  # هوية وأيقونة الموقع الرقمية
-├── site.webmanifest             # ملف إعدادات تطبيق الويب (PWA)
-├── sitemap.xml                  # خريطة الموقع لمحركات البحث (SEO Sitemap)
-├── robots.txt                   # تعليمات عناكب البحث والأرشفة
-├── .nojekyll                    # منع معالجة Jekyll في GitHub Pages
-├── BOOK_27464_1.pdf             # ملف كتاب الفهرس الأصلي المصور كاملاً (15 MB)
-├── quran_topics_index.md        # الفهرس الموضوعي الكامل بصيغة Markdown
-├── PROJECT_PRESENTATION.md      # الوثيقة التنفيذية الشاملة للعرض التقديمي (Presentation)
-├── COMPARISON_REPORT.md         # التقرير الفني لنتائج التدقيق المقارن بين النماذج
-├── build_db.py                  # مشغل بناء قاعدة بيانات SQLite
-├── export_topics_with_ayahs.py  # مشغل توليد ملف JSON المدمج بنصوص الآيات
-├── export_ayah_statistics.py    # مشغل توليد ملف إحصائيات ووسوم الآيات (JSON)
-├── assets/                      # شيفرة JavaScript المشتركة بين الصفحات العربية والإنجليزية
-│   ├── quran-meta.js            # أسماء السور وعدد آياتها
-│   ├── topic-labels.js          # توحيد وتمييز تسميات وسوم المواضيع
-│   ├── ayah-popover.js          # نافذة عرض نص الآية ووسوم المواضيع المرتبطة بها
-│   ├── explorer.js              # مستكشف الموضوعات والبحث (index.html / index_en.html)
-│   ├── book.js                  # التنقل والبحث في صفحات الكتاب (book.html / book_en.html)
-│   └── stats.js                 # لوحة إحصائيات ووسوم الآيات (stats.html / stats_en.html)
-├── data/
-│   ├── quran_ayah_statistics.json   # ملف إحصائيات ووسوم مواضيع الآيات القرآنية (JSON)
-│   ├── quran_topics_with_ayahs.json # ملف البيانات المدمج بنصوص الآيات الكريمة كاملة (17.54 MB)
-│   ├── quran_topics.db          # قاعدة بيانات SQLite الشاملة (16.25 MB) مع FTS5
-│   ├── quran_topics.json        # قاعدة البيانات الذهبية المعتمدة وفق معايير مرقوم
-│   ├── quran_topics_book.json   # بيانات المواضيع موزعة حسب صفحات وأعمدة الكتاب الورقي
-│   └── quran_text_hafs.json     # نصوص آيات القرآن الكريم بالرسم العثماني (٦,٢٣٦ آية)
-└── src/
-    ├── db.py                    # دوال الاستعلام والبحث المتقدم في قاعدة البيانات
-    ├── quran_metadata.py        # بيانات سور وآيات القرآن الكريم المعتمدة
-    └── validator.py             # محرك التحقق والمطابقة الشرعية
-```
-
----
-
-## تشغيل المشروع والتحقق محلياً
-
-> الملفات الكبيرة (`data/quran_topics.db` و`data/quran_topics_with_ayahs.json` وملف PDF) محفوظة بنظام **Git LFS**:
-> - **عند الاستنساخ:** يجب تثبيت [git-lfs](https://git-lfs.com) قبل الاستنساخ، أو تنفيذ `git lfs pull` بعده.
-> - **النسخ المستنسخة سابقاً:** نفّذ `git lfs install` مرة واحدة في كل نسخة موجودة (ثم `git lfs pull`).
-
-```bash
-# إنشاء البيئة الافتراضية وتثبيت المتطلبات
-python -m venv .venv
-source .venv/bin/activate  # في ويندوز: .venv\Scripts\activate
-pip install -r requirements.txt
-
-# إعادة بناء قاعدة البيانات وملف الـ JSON المدمج بالآيات
-python build_db.py
-
-# تشغيل كافة الاختبارات المؤتمتة
-pytest tests/
-```
-
-### استخدام واجهة بايثون البرمجية (`src/db.py`):
+- **`books`**: سجل الكتب المفهرسة (`book_1`: `fahras_mawadi`، `book_2`: `mujam_mawadi`) مع بيانات المؤلفين والروابط وسياسة التحرير.
+- **`surahs`** (١١٤ سورة) و **`ayahs`** (٦,٢٣٦ آية بالرسم العثماني `text_rasmUthmani` + عمود البحث الموحّد `text_search`).
+- **`topics`** (٢,١٦٠ موضوعاً بعمود `book_id` و `source_topic_id`، مع الحفاظ على معرفات الكتاب الأول `1..1292` دون تغيير).
+- **`topic_references`** (١٣,٨٧٨) و **`reference_ayahs`** (٢٣,٢٨٠، مع وسم `is_erratum`) و **`topic_ayahs`** (٣٦,١٩٧ ارتباطاً بدون تكرار).
+- **`errata`** (٣١ استدراكاً مطبعياً موثّقاً) و **`extraction_fixes`** (١٢ تصحيحاً ضوئياً مراجَعاً بصرياً).
+- **فهارس FTS5:** `ayahs_fts` و `topics_fts` (ابحث بنص موحّد عبر `src.arabic.normalize_arabic`).
+- **العروض التحليلية:** `v_books_summary`, `v_topics_summary`, `v_topic_citations`, `v_topic_ayahs`, `v_ayah_topic_stats`, `v_ayah_topic_stats_by_book`, `v_ayah_topic_stats_combined`.
 
 ```python
-from src.db import search_topics, search_topic_ayahs, get_topic_ayah_texts
+from src.db import get_books, search_topics, get_topics_by_ayah, get_combined_coverage_summary
 
-# البحث في عناوين وتصنيفات المواضيع
-topics = search_topics("إبراهيم")
-print(f"عدد المواضيع المطابقة: {len(topics)}")
-
-# البحث في نصوص الآيات الكريمة وعناوين المواضيع
-results = search_topic_ayahs("الصلاة")
-print(f"عدد الآيات المطابقة: {len(results)}")
-
-# جلب كافة نصوص الآيات لموضوع معين
-ayahs = get_topic_ayah_texts(topic_id=1)
-for a in ayahs:
-    print(f"سورة {a['surah_name_ar']} آية {a['ayah_number']}: {a['text_rasmUthmani']}")
+print(get_books())
+print(search_topics("الصلاة", limit=20))            # يبحث في الكتابين معاً (55 موضوعاً)
+print(search_topics("الصلاة", book_id="book_2"))    # يبحث في المعجم فقط (26 موضوعاً)
+print(get_topics_by_ayah(2, 255))                   # مواضيع آية الكرسي في الكتابين
+print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 للمعجم، 43 للفهرس، 6 غير مفهرسة
 ```
 
 ---
 
-## الاعتماد العلمي والترخيص
+## ملفات البيانات والمخرجات
 
-* **الرواية المعتمدة:** رواية حفص عن عاصم وفق العد الكوفي (٦,٢٣٦ آية).
-* **المصدر المعتمد:** كتاب *فهرس مواضيع القرآن الكريم* (الصفحات من ٢ إلى ٤٩ من الكتاب المصور المرفق).
-* **الترخيص المفتوح:** البيانات منشورة للاستخدام والبحث العلمي الحر بموجب ترخيص [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-* **المستودع الرئيسي:** [mohamed-soubhi/QuranSubjectsIndex](https://github.com/mohamed-soubhi/QuranSubjectsIndex)
+| الملف | الوصف |
+| :--- | :--- |
+| [`data/quran_topics.db`](data/quran_topics.db) | قاعدة بيانات SQLite الموحدة للكتابين (Git LFS). |
+| [`data/quran_topics.json`](data/quran_topics.json) | بيانات الكتاب الأول (الفهرس) المعيارية وفق مرقوم. |
+| [`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json) | الكتاب الأول مدمجاً معه نصوص الآيات الكاملة بالرسم العثماني. |
+| [`data/quran_topics_book.json`](data/quran_topics_book.json) | الكتاب الأول مهيكلاً حسب الصفحات والأعمدة. |
+| [`data/quran_ayah_statistics.json`](data/quran_ayah_statistics.json) | إحصائيات ووسوم آيات الكتاب الأول المستقلة. |
+| [`data/mujam_curated.json`](data/mujam_curated.json) | بيانات الكتاب الثاني (المعجم) المدقّقة مع الاستدراكات والتصحيحات. |
+| [`data/mujam_ayah_statistics.json`](data/mujam_ayah_statistics.json) | إحصائيات ووسوم آيات الكتاب الثاني المستقلة. |
+| [`data/mujam_curated.md`](data/mujam_curated.md) | نسخة Markdown كاملة ومدقّقة للكتاب الثاني. |
+| [`data/combined_ayah_statistics.json`](data/combined_ayah_statistics.json) | بيانات الإحصائيات المدمجة وتقاطع التغطية بين الكتابين. |
+| [`data/quran_text_hafs.json`](data/quran_text_hafs.json) | النص القرآني الكامل برواية حفص عن عاصم (٦,٢٣٦ آية). |
+| [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | النسخة المصوّرة للكتاب الأول (١٥ MB). |
+| [`mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf`](mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf) | النسخة المصوّرة للكتاب الثاني (٦ MB). |
+| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf) | مصحف «معلم التجويد» الكامل (١٤٠ MB على GitHub LFS). |
+
+---
+
+## التشغيل والتحقق محلياً
+
+```bash
+# 1. تثبيت الاعتماديات وسحب ملفات LFS (مع استثناء المصحف الكامل 140MB اختيارياً)
+pip install -r requirements.txt
+git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf
+
+# 2. إعادة بناء قاعدة البيانات وجميع ملفات الإحصائيات
+python build_db.py
+
+# 3. تشغيل خادم محلي لتصفح الموقع
+python -m http.server 8000
+
+# 4. بناء نسخة النشر النظيفة (_site/) وتشغيل الاختبارات والمدققات
+python scripts/build_site.py
+pytest -q
+pre-commit run --all-files
+```
+
+---
+
+## الحقوق والأمانة العلمية والتواصل
+
+- **السياسة التحريرية:** يُحفظ النص المطبوع في كل كتاب بحرفيته دون تعديل صامت؛ وتُوثَّق تصحيحات القراءة الآلية في سجل شفاف (`extraction_fixes`)، كما تُوثَّق الأخطاء المطبعية المؤكدة في الأصل المطبوع بشارات استدراكية وحواشٍ علمية (`errata`).
+- **نسبة الحقوق والتواصل مع المؤلفين:**
+  - **الكتاب الأول (*فهرس مواضيع القرآن الكريم*):** المطبوع الملحق بالمصحف (`BOOK_27464_1.pdf`، ٤٨ صفحة).
+  - **الكتاب الثاني (*معجم مواضيع القرآن الكريم*):** إعداد **محمد فايز كامل** ومراجعة وتقديم **الدكتور علي أبو الخير** (ملحق بمصحف «معلم التجويد»).
+  - نُشر هذا العمل المفتوح لخدمة القرآن الكريم وباحثي علومه بعد تعذر الوصول إلى مؤلفي الكتابين؛ ونرحب ترحيباً حاراً بتواصل المؤلفين وأصحاب الحقوق والباحثين والقراء عبر [GitHub Issues](https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues).
+- **الترخيص:** الكود البرمجي مرخّص بموجب [MIT License](LICENSE)، والبيانات المهيكلة والتوثيق بموجب [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

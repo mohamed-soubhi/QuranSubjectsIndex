@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exports the book-structured JSON dataset and regenerates the book content of book.html / book_en.html.
+"""Exports the book-structured JSON dataset and regenerates the book content of fahras_book.html / fahras_book_en.html.
 
 Only the page sections inside <main id="bookPages"> and the page-picker options
 are generated. The rest of those pages (head, navigation, styles, scripts) is
@@ -393,12 +393,12 @@ def build_book_json_and_html():
     sections_ar, unmatched_ar = annotate_topic_headings(sections_ar)
     sections_en, unmatched_en = annotate_topic_headings(sections_en)
     if unmatched_ar:
-        print(f"Warning: {len(unmatched_ar)} unmatched citing topics in book.html: {unmatched_ar[:5]}")
+        print(f"Warning: {len(unmatched_ar)} unmatched citing topics in fahras_book.html: {unmatched_ar[:5]}")
     if unmatched_en:
-        print(f"Warning: {len(unmatched_en)} unmatched citing topics in book_en.html: {unmatched_en[:5]}")
+        print(f"Warning: {len(unmatched_en)} unmatched citing topics in fahras_book_en.html: {unmatched_en[:5]}")
 
-    splice_book_page("book.html", sections_ar, options_html_ar)
-    splice_book_page("book_en.html", sections_en, options_html_en)
+    splice_book_page("fahras_book.html", sections_ar, options_html_ar)
+    splice_book_page("fahras_book_en.html", sections_en, options_html_en)
 
 
 _HEADING_RE = re.compile(

@@ -246,15 +246,15 @@ def test_untagged_ayahs_absent_from_all_ranges_and_book_sources(stats_data):
     finally:
         conn.close()
 
-    # 3. book.html .a-ref spans
-    with open(os.path.join(ROOT, "book.html"), "r", encoding="utf-8") as f:
+    # 3. fahras_book.html .a-ref spans
+    with open(os.path.join(ROOT, "fahras_book.html"), "r", encoding="utf-8") as f:
         book_html = f.read()
     covered_book = set()
     for s_str, f_str, t_str in re.findall(
         r'class="a-ref" data-s="(\d+)" data-from="(\d+)" data-to="(\d+)"', book_html
     ):
         s, f_a, t_a = int(s_str), int(f_str), int(t_str)
-        assert f_a <= t_a, f"Inverted .a-ref range in book.html: {s}:{f_a}-{t_a}"
+        assert f_a <= t_a, f"Inverted .a-ref range in fahras_book.html: {s}:{f_a}-{t_a}"
         covered_book.update(f"{s}:{n}" for n in range(f_a, t_a + 1))
     assert untagged.isdisjoint(covered_book)
 

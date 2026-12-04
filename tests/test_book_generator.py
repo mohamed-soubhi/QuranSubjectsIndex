@@ -21,7 +21,7 @@ INPUTS = [
     "data/quran_text_hafs.json",
     "data/quran_topics.json",
 ]
-PAGES = ["book.html", "book_en.html"]
+PAGES = ["fahras_book.html", "fahras_book_en.html"]
 
 
 @pytest.fixture(scope="module")
@@ -57,7 +57,7 @@ def test_generator_reproduces_book_json(generated_dir):
 
 
 def test_every_book_page_has_an_anchor():
-    with open(os.path.join(ROOT, "book.html"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "fahras_book.html"), encoding="utf-8") as f:
         html = f.read()
     assert html.count("<section data-page=") == 0
     assert html.count('<section id="page-') == 48

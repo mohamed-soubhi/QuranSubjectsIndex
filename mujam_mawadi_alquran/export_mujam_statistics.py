@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates mujam_mawadi_alquran/mujam_ayah_statistics.json with per-Ayah topic tags
+"""Generates data/mujam_ayah_statistics.json with per-Ayah topic tags
 and standalone statistical summaries across all 6,236 canonical Ayahs for Book 2
 (معجم مواضيع القرآن الكريم).
 
@@ -16,9 +16,9 @@ from typing import Any, Dict, List, Tuple
 from src.quran_metadata import SURAHS
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MUJAM_JSON_PATH = os.path.join(ROOT_DIR, "mujam_mawadi_alquran", "mujam_curated.json")
+MUJAM_JSON_PATH = os.path.join(ROOT_DIR, "data", "mujam_curated.json")
 QURAN_TEXT_PATH = os.path.join(ROOT_DIR, "data", "quran_text_hafs.json")
-OUTPUT_JSON_PATH = os.path.join(ROOT_DIR, "mujam_mawadi_alquran", "mujam_ayah_statistics.json")
+OUTPUT_JSON_PATH = os.path.join(ROOT_DIR, "data", "mujam_ayah_statistics.json")
 
 _LEADING_NUM_RE = re.compile(r"^[\s\-–—]+")
 _ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩"

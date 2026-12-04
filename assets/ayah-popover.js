@@ -122,7 +122,7 @@ function buildTagChipsHtml(topics, currentTid, maxVisible, compact) {
   if (!Array.isArray(topics) || topics.length === 0) return '';
   const hasLabelsApi = typeof TopicLabels !== 'undefined';
   const isEn = Boolean(POPOVER_TEXT.isEnglish);
-  const bookPage = POPOVER_TEXT.bookPage || (isEn ? 'book_en.html' : 'book.html');
+  const bookPage = POPOVER_TEXT.bookPage || (isEn ? 'fahras_book_en.html' : 'fahras_book.html');
   const useInPlace = typeof POPOVER_TEXT.onTagClick === 'function';
 
   const chips = topics.map((topic, idx) => {
@@ -141,10 +141,13 @@ function buildTagChipsHtml(topics, currentTid, maxVisible, compact) {
       ? POPOVER_TEXT.topicHref(topic)
       : `${bookPage}?page=${page}&tid=${topic.id}#page-${page}`;
 
+    const bookFlag = topic.book_id && POPOVER_TEXT.bookBadges && POPOVER_TEXT.bookBadges[topic.book_id]
+      ? `<span class="popover-book-flag popover-book-${topic.book_id}">${escapePopoverHtml(POPOVER_TEXT.bookBadges[topic.book_id])}</span> `
+      : '';
     if (useInPlace) {
-      return `<button type="button" class="popover-tag-chip${currentClass}${compactClass}${hiddenClass}" data-tag-tid="${topic.id}" data-tag-page="${page}" title="${escapePopoverHtml(tip)}">${escapePopoverHtml(text)}</button>`;
+      return `<button type="button" class="popover-tag-chip${currentClass}${compactClass}${hiddenClass}" data-tag-tid="${topic.id}" data-tag-page="${page}" title="${escapePopoverHtml(tip)}">${bookFlag}${escapePopoverHtml(text)}</button>`;
     }
-    return `<a href="${href}" class="popover-tag-chip${currentClass}${compactClass}${hiddenClass}" data-tag-tid="${topic.id}" data-tag-page="${page}" title="${escapePopoverHtml(tip)}">${escapePopoverHtml(text)}</a>`;
+    return `<a href="${href}" class="popover-tag-chip${currentClass}${compactClass}${hiddenClass}" data-tag-tid="${topic.id}" data-tag-page="${page}" title="${escapePopoverHtml(tip)}">${bookFlag}${escapePopoverHtml(text)}</a>`;
   });
 
   const overflow = topics.length - maxVisible;

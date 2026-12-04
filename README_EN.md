@@ -1,20 +1,50 @@
-# QuranSubjectsIndex (فهرس مواضيع القرآن الكريم)
+# QuranSubjectsIndex (فهارس مواضيع القرآن الكريم)
 
 [![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases)
+[![Combined Coverage](https://img.shields.io/badge/Combined_Coverage-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
 [![Itqan Community](https://img.shields.io/badge/Itqan-Community_Page-0f5c4c.svg)](https://community.itqan.dev/d/1040)
-[![Coverage](https://img.shields.io/badge/Surahs-114%2F114-blue.svg)](#deliverables--dataset-structure)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Surahs](https://img.shields.io/badge/Surahs-114%2F114-blue.svg)](#book-comparison--combined-coverage)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-lightgrey.svg)](LICENSE)
+[![Data License: CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Extraction, structured formatting, multi-model comparative audit, and canonical verification of the comprehensive Quranic Subject Index (*فهرس مواضيع القرآن الكريم*), transforming the printed index into an interactive browser experience and open database (JSON & SQLite) covering 114 Surahs and 6,236 Ayahs.
+An open-source scholarly digitization, multi-model verification, and unified database project uniting **two printed Quranic thematic index books** in a single searchable web portal and relational multi-book database (**JSON** & **SQLite**), strictly adhering to **Hafs 'an 'Asim** (Kufi count: **114 Surahs / 6,236 Ayahs**) and **Marqoom** Quranic data standards:
 
-> 💬 **Project Discussion & Community Page on Itqan:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
+1. **📘 Book 1 — *Fahras Mawadi Al-Quran* ([`fahras_book_en.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html)):** Printed Mushaf thematic appendix (48 pages, `BOOK_27464_1.pdf`) — **1,292 topics**, **18,521 Ayah links**, **5,534 unique Ayahs covered (88.74%)**.
+2. **📗 Book 2 — *Mujam Mawadi Al-Quran* ([`mujam_book.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html), Arabic only for now):** Prepared by **Muhammad Fayiz Kamil** and reviewed by **Dr. Ali Abu Al-Khayr** (32 pages appended to *Mu'allim Al-Tajwid* Mushaf) — **868 topics**, **17,676 Ayah links**, **6,187 unique Ayahs covered (99.21%)**, with visually audited documentation of **30 printed-book errata** and **12 OCR/parser fixes**.
+3. **🔗 Combined Coverage ([`combined_stats.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html), Arabic only for now):** **6,230 of 6,236 Ayahs covered (99.90%)** across **36,197 deduplicated topic–Ayah mappings** and **110 / 114 Surahs at 100% coverage** — leaving only **6 Ayahs** untagged in both books (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
-[🌐 Arabic README (النسخة العربية الرئيسية)](README.md) • [💬 Itqan Community Page](https://community.itqan.dev/d/1040) • [Arabic Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English Portal](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Book-View Reader (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book.html) • [Book-View Reader (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/book_en.html) • [Statistics Dashboard (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [Statistics Dashboard (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html) • [Audit Report (AR)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html) • [Audit Report (EN)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html)
+> 💬 **Project Discussion on Itqan Community:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
+
+### Live Portal Links (GitHub Pages)
+- **Unified Multi-Book Explorer:** [Arabic (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Arabic README (`README.md`)](README.md)
+- **Book 1 (*Fahras*):** [Book Reader AR (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [Book Reader EN (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [Statistics AR (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [Statistics EN (`stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats_en.html) • [Audit Report EN (`report_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report_en.html)
+- **Book 2 (*Mujam* — Arabic only for now; English UI in Phase 2b):** [Book Reader (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [Standalone Statistics (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [Errata Report (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [Comparison Audit (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
+- **Combined Analytics (Arabic only for now):** [Combined Statistics (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
 
 ---
 
-## Visual Preview (v2.0.0)
+## Book Comparison & Combined Coverage
+
+| Metric | 📘 Book 1 (*Fahras*) | 📗 Book 2 (*Mujam*) | 🔗 Combined (Both Books) |
+| :--- | :---: | :---: | :---: |
+| **Digital Reader** | [`fahras_book_en.html`](fahras_book_en.html) / [`fahras_book.html`](fahras_book.html) | [`mujam_book.html`](mujam_book.html) *(AR)* | Multi-Book Explorer [`index_en.html`](index_en.html) |
+| **Standalone Statistics** | [`stats_en.html`](stats_en.html) / [`stats.html`](stats.html) | [`mujam_stats.html`](mujam_stats.html) *(AR)* | [`combined_stats.html`](combined_stats.html) *(AR)* |
+| **Author / Supervisor** | Printed Mushaf appendix (48 pp.) | Muhammad Fayiz Kamil / Dr. Ali Abu Al-Khayr (32 pp.) | 2 Curated Sources |
+| **Topic Nodes (Citing)** | **1,292** (1,126 citing) | **868** (744 citing) | **2,160** (1,870 citing) |
+| **Major Chapters** | 15 | 14 | 29 |
+| **Deduplicated Ayah Links** | **18,521** | **17,676** | **36,197** |
+| **Unique Ayahs (`/ 6,236`)** | **5,534** (88.74%) | **6,187** (99.21%) | **6,230** (**99.90%**) |
+| **Untagged Ayahs** | 702 | 49 | **6** |
+| **100% Covered Surahs (`/ 114`)** | 52 | 106 | **110** |
+| **Most-Tagged Ayah** | Al-Baqarah `2:177` (23 tags) | Al-Baqarah `2:177` (17 tags) | Al-Baqarah `2:177` (**40 tags**) |
+| **Documented Printed Errata** | 1 (`77:78`) | 30 topics (39 citations) | **31** |
+| **Audited OCR/Parser Fixes** | — | **12 topics** | **12** |
+
+- **Cross-Book Overlap (`6,236` Ayahs):** `5,491` in both books • `696` exclusive to Book 2 (*Mujam*) • `43` exclusive to Book 1 (*Fahras*) • `6` untagged in both (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
+
+---
+
+## Visual Preview
 
 ### 1. Interactive Portal & Regex Topic Explorer (`index.html`)
 ![Interactive Portal & Regex Topic Explorer](screenshots/01_home_page.png)
@@ -22,106 +52,80 @@ Extraction, structured formatting, multi-model comparative audit, and canonical 
 ### 2. Comprehensive Statistics Dashboard & Tag Distributions (`stats.html`)
 ![Comprehensive Statistics Dashboard](screenshots/02_stats_overview.png)
 
-### 3. Highest-Tagged Ayahs & Untagged Ayahs Explorer (`stats.html`)
-![Highest-Tagged Ayahs Explorer](screenshots/03_stats_top_ayahs.png)
-
-### 4. Printed Book Replica with Hover Ayah Text & Topic Tags (`book.html`)
+### 3. Printed Book Replica with Hover Ayah Text & Topic Tags (`fahras_book.html`)
 ![Printed Book Replica with Hover Topic Tags](screenshots/04_book_first_page_with_tags.png)
 
 ---
 
-## Key Features & Highlights (v2.0.0)
+## Unified Multi-Book SQLite Database (`data/quran_topics.db`)
 
-- **Ayah-Level Topic Tags & Statistical Engine (`data/quran_ayah_statistics.json`, `export_ayah_statistics.py`):**
-  - Maps all **5,534** indexed Ayahs (**88.74%** of all 6,236 canonical Ayahs; **52 / 114 Surahs** at 100% coverage) to their disambiguated topic tags across **18,521** mappings and **1,126** citing topics.
-  - Ranks the highest-tagged Ayahs (led by **Al-Baqarah 2:177** with **23 topic tags** across 9 Major Topics, and **Al-Ma'idah 5:48** with **19 tags** spanning **11 Major Topics**), computes continuous tag-count distributions, and summarizes all 114 Surahs.
-  - Documents and exposes all **702 untagged Ayahs (11.26%)** in `untagged_ayahs` and `stats_en.html?tags=0`, cross-verified with zero overlap against all 4 data sources ([Untagged Ayahs Verification Report](docs/UNTAGGED_AYAHS_VERIFICATION_REPORT.md)) as an open starting point for community contributions toward 100% coverage.
-  - Exposes the deduplicating SQLite view `v_ayah_topic_stats` and Python helpers `get_top_tagged_ayahs()`, `get_ayah_tag_summary()`, and `get_untagged_ayahs()` in `src/db.py`.
-- **Interactive Ayah Statistics Dashboard (`stats.html` / `stats_en.html`):**
-  - Bilingual (Arabic RTL & English LTR) dashboard featuring KPI cards, an interactive tag-count distribution bar chart, Major Topic density bars, a searchable/sortable Ayah tag explorer with direct Book Replica links, and a sortable 114-Surah coverage table.
-- **Hover Topic Tags in Book View & Explorer (`assets/ayah-popover.js`, `assets/topic-labels.js`):**
-  - Hovering, clicking, or keyboard-activating any Ayah citation in `book.html` / `book_en.html` or `index.html` / `index_en.html` displays the Ayah's RasmUthmani text together with clickable topic tag chips, highlights the current topic (`data-tid`), and navigates in-place across Book View pages without reloading.
-- **Complete Ayah Text Integration (`quran_topics_with_ayahs.json`):** 17.54 MB JSON dataset with the full canonical Quranic text (Rasm Uthmani, Hafs 'an 'Asim) embedded into every topic and citation. <!-- terminology: ignore (public prose) -->
-- **Relational SQLite Database (`data/quran_topics.db`):** 16.25 MB database featuring:
-  - `topic_ayahs` table (18,521 topic-to-ayah mappings).
-  - `ayahs_fts` and `topics_fts` full-text indexes (FTS5, trigram tokenizer) over diacritic-free normalized text, for instant substring search in Ayah texts and topic titles. Normalize the query with `src.arabic.normalize_arabic` first, e.g. `SELECT rowid FROM ayahs_fts WHERE ayahs_fts MATCH '"الصلاه"'` (requires SQLite 3.34+).
-  - Relational views (`v_topic_ayahs`, `v_topics_summary`, `v_topic_citations`) and strict foreign keys.
-- **Regular Expression (Regex) Search Engine:**
-  - Dedicated `.* Regex` mode toggle button.
-  - Automatic detection of `/pattern/` syntax.
-  - Interactive clickable example chips (e.g. `^(Faith|Prayer)`, `(Abraham|Moses)`).
-  - Graceful syntax error handling during typing.
-- **Direct Interactive Synchronization with Book Replica:**
-  - Every topic title and page badge links directly to `book.html` at the exact page (`?page=X&q=topic#page-X`).
-  - Auto-scrolls smoothly with fixed navigation offset protection.
-  - Glowing orange highlight ring on the target page.
-  - Automatic in-book keyword filtering and text highlighting.
-- **Instant Offline Ayah Popovers (0ms Latency):** Hover or click any Ayah citation in both the subject explorer and the book replica to view authentic Uthmani text. <!-- terminology: ignore (public prose) -->
-- **100% Surah Coverage & 99.991% Canonical Validity:** Verified against the standard Kufic Hafs 'an 'Asim count (6,236 Ayahs).
-- **Physical Misprints Documented:** Identified printing errors in the physical source book (e.g. PDF Page 25 / Printed Page 24 Surah 77:78 misprint under topic "أهواله").
-- **Root Configuration & SEO Optimization:** Full `sitemap.xml`, `robots.txt`, `.nojekyll`, `404.html`, `favicon.svg`, `site.webmanifest`, Open Graph, Twitter Cards, Geo-SEO, and Schema.org `Dataset` indexing for Google Dataset Search.
-- **153 Automated Tests:** Complete test suite passing with `pytest` (database, Ayah statistics, 4-source untagged verification, Python/JS label parity, book generator, and Playwright browser smoke tests).
+[`data/quran_topics.db`](data/quran_topics.db) stores both books in a single relational schema with foreign keys and **FTS5 (trigram)** search indexes:
+
+- **`books`**: catalog table (`book_1`: `fahras_mawadi`, `book_2`: `mujam_mawadi`) with authors, page counts, and file paths.
+- **`surahs`** (114) & **`ayahs`** (6,236 canonical `text_rasmUthmani` + normalized `text_search`).
+- **`topics`** (2,160 rows with `book_id` & `source_topic_id`; Book 1 preserves IDs `1..1292`).
+- **`topic_references`** (13,878), **`reference_ayahs`** (23,280 with `is_erratum`), **`topic_ayahs`** (36,197 deduplicated links).
+- **`errata`** (31 confirmed printed-book misprints/duplicates) & **`extraction_fixes`** (12 audited OCR/parser fixes).
+- **FTS5 virtual tables:** `ayahs_fts` and `topics_fts` (normalize queries via `src.arabic.normalize_arabic`).
+- **Analytical views:** `v_books_summary`, `v_topics_summary`, `v_topic_citations`, `v_topic_ayahs`, `v_ayah_topic_stats`, `v_ayah_topic_stats_by_book`, `v_ayah_topic_stats_combined`.
+
+```python
+from src.db import get_books, search_topics, get_topics_by_ayah, get_combined_coverage_summary
+
+print(get_books())
+print(search_topics("الصلاة", limit=20))            # Both books (55 matches)
+print(search_topics("الصلاة", book_id="book_2"))    # Book 2 only (26 matches)
+print(get_topics_by_ayah(2, 255))                   # Al-Kursi (2:255) across both books
+print(get_combined_coverage_summary()["overlap"])   # 5491 both, 696 book_2, 43 book_1, 6 neither
+```
 
 ---
 
-## Deliverables & Dataset Structure
+## Deliverables & Datasets
 
 | File | Description |
 | :--- | :--- |
-| **[`BOOK_27464_1.pdf`](BOOK_27464_1.pdf)** | Original scanned physical book source document (15 MB). |
-| **[`index.html`](index.html)** / **[`index_en.html`](index_en.html)** | Interactive web portal (Arabic & English) with regex search, filters, and stat cards. |
-| **[`book.html`](book.html)** / **[`book_en.html`](book_en.html)** | Interactive reader (Arabic & English) with on-demand Ayah popovers, topic tag chips, and in-place page/topic jumps. |
-| **[`stats.html`](stats.html)** / **[`stats_en.html`](stats_en.html)** | Interactive Ayah Topic Statistics Dashboard (Arabic & English) with rankings, distributions, and 114-Surah coverage table. |
-| **[`assets/`](assets)** | JavaScript shared by the Arabic and English pages (`explorer.js`, `book.js`, `stats.js`, `ayah-popover.js`, `topic-labels.js`, `quran-meta.js`); each page keeps only its language strings inline. |
-| **[`report.html`](report.html)** / **[`report_en.html`](report_en.html)** | Multi-model extraction and comparative audit report (Arabic & English). |
-| **[`data/quran_ayah_statistics.json`](data/quran_ayah_statistics.json)** | Normalized Ayah-level topic tags and statistical summaries across all 6,236 Ayahs (~622 KB). |
-| **[`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json)** | Complete JSON dataset with authentic embedded Ayah texts (17.54 MB). |
-| **[`data/quran_topics.db`](data/quran_topics.db)** | Complete SQLite database with FTS5 search, relational foreign keys, views, and 18,521 topic-ayah records (16.25 MB). |
-| **[`data/quran_topics.json`](data/quran_topics.json)** | Golden structured JSON dataset conforming to Marqoom data standards. |
-| **[`data/quran_topics_book.json`](data/quran_topics_book.json)** | Book-layout structured JSON (page by page, column by column). |
-| **[`data/quran_text_hafs.json`](data/quran_text_hafs.json)** | Complete canonical Quran text (6,236 Ayahs) used for popovers and joins. |
-| **[`quran_topics_index.md`](quran_topics_index.md)** | Full Markdown thematic index preserving visual hierarchy and numeric citations. |
-| **[`docs/UNTAGGED_AYAHS_VERIFICATION_REPORT.md`](docs/UNTAGGED_AYAHS_VERIFICATION_REPORT.md)** | 4-source cross-verification report confirming all 702 untagged Ayahs are absent from every single citation and range. |
-| **[`PROJECT_PRESENTATION.md`](PROJECT_PRESENTATION.md)** | Comprehensive project presentation document and slide deck outline. |
+| [`data/quran_topics.db`](data/quran_topics.db) | Unified multi-book SQLite database (Git LFS). |
+| [`data/quran_topics.json`](data/quran_topics.json) | Book 1 (*Fahras*) Marqoom-compliant JSON dataset. |
+| [`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json) | Book 1 JSON with full canonical RasmUthmani Ayah texts embedded. |
+| [`data/quran_topics_book.json`](data/quran_topics_book.json) | Book 1 page-by-page, column-by-column layout JSON. |
+| [`data/quran_ayah_statistics.json`](data/quran_ayah_statistics.json) | Standalone Book 1 Ayah-level topic statistics JSON. |
+| [`data/mujam_curated.json`](data/mujam_curated.json) | Curated Book 2 (*Mujam*) JSON with errata and extraction fixes. |
+| [`data/mujam_ayah_statistics.json`](data/mujam_ayah_statistics.json) | Standalone Book 2 Ayah-level topic statistics JSON. |
+| [`data/mujam_curated.md`](data/mujam_curated.md) | Complete curated Markdown edition of Book 2. |
+| [`data/combined_ayah_statistics.json`](data/combined_ayah_statistics.json) | Combined Book 1 + Book 2 statistics & overlap JSON. |
+| [`data/quran_text_hafs.json`](data/quran_text_hafs.json) | Canonical Hafs 'an 'Asim Quranic text (6,236 Ayahs). |
+| [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | Book 1 original scanned PDF (15 MB). |
+| [`mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf`](mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf) | Book 2 scanned PDF (6 MB). |
+| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf) | Complete *Mu'allim Al-Tajwid* Mushaf scan (140 MB on GitHub LFS). |
 
 ---
 
-## Setup & Local Usage
-
-> The large files (`data/quran_topics.db`, `data/quran_topics_with_ayahs.json` and the PDF) are stored with **Git LFS**:
-> - **New clones:** anyone who clones the repo needs [git-lfs](https://git-lfs.com) installed, or should run `git lfs pull` afterwards.
-> - **Existing clones:** run `git lfs install` once in every existing clone (then `git lfs pull`).
+## Setup & Local Verification
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
-```
+git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf
 
-### Build or Query SQLite Database:
+# Rebuild multi-book SQLite DB + all statistics JSONs
+python build_db.py
 
-```bash
-# Build database and synchronize JSON with embedded Ayahs
-python3 build_db.py
+# Serve locally
+python -m http.server 8000
 
-# Query using Python API (src/db.py)
-python3 -c "
-from src.db import search_topics, search_topic_ayahs
-print('Topics matching Ibrahim:', len(search_topics('إبراهيم')))
-print('Ayahs matching Prayer:', len(search_topic_ayahs('الصلاة')))
-"
-```
-
-### Running Automated Tests:
-
-```bash
-pytest tests/
+# Build deployable _site/ and run full verification
+python scripts/build_site.py
+pytest -q
+pre-commit run --all-files
 ```
 
 ---
 
-## License & Citation
+## Credits, Editorial Policy & Contact
 
-- **Canonical Riwayah:** Hafs 'an 'Asim according to the standard Kufic count (6,236 Ayahs).
-- **Source:** *فهرس مواضيع القرآن الكريم* (Pages 2 to 49 of `BOOK_27464_1.pdf`).
-- **License:** Open Data under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Editorial Integrity:** Printed book text is preserved verbatim; visually verified OCR/parser fixes are logged transparently (`extraction_fixes`), and confirmed printed-book misprints & duplicates are preserved with scholarly errata annotations (`errata`).
+- **Source Attribution & Contact:**
+  - **Book 1 (*Fahras Mawadi Al-Quran*):** Printed Mushaf thematic appendix (`BOOK_27464_1.pdf`, 48 pages).
+  - **Book 2 (*Mujam Mawadi Al-Quran*):** Prepared by **Muhammad Fayiz Kamil**, reviewed and introduced by **Dr. Ali Abu Al-Khayr** (appended to *Mu'allim Al-Tajwid* Mushaf).
+  - These open digital editions were published for Quranic study after the original authors could not be reached. Authors, rights holders, scholars, and readers are warmly invited to get in touch or submit corrections via [GitHub Issues](https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues).
+- **Licensing:** Code & tooling are under the [MIT License](LICENSE); curated datasets & documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

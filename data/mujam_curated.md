@@ -1041,7 +1041,7 @@
 
 ## ملحق أ: سجل الاستدراكات والأخطاء المطبعية المؤكدة في الأصل (30 موضوعاً)
 
-للتفاصيل المصوّرة الكاملة راجع [ERRATA_REPORT.md](ERRATA_REPORT.md) أو [ERRATA_REPORT.html](ERRATA_REPORT.html).
+للتفاصيل المصوّرة الكاملة راجع [ERRATA_REPORT.md](../mujam_mawadi_alquran/ERRATA_REPORT.md) أو [تقرير الاستدراكات HTML](../reports/mujam_errata.html).
 
 | # | الصفحة | المعرّف | الموضوع | المطبوع حرفياً | المقصود المرجّح |
 | :---: | :---: | :---: | :--- | :--- | :--- |

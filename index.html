@@ -862,6 +862,118 @@
     .topic-level-section { background: #fef3c7; color: #92400e; }
     .topic-level-subtopic { background: #ccfbf1; color: #0f766e; }
 
+    /* Multi-book badges, book filter bar, and two-book showcase */
+    .book-flag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.18rem 0.62rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+    .book-flag-b1 { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .book-flag-b2 { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .topic-card-b2 { border-right: 4px solid #16a34a; }
+    .popover-book-flag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0 5px;
+      border-radius: 9999px;
+      margin-left: 3px;
+    }
+    .popover-book-book_1 { background: #ccfbf1; color: #0f766e; }
+    .popover-book-book_2 { background: #dcfce7; color: #166534; }
+    .book-filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .book-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 0.36rem 0.9rem;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .book-filter-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .book-filter-btn.active { background: #0f5c4c; color: #ffffff; border-color: #0f5c4c; }
+    .book-count-num { font-size: 0.78rem; opacity: 0.86; }
+    .two-books-section { margin: -1.6rem auto 2rem; position: relative; z-index: 5; }
+    .combined-headline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f5c4c 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 22px rgba(15, 92, 76, 0.2);
+      text-decoration: none;
+    }
+    .combined-headline-bar:hover { filter: brightness(1.04); }
+    .combined-headline-main { font-size: 1.08rem; font-weight: 800; }
+    .combined-headline-cta {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 9999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      max-width: 100%;
+    }
+    .two-books-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .book-showcase-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .book-showcase-card.b1 { border-top: 4px solid #0d9488; }
+    .book-showcase-card.b2 { border-top: 4px solid #16a34a; }
+    .book-showcase-title { font-family: 'Amiri', serif; font-size: 1.45rem; font-weight: 700; color: #0f172a; line-height: 1.3; }
+    .book-showcase-author { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
+    .book-showcase-metrics { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; }
+    .book-metric-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 0.16rem 0.65rem; color: #334155; }
+    .book-showcase-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.25rem; }
+    .book-action-primary {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: #0f5c4c; color: #ffffff; border-radius: 8px; padding: 0.45rem 0.95rem;
+      font-size: 0.86rem; font-weight: 700; text-decoration: none;
+    }
+    .book-action-primary:hover { background: #0d9488; }
+    .book-showcase-card.b2 .book-action-primary { background: #15803d; }
+    .book-showcase-card.b2 .book-action-primary:hover { background: #16a34a; }
+    .book-action-secondary {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 0.45rem 0.9rem; font-size: 0.86rem; font-weight: 700; text-decoration: none;
+    }
+    .book-action-secondary:hover { background: #e2e8f0; }
+    @media (max-width: 820px) {
+      .two-books-grid { grid-template-columns: 1fr; }
+    }
+
     .references-container {
       display: flex;
       flex-wrap: wrap;
@@ -1423,11 +1535,12 @@
 
       <!-- Center Links (Clean & Single-Line) -->
       <nav class="nav-center-menu" id="navCenterMenu" aria-label="أقسام الموقع">
-        <a href="#interactive-explorer" class="nav-link">المستعرض التفاعلي</a>
+        <a href="#interactive-explorer" class="nav-link">المستعرض</a>
+        <a href="fahras_book.html" class="nav-link">الفهرس</a>
+        <a href="mujam_book.html" class="nav-link">المعجم</a>
         <a href="stats.html" class="nav-link">الإحصائيات</a>
-        <a href="book.html" class="nav-link">نسخة الكتاب</a>
-        <a href="#data-docs-section" class="nav-link">البيانات والتوثيق</a>
-        <a href="#about-section" class="nav-link">حول المشروع</a>
+        <a href="combined_stats.html" class="nav-link">المدمجة</a>
+        <a href="#data-docs-section" class="nav-link">البيانات</a>
       </nav>
 
       <!-- Far Left Utility: Mobile Toggle + Subtle Language Switcher Pill -->
@@ -1446,51 +1559,64 @@
   <!-- 2. De-Cluttered Hero Banner -->
   <section class="hero">
     <div class="container">
-      <h1 class="hero-title">فهرس مواضيع القرآن الكريم</h1>
+      <h1 class="hero-title">فهارس مواضيع القرآن الكريم</h1>
       <p class="hero-subtitle">
-        القاعدة المعيارية الرقمية الشاملة لتبويب القرآن الكريم موضوعياً عبر سور وآيات المصحف الشريف
+        القاعدة المعيارية الرقمية الموحدة لكتابين في التبويب الموضوعي للقرآن الكريم: «فهرس مواضيع القرآن» و«معجم مواضيع القرآن»
       </p>
       
       <!-- Single Compact Metadata Line -->
       <div class="hero-metadata">
-        v2.0.0 &bull; برواية حفص عن عاصم &bull; ٦٢٣٦ آية
+        كتابان مدقّقان &bull; برواية حفص عن عاصم &bull; ٦,٢٣٠ / ٦,٢٣٦ آية مغطاة (٩٩.٩٠٪) &bull; ٢,١٦٠ موضوعاً
       </div>
 
-      <!-- Focused Hero Action Row (Max 2 Buttons) -->
+      <!-- Focused Hero Action Row -->
       <div class="hero-actions">
         <a href="#interactive-explorer" class="hero-cta-orange" id="heroCtaExplorer">
-          🔍 استكشف الفهرس التفاعلي
+          🔍 ابحث في الكتابين معاً
         </a>
-        <a href="book.html" class="btn-hero-subtle">
-          📖 النسخة المطابقة للكتاب الورقي
+        <a href="combined_stats.html" class="btn-hero-subtle">
+          🔗 الإحصائيات المدمجة (٩٩.٩٠٪)
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 4. KPI Strip: 4-Card Row -->
-  <section class="container stats-section" id="stats-section">
-    <div class="stats-grid">
-      <a href="stats.html#surah-table-section" class="stat-card" title="انقر لعرض إحصائيات جميع السور الـ ١١٤">
-        <div class="value">١١٤ / ١١٤</div>
-        <div class="label">تغطية سور القرآن</div>
-        <div class="desc">١٠٠٪ من سور القرآن الكريم ←</div>
-      </a>
-      <a href="stats.html" class="stat-card" title="انقر لعرض لوحة الإحصائيات الشاملة">
-        <div class="value">١,٢٩٢</div>
-        <div class="label">إجمالي التبويبات والمواضيع</div>
-        <div class="desc">٥,٥٣٤ آية موسومة (٨٨.٧٤٪) ←</div>
-      </a>
-      <a href="stats.html#ayah-explorer-section" class="stat-card" title="انقر لاستعراض أكثر الآيات ارتباطاً بالمواضيع">
-        <div class="value">١٨,٥٢١</div>
-        <div class="label">وسوم وارتباطات الآيات</div>
-        <div class="desc">أعلاها البقرة ٢:١٧٧ (٢٣ وسماً) ←</div>
-      </a>
-      <a href="report.html" class="stat-card" title="انقر لعرض تقرير التدقيق المقارن">
-        <div class="value">٩٩.٩٩١٪</div>
-        <div class="label">الدقة والمطابقة الشرعية</div>
-        <div class="desc">مطابقة للعد الكوفي المعتمد ←</div>
-      </a>
+  <!-- Two Books Showcase + Combined Headline -->
+  <section class="container two-books-section" id="stats-section" aria-label="الكتابان المفهرسان والتغطية المدمجة">
+    <a href="combined_stats.html" class="combined-headline-bar">
+      <span class="combined-headline-main">🔗 تغطية مدمجة: <strong>٦,٢٣٠ من ٦,٢٣٦ آية</strong> مفهرسة عبر الكتابين (٩٩.٩٠٪ &bull; ٣٦,١٩٧ ارتباطاً موضوعياً)</span>
+      <span class="combined-headline-cta">استعرض الإحصائيات المدمجة ←</span>
+    </a>
+    <div class="two-books-grid">
+      <article class="book-showcase-card b1">
+        <div class="book-showcase-title">📘 الكتاب الأول: فهرس مواضيع القرآن الكريم</div>
+        <div class="book-showcase-author">ملحق المصحف المفهرس موضوعياً (٤٨ صفحة مطبوعة &bull; <code>BOOK_27464_1.pdf</code>)</div>
+        <div class="book-showcase-metrics">
+          <span class="book-metric-pill">١,٢٩٢ موضوعاً</span>
+          <span class="book-metric-pill">١٨,٥٢١ ارتباطاً</span>
+          <span class="book-metric-pill">٥,٥٣٤ آية (٨٨.٧٤٪)</span>
+        </div>
+        <div class="book-showcase-actions">
+          <a href="fahras_book.html" class="book-action-primary">📖 اقرأ الكتاب</a>
+          <a href="stats.html" class="book-action-secondary">📊 الإحصائيات</a>
+          <a href="report.html" class="book-action-secondary">✓ التدقيق</a>
+        </div>
+      </article>
+
+      <article class="book-showcase-card b2">
+        <div class="book-showcase-title">📗 الكتاب الثاني: معجم مواضيع القرآن الكريم</div>
+        <div class="book-showcase-author">إعداد: <strong>محمد فايز كامل</strong> &bull; مراجعة وتقديم: <strong>د. علي أبو الخير</strong> (٣٢ صفحة)</div>
+        <div class="book-showcase-metrics">
+          <span class="book-metric-pill">٨٦٨ موضوعاً</span>
+          <span class="book-metric-pill">١٧,٦٧٦ ارتباطاً</span>
+          <span class="book-metric-pill">٦,١٨٧ آية (٩٩.٢١٪)</span>
+        </div>
+        <div class="book-showcase-actions">
+          <a href="mujam_book.html" class="book-action-primary">📖 اقرأ الكتاب</a>
+          <a href="mujam_stats.html" class="book-action-secondary">📊 الإحصائيات</a>
+          <a href="reports/mujam_errata.html" class="book-action-secondary">⚠ الاستدراكات (٣٠)</a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1540,6 +1666,14 @@
         <button type="button" class="regex-chip" data-regex="^توحيد.*الله">^توحيد.*الله</button>
       </div>
 
+      <!-- Book Filter Chips -->
+      <div class="book-filters-bar" role="group" aria-label="تصفية حسب الكتاب">
+        <span style="font-weight: 700; font-size: 0.9rem;">الكتاب:</span>
+        <button type="button" class="book-filter-btn active" data-book="all">الكل <span class="book-count-num" id="bookCountAll"></span></button>
+        <button type="button" class="book-filter-btn" data-book="book_1">📘 الفهرس <span class="book-count-num" id="bookCountB1"></span></button>
+        <button type="button" class="book-filter-btn" data-book="book_2">📗 المعجم <span class="book-count-num" id="bookCountB2"></span></button>
+      </div>
+
       <!-- Level Filters -->
       <div class="filters-bar">
         <span style="font-weight: 700; font-size: 0.9rem;">تصفية حسب المستوى:</span>
@@ -1577,14 +1711,19 @@
           <span>📁 ملفات البيانات والتوثيق:</span>
         </div>
         <div class="data-docs-links">
-          <a href="stats.html" class="doc-link-pill">📈 لوحة إحصائيات الآيات (HTML)</a>
-          <a href="data/quran_ayah_statistics.json" class="doc-link-pill" download>🏷️ تحميل JSON (وسوم وإحصائيات الآيات)</a>
-          <a href="report.html" class="doc-link-pill">📊 تقرير التدقيق المقارن (HTML)</a>
-          <a href="BOOK_27464_1.pdf" class="doc-link-pill" download>📥 تحميل الكتاب الأصلي (PDF)</a>
-          <a href="data/quran_topics.json" class="doc-link-pill" download>💾 تحميل JSON (المعياري)</a>
-          <a href="data/quran_topics_with_ayahs.json" class="doc-link-pill" download>📖 تحميل JSON (مع نصوص الآيات كاملة)</a>
-          <a href="data/quran_topics_book.json" class="doc-link-pill" download>💾 تحميل JSON (صفحات الكتاب)</a>
-          <a href="data/quran_topics.db" class="doc-link-pill" download>🗄️ قاعدة بيانات SQLite</a>
+          <a href="combined_stats.html" class="doc-link-pill">🔗 الإحصائيات المدمجة (HTML)</a>
+          <a href="stats.html" class="doc-link-pill">📘 إحصائيات الفهرس (الكتاب الأول)</a>
+          <a href="mujam_stats.html" class="doc-link-pill">📗 إحصائيات المعجم (الكتاب الثاني)</a>
+          <a href="data/quran_topics.db" class="doc-link-pill" download>🗄️ قاعدة SQLite الموحدة (الكتابان)</a>
+          <a href="data/quran_topics.json" class="doc-link-pill" download>💾 JSON الكتاب الأول (الفهرس)</a>
+          <a href="data/mujam_curated.json" class="doc-link-pill" download>💾 JSON الكتاب الثاني (المعجم)</a>
+          <a href="data/combined_ayah_statistics.json" class="doc-link-pill" download>🏷️ JSON الإحصائيات المدمجة</a>
+          <a href="data/quran_topics_with_ayahs.json" class="doc-link-pill" download>📖 JSON الفهرس بنصوص الآيات</a>
+          <a href="report.html" class="doc-link-pill">📊 تقرير تدقيق الكتاب الأول</a>
+          <a href="reports/mujam_audit.html" class="doc-link-pill">📊 تقرير تدقيق الكتاب الثاني</a>
+          <a href="reports/mujam_errata.html" class="doc-link-pill">⚠ استدراكات المعجم (٣٠)</a>
+          <a href="BOOK_27464_1.pdf" class="doc-link-pill" download>📥 PDF الكتاب الأول</a>
+          <a href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" class="doc-link-pill" download>📥 PDF المعجم (٦MB)</a>
           <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" class="doc-link-pill" target="_blank" rel="noopener">🌐 المستودع على GitHub</a>
         </div>
       </div>
@@ -1628,10 +1767,15 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p>قاعدة بيانات فهرس مواضيع القرآن الكريم (QuranSubjectsIndex) &copy; 2026</p>
+      <p>قاعدة بيانات فهارس مواضيع القرآن الكريم (QuranSubjectsIndex) &copy; 2026</p>
+      <p style="margin-top: 0.45rem; font-size: 0.82rem; color: #cbd5e1;">
+        الكتاب الأول: فهرس مواضيع القرآن الكريم &bull; الكتاب الثاني: معجم مواضيع القرآن الكريم (إعداد محمد فايز كامل، مراجعة وتقديم د. علي أبو الخير).
+        تعذر الوصول إلى مؤلفي الكتابين؛ نرحب بتواصل أصحاب الحقوق والقراء وتصويباتهم عبر
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+      </p>
       <p style="margin-top: 0.5rem; font-size: 0.85rem;">
-        مطابقة لرواية حفص عن عاصم (العد الكوفي) &bull; 
-        مرخصة ومطابقة لمعايير <a href="https://github.com/marqoom-specs/quranic-terminology-lint" target="_blank" rel="noopener">مرقوم (Marqoom)</a> &bull;
+        مطابقة لرواية حفص عن عاصم (العد الكوفي) &bull;
+        مطابقة لمعايير <a href="https://github.com/marqoom-specs/quranic-terminology-lint" target="_blank" rel="noopener">مرقوم (Marqoom)</a> &bull;
         المستودع: <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener">mohamed-soubhi/QuranSubjectsIndex</a>
       </p>
     </div>
@@ -1650,28 +1794,43 @@
 
   <!-- Search & Render Script: language strings here, shared code in assets/ -->
   <script>
+    function explorerTopicHref(topic) {
+      if (!topic) return '#';
+      const page = topic.page || '';
+      if (topic.book_id === 'book_2') {
+        const sid = encodeURIComponent(topic.source_id || '');
+        return `mujam_book.html?page=${encodeURIComponent(page)}&tid=${sid}#${sid}`;
+      }
+      return `fahras_book.html?page=${encodeURIComponent(page)}&tid=${encodeURIComponent(topic.source_id || topic.id || '')}#page-${encodeURIComponent(page)}`;
+    }
+
     const POPOVER_TEXT = {
       title: (s, from, to) => from === to
         ? `سورة ${SURAH_NAMES_AR[s] || ''} (${s}) - الآية ${from}`
         : `سورة ${SURAH_NAMES_AR[s] || ''} (${s}) - الآيات ${from} إلى ${to}`,
-      erratum: (s, from, maxA) => `<strong>تنبيه توثيقي:</strong> الرقم (${from}) خطأ مطبعي في أصل الكتاب الورقي (صفحة PDF رقم ٢٥ / المقابلة لصفحة الكتاب المطبوعة ٢٤)، وسورة ${SURAH_NAMES_AR[s] || ''} تنتهي عند الآية ${maxA}.`,
+      erratum: (s, from, maxA) => `<strong>تنبيه توثيقي:</strong> الرقم (${from}) خطأ مطبعي في أصل الكتاب الورقي، وسورة ${SURAH_NAMES_AR[s] || ''} تنتهي عند الآية ${maxA}.`,
       loading: 'جاري تحميل نص الآية الكريمة...',
       needsServer: 'يتطلب عرض نصوص الآيات خادم محلي أو تصفح الموقع عبر GitHub Pages.',
       notFound: 'لم يتم العثور على نص الآية في قاعدة البيانات.',
       offsetX: -100,
       preloadDelay: 400,
       preloadStats: false,
-      bookPage: 'book.html',
-      statsPage: 'stats.html',
+      bookPage: 'fahras_book.html',
+      topicHref: explorerTopicHref,
+      bookBadges: { book_1: 'الفهرس', book_2: 'المعجم' },
+      statsPage: 'combined_stats.html',
       isEnglish: false,
-      tagsHeading: (n) => `المواضيع المرتبطة (${n})`,
+      tagsHeading: (n) => `المواضيع المرتبطة في الكتابين (${n})`,
       moreTags: (n) => `+${n} أخرى`,
-      viewInStats: 'عرض في إحصائيات الآيات ←',
+      viewInStats: 'عرض في الإحصائيات المدمجة ←',
       getAyahTags: (s, a, el) => (typeof getExplorerAyahTags === 'function' ? getExplorerAyahTags(s, a, el) : Promise.resolve(null)),
     };
 
     const EXPLORER_TEXT = {
-      bookPage: 'book.html',
+      bookPage: 'fahras_book.html',
+      mujamBookPage: 'mujam_book.html',
+      book1Badge: '📘 الفهرس',
+      book2Badge: '📗 المعجم',
       matchEnglishSurahNames: false,
       listSeparator: '، ',
       badgeMargin: 'margin-right',

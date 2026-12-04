@@ -19,7 +19,7 @@ from src.quran_metadata import SURAHS
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 BOOK1_STATS_PATH = os.path.join(ROOT_DIR, "data", "quran_ayah_statistics.json")
-BOOK2_STATS_PATH = os.path.join(ROOT_DIR, "mujam_mawadi_alquran", "mujam_ayah_statistics.json")
+BOOK2_STATS_PATH = os.path.join(ROOT_DIR, "data", "mujam_ayah_statistics.json")
 QURAN_TEXT_PATH = os.path.join(ROOT_DIR, "data", "quran_text_hafs.json")
 OUTPUT_JSON_PATH = os.path.join(ROOT_DIR, "data", "combined_ayah_statistics.json")
 
@@ -272,7 +272,7 @@ def generate_combined_statistics(
             "book_id": "book_1",
             "title_ar": "فهرس مواضيع القرآن الكريم",
             "title_en": "Quran Subjects Index (Book 1)",
-            "book_html": "book.html",
+            "book_html": "fahras_book.html",
             "stats_html": "stats.html",
             "tagged_ayahs": b1_sum["tagged_ayahs"],
             "untagged_ayahs": b1_sum["untagged_ayahs"],
@@ -287,8 +287,8 @@ def generate_combined_statistics(
             "book_id": "book_2",
             "title_ar": "معجم مواضيع القرآن الكريم",
             "title_en": "Lexicon of Quranic Topics (Book 2)",
-            "book_html": "mujam_mawadi_alquran/mujam_book.html",
-            "stats_html": "mujam_mawadi_alquran/mujam_stats.html",
+            "book_html": "mujam_book.html",
+            "stats_html": "mujam_stats.html",
             "tagged_ayahs": b2_sum["tagged_ayahs"],
             "untagged_ayahs": b2_sum["untagged_ayahs"],
             "coverage_pct": b2_sum["coverage_pct"],

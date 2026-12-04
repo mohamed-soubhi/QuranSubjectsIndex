@@ -37,9 +37,12 @@ def test_every_sitemap_url_is_in_the_site(site):
 
 
 def test_site_contains_the_public_pages(site):
-    for page in ["index.html", "index_en.html", "book.html", "book_en.html", "stats.html",
-                 "stats_en.html", "report.html", "report_en.html", "combined_stats.html", "404.html",
-                 "mujam_mawadi_alquran/mujam_book.html", "mujam_mawadi_alquran/mujam_stats.html"]:
+    for page in ["index.html", "index_en.html", "fahras_book.html", "fahras_book_en.html",
+                 "book.html", "book_en.html", "mujam_book.html", "stats.html", "stats_en.html",
+                 "mujam_stats.html", "combined_stats.html", "report.html", "report_en.html",
+                 "reports/mujam_errata.html", "reports/mujam_audit.html", "404.html",
+                 "data/mujam_curated.json", "data/mujam_ayah_statistics.json",
+                 "data/combined_ayah_statistics.json"]:
         assert page in site["files"], page
 
 
@@ -71,9 +74,9 @@ def test_asset_urls_carry_the_build_version(site):
 
 
 def test_large_scan_links_point_to_github(site):
-    with open(os.path.join(site["dir"], "mujam_mawadi_alquran", "mujam_book.html"), encoding="utf-8") as f:
+    with open(os.path.join(site["dir"], "mujam_book.html"), encoding="utf-8") as f:
         html = f.read()
-    assert 'href="muallim-tajwid.pdf"' not in html
+    assert 'href="mujam_mawadi_alquran/muallim-tajwid.pdf"' not in html
     assert f'href="{build_site.GITHUB_REPO_URL}/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf"' in html
 
 

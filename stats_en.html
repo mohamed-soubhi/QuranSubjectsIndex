@@ -811,7 +811,8 @@
       <nav class="nav-center-menu" id="navCenterMenu" aria-label="Site Sections">
         <a href="index_en.html" class="nav-link">Home</a>
         <a href="stats_en.html" class="nav-link active" aria-current="page">Statistics</a>
-        <a href="book_en.html" class="nav-link">Book Replica</a>
+        <a href="fahras_book_en.html" class="nav-link">Book 1: Fahras</a>
+        <a href="mujam_book.html" class="nav-link" title="Arabic only for now">Book 2: Mujam (AR)</a>
         <a href="report_en.html" class="nav-link">Audit Report</a>
       </nav>
 
@@ -840,7 +841,7 @@
         <a href="data/quran_ayah_statistics.json" download class="hero-btn hero-btn-primary">
           ⬇️ Download JSON Dataset
         </a>
-        <a href="book_en.html" class="hero-btn hero-btn-outline">
+        <a href="fahras_book_en.html" class="hero-btn hero-btn-outline">
           📖 Open Book Replica
         </a>
       </div>
@@ -852,8 +853,8 @@
     <div class="stats-switcher-inner">
       <span class="stats-switcher-label">Statistics Dashboards:</span>
       <a href="stats_en.html" class="stats-scope-tab active" aria-current="page">📘 Book 1 Statistics (Fahras)</a>
-      <a href="mujam_mawadi_alquran/mujam_stats.html" class="stats-scope-tab">📗 Book 2 Statistics (Mujam)</a>
-      <a href="combined_stats.html" class="stats-scope-tab">🔗 Combined Statistics (Both Books)</a>
+      <a href="mujam_stats.html" class="stats-scope-tab" title="Arabic only for now">📗 Book 2 Statistics (Mujam — Arabic)</a>
+      <a href="combined_stats.html" class="stats-scope-tab" title="Arabic only for now">🔗 Combined Statistics (Both Books — Arabic)</a>
     </div>
   </nav>
 
@@ -981,14 +982,18 @@
 
   <footer>
     <div class="container">
-      <p>Quran Thematic Index Database (QuranSubjectsIndex v2.0.0) &copy; 2026</p>
+      <p>Quran Thematic Index Database — Book 1: Fahras Mawadi Al-Quran (<code>BOOK_27464_1.pdf</code>) &copy; 2026</p>
+      <p style="margin-top: 0.35rem; font-size: 0.82rem; color: #94a3b8;">
+        Digitized as an open scholarly resource because the original authors could not be reached. Rights holders and readers are invited to contact us via
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+      </p>
       <p style="margin-top: 0.4rem;">
         Conforms to Hafs 'an 'Asim (6,236 Ayahs) &bull;
         <a href="data/quran_ayah_statistics.json">data/quran_ayah_statistics.json</a> &bull;
         <a href="index_en.html">Topic Explorer</a> &bull;
-        <a href="book_en.html">Book Replica</a> &bull;
-        <a href="mujam_mawadi_alquran/mujam_stats.html">Book 2 Statistics</a> &bull;
-        <a href="combined_stats.html">Combined Statistics</a>
+        <a href="fahras_book_en.html">Book 1: Fahras</a> &bull;
+        <a href="mujam_stats.html">Book 2 Statistics (AR)</a> &bull;
+        <a href="combined_stats.html">Combined Statistics (AR)</a>
       </p>
     </div>
   </footer>
@@ -1016,7 +1021,7 @@
       offsetX: 0,
       preloadDelay: 250,
       preloadStats: false,
-      bookPage: 'book_en.html',
+      bookPage: 'fahras_book_en.html',
       isEnglish: true,
       tagsHeading: (n) => `Related Topics (${n})`,
       moreTags: (n) => `+${n} more`,
@@ -1026,7 +1031,7 @@
     const STATS_TEXT = {
       locale: 'en-US',
       isEnglish: true,
-      bookPage: 'book_en.html',
+      bookPage: 'fahras_book_en.html',
       allSurahs: 'All 114 Surahs',
       allMajors: 'All 15 Major Topics',
       surahOption: (s) => `${s}. ${SURAH_NAMES_EN[s] || ''} (${SURAH_NAMES_AR[s] || ''})`,
