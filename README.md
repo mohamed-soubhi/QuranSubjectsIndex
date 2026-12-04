@@ -1,23 +1,25 @@
-# قاعدة بيانات فهارس مواضيع القرآن الكريم (QuranSubjectsIndex)
+# قاعدة بيانات فهارس مواضيع القرآن الكريم
 
+[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v3.0.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
 [![معايير مرقوم القياسية](https://img.shields.io/badge/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D9%85%D8%B1%D9%82%D9%88%D9%85-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
 [![تغطية مدمجة](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%AC%D8%A9-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
-[![مجتمع إتقان](https://img.shields.io/badge/%D9%85%D8%AC%D8%AA%D9%85%D8%B9_%D8%A5%D8%AA%D9%82%D8%A7%D9%86-Itqan_Community-0f5c4c.svg)](https://community.itqan.dev/d/1040)
+[![مجتمع إتقان](https://img.shields.io/badge/%D9%85%D8%AC%D8%AA%D9%85%D8%B9_%D8%A5%D8%AA%D9%82%D8%A7%D9%86-%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B4-0f5c4c.svg)](https://community.itqan.dev/d/1040)
 [![تغطية السور](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%88%D8%B1-114%2F114-blue.svg)](#مقارنة-الكتابين-والتغطية-المدمجة)
 [![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D9%83%D9%88%D8%AF-MIT-lightgrey.svg)](LICENSE)
 [![ترخيص البيانات](https://img.shields.io/badge/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-مشروع علمي مفتوح المصدر لرقمنة وتدقيق وتوحيد **كتابين مطبوعين في التبويب الموضوعي للقرآن الكريم** في بوابة تفاعلية واحدة وقاعدة بيانات معيارية متعددة الكتب (**JSON** و **SQLite**) وفق رواية **حفص عن عاصم** (العد الكوفي: **١١٤ سورة / ٦,٢٣٦ آية**) وبالتزام كامل بمعايير **مرقوم (Marqoom)**:
+مشروع علمي مفتوح المصدر لرقمنة وتدقيق وتوحيد **كتابين مطبوعين في التبويب الموضوعي للقرآن الكريم** في بوابة تفاعلية واحدة وقاعدة بيانات معيارية متعددة الكتب (**JSON** و **SQLite**) وفق رواية **حفص عن عاصم** (العد الكوفي: **١١٤ سورة / ٦,٢٣٦ آية**) وبالتزام كامل بمعايير **مرقوم**:
 
 1. **📘 الكتاب الأول — فهرس مواضيع القرآن الكريم (`fahras_book.html`):** ملحق المصحف المفهرس موضوعياً (٤٨ صفحة مطبوعة، `BOOK_27464_1.pdf`) — **١,٢٩٢ موضوعاً**، **١٨,٥٢١ ارتباطاً**، **٥,٥٣٤ آية مغطاة (٨٨.٧٤٪)**.
 2. **📗 الكتاب الثاني — معجم مواضيع القرآن الكريم (`mujam_book.html`):** إعداد **محمد فايز كامل** ومراجعة وتقديم **الدكتور علي أبو الخير** (٣٢ صفحة مطبوعة ملحقة بمصحف «معلم التجويد») — **٨٦٨ موضوعاً**، **١٧,٦٧٦ ارتباطاً**، **٦,١٨٧ آية مغطاة (٩٩.٢١٪)** مع توثيق بصري كامل لـ **٣٠ استدراكاً مطبعياً** و**١٢ تصحيح قراءة آلية**.
 3. **🔗 التغطية المدمجة للكتابين معاً (`combined_stats.html`):** **٦,٢٣٠ / ٦,٢٣٦ آية مغطاة (٩٩.٩٠٪)** عبر **٣٦,١٩٧ ارتباطاً موضوعياً** و**١١٠ / ١١٤ سورة بتغطية ١٠٠٪**، ولم يتبقَّ سوى **٦ آيات فقط** غير مفهرسة في كلا الكتابين (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
-> 💬 **صفحة المشروع والنقاش على مجتمع إتقان (Itqan Community):** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
+> 💬 **صفحة المشروع والنقاش على مجتمع إتقان:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
+> 📦 **أحدث إصدار للتحميل المباشر (`v3.0.0`):** [صفحة الإصدار وملفات البيانات المرفقة](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)
 
-### روابط البوابة الحية (GitHub Pages)
-- **البوابة والمستعرض الموحد للكتابين:** [عربي (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [English README (`README_EN.md`)](README_EN.md)
-- **الكتاب الأول — الفهرس:** [قارئ الكتاب (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [English Reader (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [الإحصائيات المستقلة (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [تقرير التدقيق (`report.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html)
+### روابط البوابة الحية
+- **البوابة والمستعرض الموحد للكتابين:** [العربية (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [الإنجليزية (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [دليل المشروع بالإنجليزية (`README_EN.md`)](README_EN.md)
+- **الكتاب الأول — الفهرس:** [قارئ الكتاب (`fahras_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book.html) • [القارئ بالإنجليزية (`fahras_book_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/fahras_book_en.html) • [الإحصائيات المستقلة (`stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/stats.html) • [تقرير التدقيق (`report.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/report.html)
 - **الكتاب الثاني — المعجم:** [قارئ الكتاب (`mujam_book.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html) • [الإحصائيات المستقلة (`mujam_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_stats.html) • [تقرير الاستدراكات الـ ٣٠ (`reports/mujam_errata.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_errata.html) • [تقرير المقارنة والتدقيق (`reports/mujam_audit.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/reports/mujam_audit.html)
 - **التحليل المدمج:** [لوحة الإحصائيات المدمجة (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
 
@@ -85,19 +87,19 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 ل
 
 | الملف | الوصف |
 | :--- | :--- |
-| [`data/quran_topics.db`](data/quran_topics.db) | قاعدة بيانات SQLite الموحدة للكتابين (Git LFS). |
+| [`data/quran_topics.db`](data/quran_topics.db) | قاعدة بيانات SQLite الموحدة للكتابين (٣٣.١٥ ميجابايت عبر Git LFS، ومتاحة أيضاً في [ملفات الإصدار v3.0.0](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)). |
 | [`data/quran_topics.json`](data/quran_topics.json) | بيانات الكتاب الأول (الفهرس) المعيارية وفق مرقوم. |
 | [`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json) | الكتاب الأول مدمجاً معه نصوص الآيات الكاملة بالرسم العثماني. |
 | [`data/quran_topics_book.json`](data/quran_topics_book.json) | الكتاب الأول مهيكلاً حسب الصفحات والأعمدة. |
 | [`data/quran_ayah_statistics.json`](data/quran_ayah_statistics.json) | إحصائيات ووسوم آيات الكتاب الأول المستقلة. |
 | [`data/mujam_curated.json`](data/mujam_curated.json) | بيانات الكتاب الثاني (المعجم) المدقّقة مع الاستدراكات والتصحيحات. |
 | [`data/mujam_ayah_statistics.json`](data/mujam_ayah_statistics.json) | إحصائيات ووسوم آيات الكتاب الثاني المستقلة. |
-| [`data/mujam_curated.md`](data/mujam_curated.md) | نسخة Markdown كاملة ومدقّقة للكتاب الثاني. |
+| [`data/mujam_curated.md`](data/mujam_curated.md) | نسخة نصية منظمة (Markdown) كاملة ومدقّقة للكتاب الثاني. |
 | [`data/combined_ayah_statistics.json`](data/combined_ayah_statistics.json) | بيانات الإحصائيات المدمجة وتقاطع التغطية بين الكتابين. |
 | [`data/quran_text_hafs.json`](data/quran_text_hafs.json) | النص القرآني الكامل برواية حفص عن عاصم (٦,٢٣٦ آية). |
-| [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | النسخة المصوّرة للكتاب الأول (١٥ MB). |
-| [`mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf`](mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf) | النسخة المصوّرة للكتاب الثاني (٦ MB). |
-| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf) | مصحف «معلم التجويد» الكامل (١٤٠ MB على GitHub LFS). |
+| [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | النسخة المصوّرة للكتاب الأول (١٥ ميجابايت). |
+| [`mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf`](mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf) | النسخة المصوّرة للكتاب الثاني (٦ ميجابايت). |
+| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf) | مصحف «معلم التجويد» الكامل (١٤٠ ميجابايت عبر Git LFS). |
 
 ---
 
@@ -128,5 +130,5 @@ pre-commit run --all-files
 - **نسبة الحقوق والتواصل مع المؤلفين:**
   - **الكتاب الأول (*فهرس مواضيع القرآن الكريم*):** المطبوع الملحق بالمصحف (`BOOK_27464_1.pdf`، ٤٨ صفحة).
   - **الكتاب الثاني (*معجم مواضيع القرآن الكريم*):** إعداد **محمد فايز كامل** ومراجعة وتقديم **الدكتور علي أبو الخير** (ملحق بمصحف «معلم التجويد»).
-  - نُشر هذا العمل المفتوح لخدمة القرآن الكريم وباحثي علومه بعد تعذر الوصول إلى مؤلفي الكتابين؛ ونرحب ترحيباً حاراً بتواصل المؤلفين وأصحاب الحقوق والباحثين والقراء عبر [GitHub Issues](https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues).
-- **الترخيص:** الكود البرمجي مرخّص بموجب [MIT License](LICENSE)، والبيانات المهيكلة والتوثيق بموجب [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  - نُشر هذا العمل المفتوح لخدمة القرآن الكريم وباحثي علومه بعد تعذر الوصول إلى مؤلفي الكتابين؛ ونرحب ترحيباً حاراً بتواصل المؤلفين وأصحاب الحقوق والباحثين والقراء عبر [صفحة الملاحظات والبلاغات](https://github.com/mohamed-soubhi/QuranSubjectsIndex/issues).
+- **الترخيص:** الكود البرمجي مرخّص بموجب [رخصة MIT](LICENSE)، والبيانات المهيكلة والتوثيق بموجب [رخصة المشاع الإبداعي CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
