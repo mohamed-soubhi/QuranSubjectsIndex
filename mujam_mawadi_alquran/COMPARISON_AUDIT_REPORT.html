@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparative Audit &amp; Errata Report — معجم مواضيع القرآن الكريم</title>
+  <style>
+    :root {
+      --bg: #faf8f3;
+      --surface: #ffffff;
+      --surface-alt: #f3efe4;
+      --fg: #1d2321;
+      --muted: #5a6460;
+      --border: #dfd8c7;
+      --emerald: #0f5c43;
+      --emerald-soft: #e6f3ee;
+      --gold: #a67c2e;
+      --gold-soft: #fbf4e3;
+      --danger: #b42318;
+      --danger-soft: #fdecea;
+      --warn: #b54708;
+      --warn-soft: #fef3e6;
+      --info: #175cd3;
+      --info-soft: #eff4ff;
+      --shadow: 0 2px 10px rgba(15, 40, 30, 0.06);
+      --radius: 12px;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-ar: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121614;
+      --surface: #1a201d;
+      --surface-alt: #222a26;
+      --fg: #edf2ef;
+      --muted: #9aa7a1;
+      --border: #313c36;
+      --emerald: #34b386;
+      --emerald-soft: rgba(52, 179, 134, 0.14);
+      --gold: #e0b458;
+      --gold-soft: rgba(224, 180, 88, 0.14);
+      --danger: #f97066;
+      --danger-soft: rgba(249, 112, 102, 0.14);
+      --warn: #fdb022;
+      --warn-soft: rgba(253, 176, 34, 0.14);
+      --info: #84adff;
+      --info-soft: rgba(132, 173, 255, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .ar {
+      font-family: var(--font-ar);
+      font-size: 1.08em;
+      unicode-bidi: isolate;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+    .brand .pill {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid color-mix(in srgb, var(--emerald) 30%, transparent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--surface-alt);
+      color: var(--emerald);
+      text-decoration: none;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0c4b37 0%, #146a4d 58%, #1d5744 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 20%, rgba(233, 196, 106, 0.22), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #f4d893;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .hero .ar-title {
+      font-family: var(--font-ar);
+      font-size: 32px;
+      font-weight: 700;
+      color: #fce7b2;
+      display: inline-block;
+      margin-left: 8px;
+    }
+    .hero-meta {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .hero-meta strong { color: #fce7b2; }
+    .hero-meta code {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .hero-links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-links a {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .hero-links a:hover {
+      background: rgba(255, 255, 255, 0.24);
+      text-decoration: none;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--emerald);
+      line-height: 1.1;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .kpi-sub strong { color: var(--fg); }
+    .meter {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 4px;
+    }
+    .meter > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+    }
+    .meter.warn > span { background: var(--gold); }
+    .meter.danger > span { background: var(--danger); }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: var(--emerald);
+      border-bottom: 2px solid var(--emerald-soft);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    section h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    section h3 {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      color: var(--fg);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .callout-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-size: 15px;
+      color: var(--emerald);
+    }
+    .callout.warn .callout-title { color: var(--warn); }
+    .callout.danger .callout-title { color: var(--danger); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .badge-win { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-tie { background: var(--surface-alt); color: var(--muted); }
+    .badge-pdf { background: var(--danger-soft); color: var(--danger); }
+    .badge-shared { background: var(--warn-soft); color: var(--warn); }
+    .badge-bug { background: var(--info-soft); color: var(--info); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--fg);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td, tfoot td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: color-mix(in srgb, var(--emerald-soft) 45%, transparent); }
+    tfoot td {
+      background: var(--surface-alt);
+      font-weight: 700;
+      border-top: 2px solid var(--border);
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ctr { text-align: center; white-space: nowrap; }
+
+    /* Mini comparison bars inside chapter table */
+    .mini-bars {
+      min-width: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mini-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .mini-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-fill-claude { height: 100%; background: var(--emerald); border-radius: 999px; }
+    .mini-fill-agy { height: 100%; background: var(--gold); border-radius: 999px; }
+
+    /* Failure cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .failure-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--danger);
+      border-radius: 10px;
+      padding: 15px 16px;
+      background: color-mix(in srgb, var(--surface) 95%, var(--danger-soft));
+    }
+    .failure-card h4 {
+      margin: 0 0 8px;
+      font-size: 14.8px;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .failure-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13.6px;
+    }
+    .failure-card p { margin: 6px 0 0; font-size: 13.6px; }
+
+    /* Commonality cards */
+    .common-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 12px;
+    }
+    .common-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .common-item strong.title {
+      display: block;
+      color: var(--emerald);
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+
+    /* Filter toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .search-input:focus { outline: 2px solid var(--emerald-soft); border-color: var(--emerald); }
+
+    /* Action timeline */
+    .phase-list {
+      display: grid;
+      gap: 12px;
+    }
+    .phase-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 14px 18px;
+      background: var(--surface);
+    }
+    .phase-card.gold { border-left-color: var(--gold); }
+    .phase-card.info { border-left-color: var(--info); }
+    .phase-card h4 { margin: 0 0 6px; font-size: 15px; }
+    .phase-card ul { margin: 6px 0 0; padding-left: 20px; }
+
+    .review-list {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    .review-list li { margin-bottom: 6px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      .topbar, .toolbar, .hero-links { display: none !important; }
+      body { background: #fff; color: #000; font-size: 12px; }
+      section, .kpi-card { box-shadow: none; break-inside: avoid; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>Comparative Audit Report</span>
+      <span class="pill">Kufic Hafs &bull; 114 / 6,236</span>
+    </div>
+    <nav class="nav-links" aria-label="Report Sections">
+      <a href="#executive-summary">1. Summary</a>
+      <a href="#commonalities">2. Common</a>
+      <a href="#differences">3. Differences</a>
+      <a href="#errata">4. Errata</a>
+      <a href="#action-plan">5. Action Plan</a>
+      <button type="button" class="theme-btn" id="themeToggle" title="Toggle Dark Mode">Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Report Header">
+    <div class="hero-eyebrow">Quran Standard Audit &amp; Extraction Comparison</div>
+    <h1>
+      Comparative Audit &amp; Errata Report:
+      <span class="ar-title" dir="rtl" lang="ar">معجم مواضيع القرآن الكريم</span>
+    </h1>
+    <div class="hero-meta">
+      <div><strong>Source Book:</strong> <span class="ar" dir="rtl" lang="ar">معجم مواضيع القرآن الكريم</span> — <span class="ar" dir="rtl" lang="ar">إعداد: <strong>محمد فايز كامل</strong>، إشراف وتقديم: <strong>الدكتور علي أبو الخير</strong></span> (<code>32</code> scanned pages)</div>
+      <div><strong>Extractions Audited:</strong> <code>AGY-extract/mujam_mawadi_alquran.json</code> vs. <code>CLAUDE-extract/quran_topics.json</code> (+ <code>review_list.csv</code>)</div>
+      <div><strong>Canonical Standard:</strong> Kufic count, <code>riwayah: hafs_an_asim</code> (<strong>114 Surahs</strong>, <strong>6,236 Ayahs</strong>)</div>
+      <div><strong>Audit Branch &amp; Date:</strong> <code>feat/mujam-mawadi-audit</code> &bull; <strong>2026-12-03</strong> &bull; <strong>11 PDF pages</strong> visually inspected</div>
+    </div>
+    <div class="hero-links">
+      <a href="COMPARISON_AUDIT_REPORT.md">Markdown Source</a>
+      <a href="CLAUDE-extract/quran_topics.html">Browse CLAUDE-extract HTML</a>
+      <a href="AGY-extract/mujam_mawadi_alquran.html">Browse AGY-extract HTML</a>
+      <a href="CLAUDE-extract/review_list.csv">CLAUDE review_list.csv (80 issues)</a>
+    </div>
+  </section>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Citation Validity (Hafs Kufic)</div>
+      <div class="kpi-row">
+        <span class="kpi-val">99.56%</span>
+        <span class="badge badge-win">CLAUDE</span>
+      </div>
+      <div class="meter"><span style="width:99.56%"></span></div>
+      <div class="kpi-sub"><strong>10,526 / 10,572</strong> valid (46 invalid)<br>vs. AGY: <strong>98.31%</strong> (10,190 / 10,365; 175 invalid)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Unique Canonical Ayah Coverage</div>
+      <div class="kpi-row">
+        <span class="kpi-val">99.12%</span>
+        <span class="badge badge-win">CLAUDE</span>
+      </div>
+      <div class="meter"><span style="width:99.12%"></span></div>
+      <div class="kpi-sub"><strong>6,181 / 6,236</strong> unique Ayahs (+194)<br>vs. AGY: <strong>96.01%</strong> (5,987 / 6,236)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Atomic Citing Topics Preserved</div>
+      <div class="kpi-row">
+        <span class="kpi-val">744</span>
+        <span class="badge badge-win">0 Empty Leaves</span>
+      </div>
+      <div class="meter"><span style="width:100%"></span></div>
+      <div class="kpi-sub">868 total nodes (744 citing + 124 containers)<br>vs. AGY: <strong>501</strong> (~225+ topics collapsed)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Global Ayah Overlap (Jaccard)</div>
+      <div class="kpi-row">
+        <span class="kpi-val">96.32%</span>
+        <span class="badge badge-gold">5,970 Common</span>
+      </div>
+      <div class="meter warn"><span style="width:96.32%"></span></div>
+      <div class="kpi-sub"><strong>244 / 466</strong> matched topics 100% identical<br><strong>16</strong> shared invalid refs (source misprints)</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section id="executive-summary">
+    <h2><span class="sec-num">1</span> Executive Summary &amp; Verdict</h2>
+
+    <div class="callout">
+      <div class="callout-title">Bottom-Line Recommendation: Adopt <code>CLAUDE-extract</code> as the Sole Golden Baseline</div>
+      <p style="margin:0;">
+        <strong>Do not merge citations blindly from <code>AGY-extract</code>.</strong> Direct visual inspection of <strong>11 scanned PDF pages</strong>
+        (<code>pages 2, 7, 10, 16, 19, 20, 23, 28, 29, 30, 32</code>) proved that <code>AGY-extract</code> suffers from three severe, non-local corruption modes—<strong>collapsing ~225+ atomic topics</strong>,
+        <strong>hallucinating citations from LLM memory</strong> (e.g., inflating page 7's <span class="ar" dir="rtl" lang="ar">٢٠ ـ الوعد والوعيد</span> from 69 printed citations to 323), and
+        <strong>swapping RTL/LTR columns on page 29</strong>. Conversely, <code>CLAUDE-extract</code> is structurally faithful, self-audits its anomalies via <code>review_list.csv</code> (50 topics / 80 issues), and its remaining ~12 OCR/parser defects are localized and cleanly repairable against the PDF.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="num"><code>AGY-extract</code></th>
+            <th class="num"><code>CLAUDE-extract</code></th>
+            <th>Winner / Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Chapters (<span class="ar" dir="rtl" lang="ar">أبواب</span>)</strong></td>
+            <td class="num">14</td>
+            <td class="num">14</td>
+            <td><span class="badge badge-tie">Tie</span> Both capture all 14 chapters</td>
+          </tr>
+          <tr>
+            <td><strong>Total Structural &amp; Topic Nodes</strong></td>
+            <td class="num">501 topics</td>
+            <td class="num"><strong>868 nodes</strong> (744 citing + 124 containers, 0 empty leaves)</td>
+            <td><span class="badge badge-win">CLAUDE</span> Preserves atomic book hierarchy; AGY collapsed ~225+ topics into 5 mega-topics</td>
+          </tr>
+          <tr>
+            <td><strong>Citation Entries (Raw)</strong></td>
+            <td class="num">10,365 (9,685 single + 680 ranges)</td>
+            <td class="num"><strong>10,572</strong> (9,802 single + 770 ranges)</td>
+            <td><span class="badge badge-win">CLAUDE</span> +207 citation entries, +90 ranges</td>
+          </tr>
+          <tr>
+            <td><strong>Valid Citations (Hafs Kufic)</strong></td>
+            <td class="num">10,190 (<strong>98.31%</strong>)</td>
+            <td class="num"><strong>10,526 (99.56%)</strong></td>
+            <td><span class="badge badge-win">CLAUDE</span> Almost 4&times; fewer invalid citations</td>
+          </tr>
+          <tr>
+            <td><strong>Invalid Citations (OOB / Zero)</strong></td>
+            <td class="num"><strong>175</strong> (175 OOB, 0 zero)</td>
+            <td class="num"><strong>46</strong> (43 OOB, 3 zero)</td>
+            <td><span class="badge badge-win">CLAUDE</span> All 46 self-flagged in <code>review_list.csv</code></td>
+          </tr>
+          <tr>
+            <td><strong>Expanded Valid Ayah Instances</strong></td>
+            <td class="num">16,633</td>
+            <td class="num"><strong>17,639</strong></td>
+            <td><span class="badge badge-win">CLAUDE</span> +1,006 valid Ayah instances</td>
+          </tr>
+          <tr>
+            <td><strong>Unique Canonical Ayahs Covered</strong></td>
+            <td class="num">5,987 / 6,236 (<strong>96.01%</strong>)</td>
+            <td class="num"><strong>6,181 / 6,236 (99.12%)</strong></td>
+            <td><span class="badge badge-win">CLAUDE</span> +194 more unique Ayahs covered</td>
+          </tr>
+          <tr>
+            <td><strong>Unique Surahs Covered</strong></td>
+            <td class="num">114 / 114 (100%)</td>
+            <td class="num">114 / 114 (100%)</td>
+            <td><span class="badge badge-tie">Tie</span> Full Surah coverage in both</td>
+          </tr>
+          <tr>
+            <td><strong>In-Topic Duplicate Citations</strong></td>
+            <td class="num">1</td>
+            <td class="num">4</td>
+            <td><span class="badge badge-tie">Minor</span> Easy automated deduplication in both</td>
+          </tr>
+          <tr>
+            <td><strong>Page / Column Provenance</strong></td>
+            <td class="num">Chapter-level page list only</td>
+            <td class="num">Exact <code>page</code>, <code>column</code>, <code>parent</code>, <code>path</code>, <code>refs_printed</code></td>
+            <td><span class="badge badge-win">CLAUDE</span> Full scholarly provenance</td>
+          </tr>
+          <tr>
+            <td><strong>Front-Matter Accuracy (p. 2)</strong></td>
+            <td class="num">Misread supervisor as <span class="ar" dir="rtl" lang="ar">«الركن معالي أبو الخير»</span>, truncated intro</td>
+            <td class="num">Exact verbatim <span class="ar" dir="rtl" lang="ar">«الدكتور علي أبو الخير»</span> + all 11 points &amp; closing Ayahs</td>
+            <td><span class="badge badge-win">CLAUDE</span> Verbatim fidelity</td>
+          </tr>
+          <tr>
+            <td><strong>Marqoom Schema Compliance</strong></td>
+            <td class="num">String <code>"Surah/Ayah"</code> &amp; <code>"total_verse_references"</code><!-- terminology: ignore --></td>
+            <td class="num">Uses <code>"sura"</code> instead of <code>"surah_number"</code><!-- terminology: ignore --></td>
+            <td><span class="badge badge-gold">Normalization Needed</span> Both require Marqoom schema mapping before publishing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="commonalities">
+    <h2><span class="sec-num">2</span> What Is Common Between Both Extractions</h2>
+
+    <div class="common-list">
+      <div class="common-item">
+        <strong class="title">1. Top-Level Architecture &amp; 100% Surah Coverage</strong>
+        Both capture the exact same <strong>14 Chapters</strong> (<span class="ar" dir="rtl" lang="ar">الباب الأول</span> through <span class="ar" dir="rtl" lang="ar">الباب الرابع عشر</span>) across pages 3–32, and both achieve <strong>114 / 114 Surah coverage (100%)</strong> once AGY's parenthesized range format (<code>Surah/(from-to)</code>) is parsed.
+      </div>
+
+      <div class="common-item">
+        <strong class="title">2. Global Canonical Ayah Overlap (96.32% Jaccard)</strong>
+        <strong>5,970 common unique Ayahs</strong> out of <strong>6,198</strong> union. Only <strong>17</strong> unique Ayahs are AGY-only (several stemming from hallucinations/mis-parses), while <strong>211</strong> are CLAUDE-only (reflecting AGY's collapsed mega-topics and dropped ranges).
+      </div>
+
+      <div class="common-item">
+        <strong class="title">3. Matched Topic-Level Agreement (466 Pairs)</strong>
+        <strong>466 topic pairs</strong> matched within the same chapter (<strong>266</strong> exact normalized title matches + <strong>200</strong> fuzzy/Ayah-overlap matches). <strong>244 / 466 (52.4%)</strong> have <strong>100% identical expanded Ayah sets</strong>. Across all 466 matched pairs: <strong>11,430</strong> common Ayah mappings, <strong>3,809</strong> AGY-only, <strong>4,598</strong> CLAUDE-only (dominated by Page 28–29 column swap &amp; Page 7 hallucination).
+      </div>
+
+      <div class="common-item">
+        <strong class="title">4. Authentic Large Narrative Ranges (Chapter 14)</strong>
+        Both agree closely on the authentic multi-Ayah narrative ranges in <span class="ar" dir="rtl" lang="ar">تذكيره صلى الله عليه وسلم بقصص الأقوام السابقة</span> (e.g., <code>7:59–156</code>, <code>11:25–102</code>, <code>12:3–103</code>, <code>18:60–102</code>, <code>20:9–99</code>, <code>21:51–91</code>, <code>26:10–68</code>, <code>26:104–192</code>, <code>27:7–59</code>, <code>28:3–56</code>), all verified directly on PDF page 30.
+      </div>
+
+      <div class="common-item">
+        <strong class="title">5. 16 Shared Invalid References (Printed-Book Fingerprint)</strong>
+        Both extractions independently produced <strong>16 identical out-of-bounds references</strong>—providing a high-confidence fingerprint of <strong>genuine printed-book misprints</strong> in <code>muallim-tajwid معجم مواضيع القرأن.pdf</code> (detailed in Section 4.1).
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="differences">
+    <h2><span class="sec-num">3</span> Detailed Differences Between <code>AGY-extract</code> and <code>CLAUDE-extract</code></h2>
+
+    <h3>3.1 Chapter-by-Chapter Breakdown</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="ctr">Ch #</th>
+            <th>Chapter Title</th>
+            <th class="num">AGY Topics</th>
+            <th class="num">AGY Refs</th>
+            <th class="num">CLAUDE Topics</th>
+            <th class="num">CLAUDE Refs</th>
+            <th>Refs Comparison</th>
+            <th class="ctr">Pages</th>
+            <th>Primary Cause of Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ctr">1</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الأول: أركان الإسلام</span></td>
+            <td class="num">116</td>
+            <td class="num">3,598</td>
+            <td class="num"><strong>292</strong></td>
+            <td class="num">2,827</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:78.6%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:100%"></div></div></div></div></td>
+            <td class="ctr">3–11</td>
+            <td>AGY collapsed 80 <span class="ar" dir="rtl" lang="ar">الصفات المضافة</span> + 96 <span class="ar" dir="rtl" lang="ar">الصفات المفردة</span> into 2 mega-topics, duplicated <span class="ar" dir="rtl" lang="ar">الجاهلون بالدين</span>, and hallucinated extra refs on p. 7</td>
+          </tr>
+          <tr>
+            <td class="ctr">2</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الثاني: الإيمان</span></td>
+            <td class="num">96</td>
+            <td class="num">1,987</td>
+            <td class="num"><strong>138</strong></td>
+            <td class="num">2,475</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:68.8%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:55.2%"></div></div></div></div></td>
+            <td class="ctr">11–17</td>
+            <td>AGY collapsed 21 <span class="ar" dir="rtl" lang="ar">أسماء الجنة</span> + 22 <span class="ar" dir="rtl" lang="ar">أسماء النار</span> into 2 mega-topics and dropped/merged 55 subtopics</td>
+          </tr>
+          <tr>
+            <td class="ctr">3</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الثالث: العلوم</span></td>
+            <td class="num">12</td>
+            <td class="num">90</td>
+            <td class="num">12</td>
+            <td class="num">92</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:2.6%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:2.5%"></div></div></div></div></td>
+            <td class="ctr">18</td>
+            <td>Nearly identical (12 vs 12 topics)</td>
+          </tr>
+          <tr>
+            <td class="ctr">4</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الرابع: العمل (أس الحياة)</span></td>
+            <td class="num">16</td>
+            <td class="num">638</td>
+            <td class="num"><strong>40</strong></td>
+            <td class="num">637</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:17.7%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:17.7%"></div></div></div></div></td>
+            <td class="ctr">18–20</td>
+            <td>AGY collapsed 6 <span class="ar" dir="rtl" lang="ar">حركة المال</span> topics and merged/skipped <span class="ar" dir="rtl" lang="ar">النكاح</span> &amp; <span class="ar" dir="rtl" lang="ar">الحرب والقتال</span> subtopics (p. 19)</td>
+          </tr>
+          <tr>
+            <td class="ctr">5</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الخامس: الدعوة إلى الله</span></td>
+            <td class="num">10</td>
+            <td class="num">186</td>
+            <td class="num">10</td>
+            <td class="num">185</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:5.1%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:5.2%"></div></div></div></div></td>
+            <td class="ctr">20</td>
+            <td>Nearly identical (10 vs 10 topics)</td>
+          </tr>
+          <tr>
+            <td class="ctr">6</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب السادس: الجهاد</span></td>
+            <td class="num">23</td>
+            <td class="num">223</td>
+            <td class="num">23</td>
+            <td class="num">220</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:6.1%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:6.2%"></div></div></div></div></td>
+            <td class="ctr">20–21</td>
+            <td>Nearly identical (23 vs 23 topics)</td>
+          </tr>
+          <tr>
+            <td class="ctr">7</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب السابع: الإنسان والعلاقات الاجتماعية</span></td>
+            <td class="num">44</td>
+            <td class="num">641</td>
+            <td class="num">44</td>
+            <td class="num">681</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:18.9%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:17.8%"></div></div></div></div></td>
+            <td class="ctr">21–23</td>
+            <td>Same topic count; CLAUDE captures +40 refs</td>
+          </tr>
+          <tr>
+            <td class="ctr">8</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الثامن: العلاقات الأخلاقية</span></td>
+            <td class="num">37</td>
+            <td class="num">515</td>
+            <td class="num">37</td>
+            <td class="num">627</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:17.4%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:14.3%"></div></div></div></div></td>
+            <td class="ctr">23–24</td>
+            <td>Same topic count; CLAUDE captures +112 refs</td>
+          </tr>
+          <tr>
+            <td class="ctr">9</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب التاسع: تنظيم العلاقات المالية</span></td>
+            <td class="num">12</td>
+            <td class="num">200</td>
+            <td class="num">13</td>
+            <td class="num">252</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:7.0%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:5.6%"></div></div></div></div></td>
+            <td class="ctr">24–25</td>
+            <td>AGY missing <span class="ar" dir="rtl" lang="ar">٤ ـ جحود الأغنياء</span> (p. 25) + 52 refs</td>
+          </tr>
+          <tr>
+            <td class="ctr">10</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب العاشر: العلاقات القضائية</span></td>
+            <td class="num">28</td>
+            <td class="num">220</td>
+            <td class="num">28</td>
+            <td class="num">223</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:6.2%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:6.1%"></div></div></div></div></td>
+            <td class="ctr">25–26</td>
+            <td>Nearly identical (28 vs 28 topics)</td>
+          </tr>
+          <tr>
+            <td class="ctr">11</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الحادي عشر: العلاقات السياسية</span></td>
+            <td class="num">6</td>
+            <td class="num">35</td>
+            <td class="num">6</td>
+            <td class="num">36</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:1.0%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:1.0%"></div></div></div></div></td>
+            <td class="ctr">26</td>
+            <td>Nearly identical (6 vs 6 topics)</td>
+          </tr>
+          <tr>
+            <td class="ctr">12</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الثاني عشر: القصص القرآني</span></td>
+            <td class="num">51</td>
+            <td class="num">303</td>
+            <td class="num">51</td>
+            <td class="num">347</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:9.6%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:8.4%"></div></div></div></div></td>
+            <td class="ctr">26–27</td>
+            <td>Same topic count; AGY differs on 2 Musa subtopics (<span class="ar" dir="rtl" lang="ar">أم موسى، قوم موسى</span> vs <span class="ar" dir="rtl" lang="ar">السحرة، قارون</span>)</td>
+          </tr>
+          <tr>
+            <td class="ctr">13</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الثالث عشر: الديانات السابقة</span></td>
+            <td class="num">22</td>
+            <td class="num">225</td>
+            <td class="num">22</td>
+            <td class="num">225</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:6.3%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:6.3%"></div></div></div></div></td>
+            <td class="ctr">27–28</td>
+            <td>Identical counts (22 topics, 225 refs)</td>
+          </tr>
+          <tr>
+            <td class="ctr">14</td>
+            <td><span class="ar" dir="rtl" lang="ar">الباب الرابع عشر: تنوع الخطاب الإلهي</span></td>
+            <td class="num">28</td>
+            <td class="num">1,504</td>
+            <td class="num">28</td>
+            <td class="num">1,745</td>
+            <td><div class="mini-bars"><div class="mini-bar-row"><span>C</span><div class="mini-track"><div class="mini-fill-claude" style="width:48.5%"></div></div></div><div class="mini-bar-row"><span>A</span><div class="mini-track"><div class="mini-fill-agy" style="width:41.8%"></div></div></div></div></td>
+            <td class="ctr">28–32</td>
+            <td>AGY swapped Page 29 columns between Topics 1 &amp; 2 and missed ~241 refs</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="ctr">Total</td>
+            <td>14 Chapters</td>
+            <td class="num">501</td>
+            <td class="num">10,365</td>
+            <td class="num">744</td>
+            <td class="num">10,572</td>
+            <td><span style="font-size:11px;color:var(--muted);">Green = CLAUDE &bull; Gold = AGY</span></td>
+            <td class="ctr">3–32</td>
+            <td>—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <h3>3.2 Five Photographically Verified Failure Modes in <code>AGY-extract</code></h3>
+    <div class="card-grid">
+      <div class="failure-card">
+        <h4><span>1. Mega-Topic Collapse (~225+ Topics Lost)</span> <span class="badge badge-pdf">pp. 3–5, 16–19</span></h4>
+        <ul>
+          <li><span class="ar" dir="rtl" lang="ar">الصفات المضافة</span> (80 separate topics on pp. 3–4) &rarr; merged into 1 topic with only 95 refs.</li>
+          <li><span class="ar" dir="rtl" lang="ar">الصفات المفردة</span> (96 separate topics on pp. 4–5) &rarr; merged into 1 topic with only 76 refs (&lt;1 ref per divine name!).</li>
+          <li><span class="ar" dir="rtl" lang="ar">الجنة - أسماؤها</span> (21 topics on p. 16) &rarr; merged into 1 topic (44 refs).</li>
+          <li><span class="ar" dir="rtl" lang="ar">النار - أسماؤها</span> (22 topics on pp. 16–17) &rarr; merged into 1 topic (45 refs).</li>
+          <li><span class="ar" dir="rtl" lang="ar">حركة المال</span> (6 topics on p. 19) &rarr; merged into 1 topic (23 refs), alongside omitted subtopics under <span class="ar" dir="rtl" lang="ar">النكاح</span> (p. 19).</li>
+        </ul>
+      </div>
+
+      <div class="failure-card">
+        <h4><span>2. LLM Citation Hallucination</span> <span class="badge badge-pdf">PDF p. 7 Verified</span></h4>
+        <p>
+          On PDF page 7 right column, <span class="ar" dir="rtl" lang="ar">٢٠ ـ الوعد والوعيد</span> has <strong>69 printed citations</strong> ending at <code>98:6</code> (<code>CLAUDE</code>: 69 refs, exact match).
+        </p>
+        <p>
+          <code>AGY-extract</code> output <strong>323 citations</strong> (288 AGY-only!), inventing <code>2/25, 2/38, 2/39, 2/80–82</code> and Surahs <code>99–108</code> (<code>108/1</code>) absent from page 7. This confabulation explains most of AGY's <strong>159 AGY-only OOB errors</strong> (e.g., <code>32/31</code>, <code>11/125</code>, <code>50/54</code>, <code>13/106</code>, <code>67/68</code>, <code>74/79</code>, <code>84/37</code>).
+        </p>
+      </div>
+
+      <div class="failure-card">
+        <h4><span>3. RTL/LTR Column Swap &amp; Range Misattachment</span> <span class="badge badge-pdf">PDF pp. 28–29</span></h4>
+        <p>
+          On PDF p. 29, the right column continues Topic 1 (<span class="ar" dir="rtl" lang="ar">١ ـ خطاب النبي ﷺ</span>, ending at <code>114:1–6</code>) and begins Topic 2 (<span class="ar" dir="rtl" lang="ar">٢ ـ بيان أحوال الناس</span>) at the bottom, continuing across the left column. AGY swapped both columns (~947 AGY-only / 989 CLAUDE-only mismatch on Topic 1 alone!).
+        </p>
+        <p>
+          On p. 29 left col line 8, <span class="ar" dir="rtl" lang="ar">(١٠٢ - ١١٠) ـ ١٩ / (٦٦ - ٧٦)</span> (RTL: <code>18:102–110</code>, then <code>19:66–76</code>) was read LTR as <code>19/(102-110)</code> (impossible; Surah 19 max 98).
+        </p>
+      </div>
+
+      <div class="failure-card">
+        <h4><span>4. Duplicated Subsection</span> <span class="badge badge-pdf">Chapter 1</span></h4>
+        <p>
+          In Chapter 1 (<span class="ar" dir="rtl" lang="ar">الفصل الأول: التوحيد</span>), AGY duplicated <span class="ar" dir="rtl" lang="ar">الجاهلون بالدين</span> (<span class="ar" dir="rtl" lang="ar">الإعراض عنهم، قبول توبتهم</span>) as both <span class="ar" dir="rtl" lang="ar">ثانياً</span> and <span class="ar" dir="rtl" lang="ar">تاسعاً</span>.
+        </p>
+      </div>
+
+      <div class="failure-card">
+        <h4><span>5. Front-Matter Misread</span> <span class="badge badge-pdf">PDF p. 2 Verified</span></h4>
+        <p>
+          AGY misread the red calligraphic title <span class="ar" dir="rtl" lang="ar">الدكتور علي أبو الخير</span> as <span class="ar" dir="rtl" lang="ar">«الركن معالي أبو الخير»</span> and truncated the introduction's methodology points and closing Ayahs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="errata">
+    <h2><span class="sec-num">4</span> Complete Errata Registry (Quran Standard Audit)</h2>
+
+    <h3>4.1 Confirmed &amp; High-Confidence Printed-Book Misprints (16 Shared + 10 CLAUDE-Flagged Confirmed on PDF)</h3>
+    <p style="margin:0 0 8px;color:var(--muted);">
+      Every row tagged <span class="badge badge-pdf">PDF Confirmed</span> was visually verified on the rendered scan of <code>muallim-tajwid معجم مواضيع القرأن.pdf</code>.
+    </p>
+
+    <div class="toolbar">
+      <div class="filter-group" id="misprintFilters">
+        <button type="button" class="filter-btn active" data-filter="all">All (21 rows)</button>
+        <button type="button" class="filter-btn" data-filter="pdf">PDF Confirmed (12)</button>
+        <button type="button" class="filter-btn" data-filter="shared">Shared Invalid (9)</button>
+        <button type="button" class="filter-btn" data-filter="agy-yes">Present in AGY Too</button>
+      </div>
+      <input type="search" id="errataSearch" class="search-input" placeholder="Filter errata (e.g. p. 16, 57:38, Hikmah, 90:30)..." />
+    </div>
+
+    <div class="table-wrap">
+      <table id="misprintsTable">
+        <thead>
+          <tr>
+            <th class="ctr">Page (Col)</th>
+            <th>Topic (<code>CLAUDE</code>)</th>
+            <th class="ctr">Printed Citation</th>
+            <th class="ctr">Max Ayah</th>
+            <th class="ctr">In AGY?</th>
+            <th>Status</th>
+            <th>Likely Intended Reference / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-status="pdf" data-agy="no">
+            <td class="ctr">p. 7 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٢٠ ـ الوعد والوعيد</span></td>
+            <td class="ctr"><code>15:106</code></td>
+            <td class="ctr">99</td>
+            <td class="ctr">No</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">١٥ / ١٠٦</span> (Al-Hijr has 99 Ayahs)</td>
+          </tr>
+          <tr data-status="pdf" data-agy="no">
+            <td class="ctr">p. 7 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٣ ـ تنزيهه تعالى عن الشرك</span></td>
+            <td class="ctr"><code>72:50</code></td>
+            <td class="ctr">28</td>
+            <td class="ctr">No</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٧٢ / ٥٠ و ٣</span> (Al-Jinn has 28 Ayahs)</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 9 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١ ـ الدين عند الله</span></td>
+            <td class="ctr"><code>72:84</code></td>
+            <td class="ctr">28</td>
+            <td class="ctr"><strong>Yes</strong> (under <span class="ar" dir="rtl" lang="ar">تأييد رسالته</span>)</td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Al-Jinn has 28 Ayahs; check PDF p. 9</td>
+          </tr>
+          <tr data-status="pdf" data-agy="no">
+            <td class="ctr">p. 10 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">و ـ سجدات التلاوة</span></td>
+            <td class="ctr"><code>52:62</code></td>
+            <td class="ctr">49</td>
+            <td class="ctr">No</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Printed <span class="ar" dir="rtl" lang="ar">٥٢ / ٦٢</span>; clearly meant <strong><code>53:62</code></strong> (An-Najm Sajdah!)</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 15 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">أ ـ فرزهم لفئات</span></td>
+            <td class="ctr"><code>90:70</code></td>
+            <td class="ctr">20</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Al-Balad has 20 Ayahs; check PDF p. 15</td>
+          </tr>
+          <tr data-status="pdf" data-agy="yes">
+            <td class="ctr">p. 16 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">أ ـ صفاتها والتعريف بها</span></td>
+            <td class="ctr"><code>76:38</code></td>
+            <td class="ctr">31</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٧٦ / ٥ و ٣٨</span> (Al-Insan has 31 Ayahs)</td>
+          </tr>
+          <tr data-status="pdf" data-agy="no">
+            <td class="ctr">p. 16 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">ب ـ أصحابها ومنازلهم</span></td>
+            <td class="ctr"><code>42:69</code>, <code>42:73</code></td>
+            <td class="ctr">53</td>
+            <td class="ctr">No</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٤٢ / ٧ و ٢٢ و ٤٣ و ٦٩ و ٧٣</span>; likely meant <strong><code>43:69, 73</code></strong> (Az-Zukhruf!)</td>
+          </tr>
+          <tr data-status="pdf" data-agy="yes">
+            <td class="ctr">p. 16 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">ب ـ أصحابها ومنازلهم</span></td>
+            <td class="ctr"><code>76:38</code></td>
+            <td class="ctr">31</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٧٦ / ٥ و ٣٨</span> (repeated misprint)</td>
+          </tr>
+          <tr data-status="pdf" data-agy="yes">
+            <td class="ctr">p. 16 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٢١ ـ يمين</span></td>
+            <td class="ctr"><code>57:38</code>, <code>57:90</code>, <code>57:91</code></td>
+            <td class="ctr">29</td>
+            <td class="ctr"><strong>Yes</strong> (all 3)</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٥٧ / ٢٧ و ٣٨ و ٩٠ و ٩١</span>; clearly meant <strong><code>56:27, 38, 90, 91</code></strong> (Al-Waqi'ah — <span class="ar" dir="rtl" lang="ar">أصحاب اليمين</span>!)</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 17 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١٤ ـ السعير</span></td>
+            <td class="ctr"><code>14:55</code></td>
+            <td class="ctr">52</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Ibrahim has 52 Ayahs; check PDF p. 17</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 17 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">أ ـ سلوكه ووظيفته</span> (<span class="ar" dir="rtl" lang="ar">الشيطان</span>)</td>
+            <td class="ctr"><code>59:107</code></td>
+            <td class="ctr">24</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Al-Hashr has 24 Ayahs; check PDF p. 17</td>
+          </tr>
+          <tr data-status="pdf" data-agy="yes">
+            <td class="ctr">p. 19 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٣ ـ الربا</span></td>
+            <td class="ctr"><code>2:289</code></td>
+            <td class="ctr">286</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٢ / ٢٧٥ و ٢٨٩</span>; likely meant <strong><code>2:278</code> or <code>2:279</code></strong></td>
+          </tr>
+          <tr data-status="pdf" data-agy="no">
+            <td class="ctr">p. 19 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١ ـ القتال في المسجد الحرام...</span></td>
+            <td class="ctr"><code>2:291</code></td>
+            <td class="ctr">286</td>
+            <td class="ctr">No</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٢ / ٢٩١ و ١٩٤ و ٢١٧</span>; clearly meant <strong><code>2:191</code></strong></td>
+          </tr>
+          <tr data-status="pdf" data-agy="yes">
+            <td class="ctr">p. 20 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">أ ـ ضرورة هديوية على المؤهلين للدعوة</span></td>
+            <td class="ctr"><code>97:9</code></td>
+            <td class="ctr">5</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٩٧ / ٩</span>; likely meant <strong><code>87:9</code></strong> (<span class="ar" dir="rtl" lang="ar">فذكر إن نفعت الذكرى</span>)</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 21 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١ ـ قوانين وحدود حربية</span></td>
+            <td class="ctr"><code>8:87</code></td>
+            <td class="ctr">75</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Al-Anfal has 75 Ayahs; check PDF p. 21</td>
+          </tr>
+          <tr data-status="pdf" data-agy="yes">
+            <td class="ctr">p. 23 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٤ ـ الحكمة</span></td>
+            <td class="ctr"><code>5:129, 151, 231, 251, 269</code></td>
+            <td class="ctr">120</td>
+            <td class="ctr"><strong>Yes</strong> (<code>5:129</code>)</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٥ / ١٢٩ و ١٥١ و ٢٣١ و ٢٥١ و ٢٦٩</span>; clearly meant <strong>Surah <code>2</code> Al-Baqarah</strong> (<code>2:129, 151, 231, 251, 269</code> — the 5 Hikmah Ayahs!)</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 24 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١٠ ـ الرياء</span></td>
+            <td class="ctr"><code>2:364</code></td>
+            <td class="ctr">286</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Likely printed typo for <strong><code>2:264</code></strong> (<span class="ar" dir="rtl" lang="ar">كالذي ينفق ماله رئاء الناس</span>!)</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 25 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١ ـ القصاص والجزاء</span></td>
+            <td class="ctr"><code>16:216</code></td>
+            <td class="ctr">128</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Likely printed typo for <strong><code>16:126</code></strong> (<span class="ar" dir="rtl" lang="ar">وإن عاقبتم فعاقبوا بمثل...</span>!)</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 26 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">د ـ الحكم</span></td>
+            <td class="ctr"><code>35:154</code></td>
+            <td class="ctr">45</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Fatir has 45 Ayahs; check PDF p. 26</td>
+          </tr>
+          <tr data-status="shared" data-agy="yes">
+            <td class="ctr">p. 26 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">أ ـ قومه</span> (<span class="ar" dir="rtl" lang="ar">نوح</span>)</td>
+            <td class="ctr"><code>36:105</code></td>
+            <td class="ctr">83</td>
+            <td class="ctr"><strong>Yes</strong></td>
+            <td><span class="badge badge-shared">Shared Invalid</span></td>
+            <td>Likely printed typo for <strong><code>26:105</code></strong> (<span class="ar" dir="rtl" lang="ar">كذبت قوم نوح المرسلين</span>!)</td>
+          </tr>
+          <tr data-status="pdf" data-agy="no">
+            <td class="ctr">p. 28 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">ب ـ جرأتهم على الله ونقض العهد</span></td>
+            <td class="ctr"><code>90:30</code>, <code>90:31</code></td>
+            <td class="ctr">20</td>
+            <td class="ctr">No</td>
+            <td><span class="badge badge-pdf">PDF Confirmed</span></td>
+            <td>Literally printed <span class="ar" dir="rtl" lang="ar">٩٠ / ٣٠ و ٣١</span>; clearly meant <strong><code>9:30, 31</code></strong> (At-Tawbah!)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 CLAUDE-Only Invalid References (Parser/OCR Bugs &amp; Pending PDF Checks)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="ctr">Page (Col)</th>
+            <th>Topic (<code>CLAUDE</code>)</th>
+            <th>Invalid Ref(s)</th>
+            <th>Root Cause / Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ctr">p. 30 (right/left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٦ ـ خطاب قومه ﷺ</span> (<code>t0843</code>)</td>
+            <td><code>71:73–90</code>, <code>71:102–110</code>, <code>71:113</code>, <code>71:114</code>, <code>71:125–129</code></td>
+            <td><span class="badge badge-bug">Confirmed Parser Bug</span> Book prints <span class="ar" dir="rtl" lang="ar">٩ / ... و (٤٢ - ٧١) و (٧٣ - ٩٠)...</span> — parser mistook <code>71</code> at end of range <code>(42-71)</code> as Surah 71! <strong>Fix:</strong> reassign all 5 ranges/Ayahs back to <strong>Surah 9 (At-Tawbah)</strong> (all valid, max 129).</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 30 (right/left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٦ ـ خطاب قومه ﷺ</span> (<code>t0843</code>)</td>
+            <td><code>39:0</code> (&times;2), <code>39:79–85</code>, unclear range <code>[175, 79]</code> in Surah 7</td>
+            <td><span class="badge badge-bug">CLAUDE OCR Bug</span> <code>7:(175-179)</code> mis-OCR'd as <code>[175, 79]</code>; <code>39:79–85</code> &amp; <code>39:0</code> need 1-line check on p. 30 left column (<code>41:(79-85)</code>? Verify <code>39</code> vs <code>40</code> on p. 30).</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 32 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٦ ـ خطابه تعالى لعباده</span> (<code>t0868</code>)</td>
+            <td><code>43:8555</code></td>
+            <td><span class="badge badge-bug">Confirmed OCR Bug</span> Book prints <span class="ar" dir="rtl" lang="ar">٢٩ / ٥٦ ـ ٤٣ / ٦٨</span> followed by decorative <code>* * * * *</code> ornament. <strong>Fix:</strong> replace <code>43:8555</code> with <strong><code>43:68</code></strong>.</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 28–29 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١ ـ خطاب النبي ﷺ</span> (<code>t0838</code>)</td>
+            <td><code>75:676</code></td>
+            <td><span class="badge badge-bug">Confirmed OCR Merge</span> Merged digits across <span class="ar" dir="rtl" lang="ar">٧٥</span> / <span class="ar" dir="rtl" lang="ar">٧٦</span> separator. <strong>Fix:</strong> inspect p. 29 right col line 17 and split into exact <code>75:...</code> and <code>76:...</code> citations.</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 17 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">د ـ الفؤاد</span> (<code>t0468</code>)</td>
+            <td><code>28:0</code></td>
+            <td><span class="badge badge-bug">CLAUDE OCR Bug</span> Misread <span class="ar" dir="rtl" lang="ar">١٠</span> (<code>28:10</code> — <span class="ar" dir="rtl" lang="ar">وأصبح فؤاد أم موسى فارغاً</span>!) as <code>0</code>. <strong>Fix:</strong> verify on PDF p. 17 and change to <code>28:10</code>.</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 3 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٢ ـ وحدانيته تعالى</span> (<code>t0005</code>)</td>
+            <td><code>65:23</code></td>
+            <td>Verify on PDF p. 3 (likely <code>65:12</code> or <code>59:23</code> or <code>25:2</code> misread/misprint).</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 8 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٤ ـ افتراؤهم على الله...</span> (<code>t0227</code>)</td>
+            <td><code>6:183</code></td>
+            <td>Verify on PDF p. 8 (Al-An'am max 165; check if printed <code>6:183</code> or <code>7:183</code>).</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 9 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١ ـ صفاتهم</span> (<code>t0248</code>)</td>
+            <td><code>68:55</code></td>
+            <td>Verify on PDF p. 9 (Al-Qalam max 52; check printed digit).</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 18 (right)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٢ ـ الحث على التفكر والتعقل</span> (<code>t0481</code>)</td>
+            <td><code>20:138</code></td>
+            <td>Verify on PDF p. 18 (Taha max 135; check <code>20:128</code>).</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 21 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">٣ ـ الرجل والمرأة</span> (<code>t0599</code>)</td>
+            <td><code>57:39</code></td>
+            <td>Verify on PDF p. 21 (Al-Hadid max 29; check Surah <code>53:39</code> or <code>53:45</code>).</td>
+          </tr>
+          <tr>
+            <td class="ctr">p. 27 (left)</td>
+            <td><span class="ar" dir="rtl" lang="ar">١ ـ مواقفهم مع موسى...</span> (<code>t0816</code>)</td>
+            <td><code>87:110</code></td>
+            <td>Verify on PDF p. 27 (Al-A'la max 19; check <code>7:110</code>!).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3 CLAUDE Review Queue — Unparsed / Missing-Surah / Unreadable-Mark Items (18 Topics in <code>review_list.csv</code>)</h3>
+    <p style="margin:0 0 8px;">
+      In addition to the 46 invalid references, <code>CLAUDE-extract/review_list.csv</code> proactively flags <strong>18 topics</strong> where the OCR/parser dropped a Surah number or hit a blurred scan mark (0 invalid refs emitted, but potentially missing valid citations):
+    </p>
+    <ul class="review-list">
+      <li><strong>Pages 3–5 (Divine Attributes &amp; Names — 12 topics):</strong> <code>t0004</code> (merged Surah <code>3944</code> &rarr; clearly <code>39:44</code>!), <code>t0013</code> (Ayah <code>6</code> missing Surah + unreadable mark), <code>t0031</code>, <code>t0049</code>, <code>t0059</code>, <code>t0067</code>, <code>t0075</code>, <code>t0079</code>, <code>t0084</code>, <code>t0092</code>, <code>t0098</code>, <code>t0115</code>, <code>t0156</code>.</li>
+      <li><strong>Page 6 (<code>t0201</code> <span class="ar" dir="rtl" lang="ar">أ ـ حمده وتسبيحه تعالى</span>):</strong> Ayah <code>3</code> missing Surah, invalid Surah <code>119</code> (likely <code>110:3</code> or <code>17:44</code> merged).</li>
+      <li><strong>Page 11 (<code>t0308</code> <span class="ar" dir="rtl" lang="ar">١ ـ فرضية الحج وآدابه</span>):</strong> Ayahs <code>158, 189, 196, 200, 203</code> missing Surah &rarr; <strong>all 5 are famous Hajj Ayahs in Surah <code>2</code> (Al-Baqarah: 158, 189, 196, 200, 203)!</strong> Only the leading <span class="ar" dir="rtl" lang="ar">٢ /</span> was missed by OCR!</li>
+      <li><strong>Page 18 (<code>t0492</code> <span class="ar" dir="rtl" lang="ar">٢ ـ الفلك</span>, <code>t0495</code> <span class="ar" dir="rtl" lang="ar">١ ـ الثبات على المبدأ</span>):</strong> merged Surah <code>1716</code> (<code>17:66</code>? check PDF p. 18), Ayah <code>146</code> missing Surah (likely <code>3:146</code>!).</li>
+      <li><strong>Page 24 (<code>t0687</code> <span class="ar" dir="rtl" lang="ar">١ ـ وظيفة المال وفتنته</span>):</strong> Ayahs <code>155, 188, 279</code> missing Surah &rarr; <strong>all 3 are in Surah <code>2</code> (Al-Baqarah: 155, 188, 279)!</strong></li>
+      <li><strong>Page 27 (<code>t0794</code> <span class="ar" dir="rtl" lang="ar">٢٤ ـ قارون</span>):</strong> Ayahs <code>76, 83</code> missing Surah &rarr; <strong>both are in Surah <code>28</code> (Al-Qasas: 76, 83)!</strong></li>
+      <li><strong>Page 29 (<code>t0839</code> <span class="ar" dir="rtl" lang="ar">٢ ـ بيان أحوال الناس</span>):</strong> unclear range <code>[8, 0, 1]</code> in Surah 74.</li>
+    </ul>
+
+    <h3>4.4 In-Topic Duplicate Citations</h3>
+    <ul class="review-list">
+      <li><strong><code>CLAUDE-extract</code> (4 duplicates):</strong> <code>p.14</code> <span class="ar" dir="rtl" lang="ar">د ـ ملائكة الرحمة</span> (<code>13:24</code>), <code>p.14</code> <span class="ar" dir="rtl" lang="ar">أ ـ بيان حقيقته وارتباطه بالكتب السابقة</span> (<code>26:2</code>), <code>p.21</code> <span class="ar" dir="rtl" lang="ar">٢ ـ تكريمه وإنعام الله عليه</span> (<code>16:4</code>), <code>p.30</code> <span class="ar" dir="rtl" lang="ar">٦ ـ خطاب قومه ﷺ</span> (<code>39:0</code>).</li>
+      <li><strong><code>AGY-extract</code> (1 duplicate):</strong> Ch.14 <span class="ar" dir="rtl" lang="ar">بيان أحوال الناس...</span> (<code>33/29</code>).</li>
+    </ul>
+
+    <h3>4.5 Summary of <code>AGY-extract</code> Out-of-Bounds Errors (175 Total)</h3>
+    <div class="callout danger" style="margin-bottom:0;">
+      <div class="callout-title">175 Out-of-Bounds Errors in <code>AGY-extract</code></div>
+      <ul style="margin:4px 0 0;padding-left:20px;">
+        <li><strong>16</strong> are shared printed-book misprints (Section 4.1).</li>
+        <li><strong>159</strong> are <strong>AGY-only out-of-bounds errors</strong>, concentrated in Chapter 2 (<strong>66</strong>), Chapter 14 (<strong>32</strong>), Chapter 1 (<strong>29</strong>), and Chapter 7 (<strong>15</strong>), driven by LLM memory confabulation and RTL range-boundary errors.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="action-plan">
+    <h2><span class="sec-num">5</span> Recommended Action Plan</h2>
+
+    <div class="phase-list">
+      <div class="phase-card">
+        <h4>Step 1 — Adopt <code>CLAUDE-extract</code> as the Official Extraction Baseline</h4>
+        <p style="margin:0;">
+          Use <code>CLAUDE-extract</code> as the official source baseline for <span class="ar" dir="rtl" lang="ar">معجم مواضيع القرآن الكريم</span> (32 pages), and archive <code>AGY-extract</code> as a benchmark reference only (just as <code>gemini-extract</code> was archived alongside <code>claude-extraction</code> for Book 1).
+        </p>
+      </div>
+
+      <div class="phase-card">
+        <h4>Phase A — Deterministic Cleanup of CLAUDE OCR/Parser Bugs (~25 Targeted Fixes Against PDF)</h4>
+        <ul>
+          <li>Fix the 5 confirmed high-impact OCR/parser bugs (<code>p.30</code> Surah <code>71</code> &rarr; <code>9</code>, <code>p.32</code> <code>43:8555</code> &rarr; <code>43:68</code>, <code>p.29</code> <code>75:676</code>, <code>p.17</code> <code>28:0</code> &rarr; <code>28:10</code>, <code>p.3</code> <code>3944</code> &rarr; <code>39:44</code>).</li>
+          <li>Restore the missed leading Surah numbers on pages 11 (<code>2:158, 189, 196, 200, 203</code>), 18 (<code>3:146</code>), 24 (<code>2:155, 188, 279</code>), and 27 (<code>28:76, 83</code>) after 1-minute PDF spot verification.</li>
+          <li>Visually verify the remaining ~12 unreadable marks on pages 3–5 and ~6 single-ref OOB candidates (<code>p.3, 8, 9, 18, 21, 27</code>) directly on rendered PDF scans.</li>
+          <li>Deduplicate the 4 in-topic duplicate citations.</li>
+        </ul>
+      </div>
+
+      <div class="phase-card gold">
+        <h4>Phase B — Document Genuine Printed-Book Misprints Faithfully (Following Project Policy)</h4>
+        <p style="margin:0;">
+          Keep the ~22 confirmed printed-book misprints (e.g., <code>2:289</code>, <code>2:291</code>, <code>5:129–269</code>, <code>52:62</code>, <code>57:38/90/91</code>, <code>76:38</code>, <code>90:30–31</code>, <code>97:9</code>) documented in <code>confirmed_source_misprints</code> metadata with <code>is_erratum: true</code> and scholarly notes (matching how <code>77:78</code> is handled in Book 1) rather than silently altering the historical printed source.
+        </p>
+      </div>
+
+      <div class="phase-card info">
+        <h4>Phase C — Convert to Marqoom Standard Schema &amp; Integrate (Optional v3.0 / Multi-Book Expansion)</h4>
+        <p style="margin:0;">
+          Rename <code>"sura"</code> &rarr; <code>"surah_number"</code><!-- terminology: ignore -->, add <code>"riwayah": "hafs_an_asim"</code>, validate with <code>pre-commit</code> (<code>quranic-data</code> + <code>quranic-terminology</code>), and decide whether to publish <span class="ar" dir="rtl" lang="ar">معجم مواضيع القرآن الكريم</span> as a <strong>second dataset/book source</strong> alongside Book 1 (potentially raising combined Quranic Ayah coverage from <strong>88.74%</strong> to <strong>&gt;99.4%</strong>!).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="phase-a-showcase">
+    <h2><span class="sec-num">6</span> Phase A Human-in-the-Loop Sign-Off &amp; Accuracy Showcase (2026-12-04)</h2>
+    <p>
+      All <strong>53 flagged topics</strong> across <strong>26 scanned PDF pages</strong> were visually verified by the project maintainer via
+      <a href="PHASE_A_REVIEW_LOOP.html">PHASE_A_REVIEW_LOOP.html</a> (recorded in <code>phase_a_decisions.json</code>).
+      A full line-by-line page-30 audit of <code>t0843</code> uncovered <strong>3 additional silent OCR/parser bugs</strong>
+      (<code>8:5–59 &rarr; 8:55–59</code>, <code>13:14–43</code> shifted into Surah 19, and <code>28:51–75</code> merged into Surah 27)
+      plus 1 printed-book range typo (<code>3:76–180</code> for <code>3:176–180</code>). All <strong>30 confirmed printed-book errata</strong>
+      (including <code>t0546</code>'s printed title typo <span class="ar" dir="rtl" lang="ar">«ضرورة هديوية»</span> and reviewer notes <code>15:50</code> on <code>t0211</code> &amp; <code>90:17–20</code> on <code>t0405</code>)
+      are preserved verbatim and documented in <a href="ERRATA_REPORT.html">ERRATA_REPORT.html</a> and <a href="ERRATA_REPORT.md">ERRATA_REPORT.md</a>.
+    </p>
+
+    <h3>Featured Visual Evidence (Accuracy Verification Showcase)</h3>
+    <div class="card-grid">
+      <div class="common-item">
+        <strong class="title">1. <code>t0201</code> (p. 6) — Printed <code>119:3</code> &rarr; Intended <code>110:3</code> (An-Nasr)</strong>
+        <a href="../screenshots/Screenshot%202026-12-04%20012756.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20012756.png" alt="t0201 visual audit showcase" style="width:100%;border-radius:8px;border:1px solid var(--border);margin-top:6px;" /></a>
+      </div>
+      <div class="common-item">
+        <strong class="title">2. <code>t0288</code> (p. 10–11) — Printed <code>52:62</code> &rarr; Intended <code>53:62</code> (An-Najm Sajdah)</strong>
+        <a href="../screenshots/Screenshot%202026-12-04%20014328.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20014328.png" alt="t0288 visual audit showcase" style="width:100%;border-radius:8px;border:1px solid var(--border);margin-top:6px;" /></a>
+      </div>
+      <div class="common-item">
+        <strong class="title">3. <code>t0599</code> (p. 21–22) — Printed <code>57:39</code> &rarr; Intended <code>75:39</code> (Al-Qiyamah)</strong>
+        <a href="../screenshots/Screenshot%202026-12-04%20020706.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20020706.png" alt="t0599 visual audit showcase" style="width:100%;border-radius:8px;border:1px solid var(--border);margin-top:6px;" /></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Generated from <code>mujam_mawadi_alquran/COMPARISON_AUDIT_REPORT.md</code> &bull; Branch <code>feat/mujam-mawadi-audit</code> &bull; Validated against Kufic Hafs 'an 'Asim (114 Surahs, 6,236 Ayahs)
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    // Theme toggle
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('mujam-audit-theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.setAttribute('data-theme', 'dark');
+      btn.textContent = 'Light Mode';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('mujam-audit-theme', isDark ? 'light' : 'dark');
+      btn.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    });
+
+    // Errata filter + search
+    const filters = document.querySelectorAll('#misprintFilters .filter-btn');
+    const search = document.getElementById('errataSearch');
+    const rows = Array.from(document.querySelectorAll('#misprintsTable tbody tr'));
+    let activeFilter = 'all';
+
+    function applyFilter() {
+      const q = search.value.trim().toLowerCase();
+      rows.forEach((tr) => {
+        const st = tr.dataset.status;
+        const agy = tr.dataset.agy;
+        let ok = true;
+        if (activeFilter === 'pdf') ok = st === 'pdf';
+        else if (activeFilter === 'shared') ok = st === 'shared';
+        else if (activeFilter === 'agy-yes') ok = agy === 'yes';
+
+        if (ok && q) {
+          ok = tr.textContent.toLowerCase().includes(q);
+        }
+        tr.style.display = ok ? '' : 'none';
+      });
+    }
+
+    filters.forEach((b) => {
+      b.addEventListener('click', () => {
+        filters.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        activeFilter = b.dataset.filter;
+        applyFilter();
+      });
+    });
+
+    search.addEventListener('input', applyFilter);
+  })();
+</script>
+</body>
+</html>

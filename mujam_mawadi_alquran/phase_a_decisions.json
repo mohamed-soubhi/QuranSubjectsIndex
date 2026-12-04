@@ -1,0 +1,376 @@
+{
+  "reviewed_at": "2026-12-04T02:04:39.438Z",
+  "decisions": [
+    {
+      "topic_id": "t0004",
+      "group": "ocr_fix",
+      "page": 3,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0308",
+      "group": "ocr_fix",
+      "page": 11,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0371",
+      "group": "ocr_fix",
+      "page": 14,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0468",
+      "group": "ocr_fix",
+      "page": 17,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0492",
+      "group": "ocr_fix",
+      "page": 18,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0495",
+      "group": "ocr_fix",
+      "page": 18,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0687",
+      "group": "ocr_fix",
+      "page": 24,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0794",
+      "group": "ocr_fix",
+      "page": 27,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0838",
+      "group": "ocr_fix",
+      "page": 28,
+      "decision": "needs_edit",
+      "note": "أيضا 76:(23-26)"
+    },
+    {
+      "topic_id": "t0839",
+      "group": "ocr_fix",
+      "page": 29,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0843",
+      "group": "ocr_fix",
+      "page": 30,
+      "decision": "needs_edit",
+      "note": "بحاجة الى مراجعة الصفحة كاملة"
+    },
+    {
+      "topic_id": "t0868",
+      "group": "ocr_fix",
+      "page": 32,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0005",
+      "group": "printed_misprint",
+      "page": 3,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0201",
+      "group": "printed_misprint",
+      "page": 6,
+      "decision": "approved",
+      "note": "أضف هذه كمثال واضح لخطأ تم ادراكه و تصحيحه وقد قمت بأضافه صورة لها ايصا لاستدلال بها في تقرير الدقة"
+    },
+    {
+      "topic_id": "t0211",
+      "group": "printed_misprint",
+      "page": 7,
+      "decision": "approved",
+      "note": "ربما سورة الحجر (15) - الآية 50 اضفها كملاحظة فقط"
+    },
+    {
+      "topic_id": "t0219",
+      "group": "printed_misprint",
+      "page": 7,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0227",
+      "group": "printed_misprint",
+      "page": 8,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0248",
+      "group": "printed_misprint",
+      "page": 9,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0255",
+      "group": "printed_misprint",
+      "page": 9,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0288",
+      "group": "printed_misprint",
+      "page": 10,
+      "decision": "approved",
+      "note": "أضفتها أيضا كصورة للاستدلال بها "
+    },
+    {
+      "topic_id": "t0353",
+      "group": "printed_duplicate",
+      "page": 14,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0405",
+      "group": "printed_misprint",
+      "page": 15,
+      "decision": "approved",
+      "note": "90:17–20"
+    },
+    {
+      "topic_id": "t0411",
+      "group": "printed_misprint",
+      "page": 16,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0412",
+      "group": "printed_misprint",
+      "page": 16,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0434",
+      "group": "printed_misprint",
+      "page": 16,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0454",
+      "group": "printed_misprint",
+      "page": 17,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0473",
+      "group": "printed_misprint",
+      "page": 17,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0481",
+      "group": "printed_misprint",
+      "page": 18,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0517",
+      "group": "printed_misprint",
+      "page": 19,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0529",
+      "group": "printed_misprint",
+      "page": 19,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0546",
+      "group": "printed_misprint",
+      "page": 20,
+      "decision": "approved",
+      "note": "أيضا الاشارة إلى ان العنوان يحتوى على خطأ طباعي \"ضرورة هديوية على المؤهلين للدعوة\" "
+    },
+    {
+      "topic_id": "t0567",
+      "group": "printed_misprint",
+      "page": 21,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0591",
+      "group": "printed_duplicate",
+      "page": 21,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0599",
+      "group": "printed_misprint",
+      "page": 21,
+      "decision": "approved",
+      "note": "أضفت أيضا صورة لها لاضافتها للتقرير التدقيق"
+    },
+    {
+      "topic_id": "t0650",
+      "group": "printed_misprint",
+      "page": 23,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0680",
+      "group": "printed_misprint",
+      "page": 24,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0717",
+      "group": "printed_misprint",
+      "page": 25,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0738",
+      "group": "printed_misprint",
+      "page": 26,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0755",
+      "group": "printed_misprint",
+      "page": 26,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0816",
+      "group": "printed_misprint",
+      "page": 27,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0830",
+      "group": "printed_misprint",
+      "page": 28,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0013",
+      "group": "false_alarm",
+      "page": 3,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0031",
+      "group": "false_alarm",
+      "page": 3,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0049",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0059",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0067",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0075",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0079",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0084",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0092",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0098",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0115",
+      "group": "false_alarm",
+      "page": 4,
+      "decision": "approved",
+      "note": ""
+    },
+    {
+      "topic_id": "t0156",
+      "group": "false_alarm",
+      "page": 5,
+      "decision": "approved",
+      "note": ""
+    }
+  ]
+}
