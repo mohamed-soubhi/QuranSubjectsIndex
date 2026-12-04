@@ -3,7 +3,7 @@
 > **Project:** QuranSubjectsIndex (`فهرس مواضيع القرآن الكريم` + `معجم مواضيع القرآن الكريم`)
 > **Baseline:** `main` at `e4ea634` (4 Dec 2026): Book 1 site v2.0, Book 2 pages, multi-book SQLite, combined statistics
 > **Inputs:** the project review (20 findings + 4 phone mockups) and the owner's comments on each point
-> **Status:** Approved 4 Dec 2026. Work starts with Phase 0 and Phase 1.
+> **Status:** Approved 4 Dec 2026. Phases 0 and 1 are done (PR #1). Current state and next steps: [`HANDOFF.md`](HANDOFF.md).
 
 ---
 
@@ -50,7 +50,7 @@
 
 ### Problems this plan addresses
 - Book 2 and the combined statistics are invisible from the landing page, the explorer, the sitemap and the README.
-- Book 2's public pages and data sit inside its extraction workspace (`AGY-extract/`, `CLAUDE-extract/`, Phase A files, two PDFs including a 147 MB scan).
+- Book 2's public pages and data sit inside its extraction workspace (`AGY-extract/`, `CLAUDE-extract/`, Phase A files, two PDFs including a 140 MB scan).
 - The deploy uploads the whole repository, and tests never run in CI.
 - The review's mobile, performance and clean-up findings (now also apply to the Book 2 pages, which use the same two-column layout).
 - Housekeeping: 13 files show as modified with **line-ending changes only** (`git diff --ignore-cr-at-eol` is empty). Decide whether to discard or normalize them before Phase 1 (see §6).
@@ -175,7 +175,7 @@ Same rule as Book 1's English pages: **the interface is English; the printed ind
 ## 6. Answered Questions (4 Dec 2026)
 
 1. **Line endings:** normalize the repository with `.gitattributes`, in one separate commit. ✅
-2. **Book 2 PDF (147 MB):** link it from GitHub; do not deploy it to Pages. ✅
+2. **Book 2 scan (`muallim-tajwid.pdf`, 140 MB):** link it from GitHub; do not deploy it to Pages. ✅
 3. **English:** launch Book 2 and the combined statistics in Arabic first (Phase 2), then build the English pages (Phase 2b). ✅
 4. **Explorer default:** all books, with a book flag on each result. ✅
 

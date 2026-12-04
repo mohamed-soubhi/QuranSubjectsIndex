@@ -3,7 +3,7 @@
 
 Only public files are copied: the site pages, assets/, data/, the Book 2
 pages and reports, and the files they link to. Extraction workspaces,
-scripts, tests and the 147 MB Book 2 scan stay in the repository and are
+scripts, tests and the 140 MB Book 2 scan stay in the repository and are
 never published (the scan is linked from GitHub instead).
 
 While copying, the build:
