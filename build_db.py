@@ -21,6 +21,8 @@ from src.arabic import normalize_arabic, rasm_uthmani_search_text
 from src.quran_metadata import SURAHS
 from export_topics_with_ayahs import generate_topics_with_ayahs
 from export_ayah_statistics import generate_ayah_statistics
+from mujam_mawadi_alquran.export_mujam_statistics import generate_mujam_statistics
+from export_combined_statistics import generate_combined_statistics
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(ROOT_DIR, "data", "quran_topics.db")
@@ -795,6 +797,14 @@ def build_database(db_path: str = DB_PATH) -> None:
     # Synchronize and export Ayah-level topic statistics JSON (Book 1 contract)
     print("\nEnsuring data/quran_ayah_statistics.json is up to date...")
     generate_ayah_statistics()
+
+    # Synchronize and export Book 2 Ayah-level topic statistics JSON
+    print("\nEnsuring mujam_mawadi_alquran/mujam_ayah_statistics.json is up to date...")
+    generate_mujam_statistics()
+
+    # Synchronize and export Combined Multi-Book Ayah statistics JSON
+    print("\nEnsuring data/combined_ayah_statistics.json is up to date...")
+    generate_combined_statistics()
 
 
 if __name__ == "__main__":

@@ -151,4 +151,192 @@ def test_curated_markdown_and_book_html_complete():
     assert len(re.findall(r'class="a-ref(?: a-erratum)?"', html_text)) == 10585
     assert '<div class="col-left"></div>' not in html_text
     assert '<div class="col-right"></div>' not in html_text
+    assert 'href="mujam_stats.html"' in html_text
+
+
+def test_mujam_statistics_json_and_sqlite_parity():
+    from src.db import BOOK_2_ID, get_ayah_tag_summary, get_connection, get_untagged_ayahs
+
+    stats_path = Path("mujam_mawadi_alquran/mujam_ayah_statistics.json")
+    assert stats_path.exists(), "mujam_ayah_statistics.json must be built before running tests"
+    data = json.loads(stats_path.read_text(encoding="utf-8"))
+
+    assert data["schema"] == "quranic-ayah-statistics-v1"
+    assert data["book_id"] == BOOK_2_ID
+    assert data["riwayah"] == "hafs_an_asim"
+    assert data["metadata"]["kufi_total_ayahs"] == TOTAL_AYAHS_HAFFS_KUFI
+    assert data["metadata"]["total_surahs"] == TOTAL_SURAHS
+
+    summary = data["summary"]
+    assert summary["total_ayahs"] == 6236
+    assert summary["tagged_ayahs"] == 6187
+    assert summary["untagged_ayahs"] == 49
+    assert summary["coverage_pct"] == 99.21
+    assert summary["total_tag_mappings"] == 17676
+    assert summary["single_citation_mappings"] + summary["range_citation_mappings"] == 17676
+    assert summary["total_unique_topics_citing_ayahs"] == 744
+    assert summary == get_ayah_tag_summary(book_id=BOOK_2_ID)
+
+    # Top Ayah & Top Cross-Bab Ayah
+    assert data["top_ayahs"][0]["key"] == "2:177"
+    assert data["top_ayahs"][0]["tag_count"] == 17
+    assert data["top_ayahs"][0]["major_topic_count"] == 8
+    assert data["top_cross_major_ayahs"][0]["key"] == "2:177"
+
+    # Continuous distribution summing to 6,236
+    dist = data["distribution"]
+    assert [d["tag_count"] for d in dist] == list(range(0, summary["max_tags_on_single_ayah"] + 1))
+    assert sum(d["ayah_count"] for d in dist) == 6236
+    assert dist[0]["ayah_count"] == 49
+
+    # 114 Surahs (106 with 100% coverage) & 14 Abwab
+    surahs = data["surah_stats"]
+    assert len(surahs) == 114
+    assert sum(s["tagged_ayahs"] for s in surahs) == 6187
+    assert sum(s["untagged_ayahs"] for s in surahs) == 49
+    assert sum(1 for s in surahs if s["untagged_ayahs"] == 0) == 106
+    assert len(data["major_topic_stats"]) == 14
+
+    # Untagged parity with SQLite
+    db_untagged = [f"{r['surah_number']}:{r['ayah_number']}" for r in get_untagged_ayahs(book_id=BOOK_2_ID)]
+    assert data["untagged_ayahs"] == db_untagged
+
+    # Standalone Book 2 statistics only (no Book 1 metrics mixed in)
+    assert "comparison_with_book_1" not in data
+
+    # Unique disambiguated labels across all 744 citing topics
+    labels = [t["label"] for t in data["topics"].values()]
+    assert len(labels) == 744
+    assert len(labels) == len(set(labels)), "Duplicate labels found in mujam_ayah_statistics.json"
+
+    # Per-Ayah exact parity with SQLite v_ayah_topic_stats_by_book (book_2)
+    conn = get_connection()
+    try:
+        rows = conn.execute("""
+            SELECT surah_number, ayah_number, tag_count, major_topic_count,
+                   single_tag_count, range_tag_count
+            FROM v_ayah_topic_stats_by_book
+            WHERE book_id = 'book_2'
+        """).fetchall()
+    finally:
+        conn.close()
+    assert len(rows) == 6236
+    ayahs = data["ayahs"]
+    for r in rows:
+        key = f"{r['surah_number']}:{r['ayah_number']}"
+        if r["tag_count"] == 0:
+            assert key not in ayahs
+        else:
+            rec = ayahs[key]
+            assert len(rec["t"]) == r["tag_count"]
+            assert rec["m"] == r["major_topic_count"]
+            assert rec["s"] == r["single_tag_count"]
+            assert rec["r"] == r["range_tag_count"]
+
+
+def test_mujam_stats_html_well_formed_and_wired():
+    from html.parser import HTMLParser
+
+    stats_html_path = Path("mujam_mawadi_alquran/mujam_stats.html")
+    assert stats_html_path.exists()
+    html_text = stats_html_path.read_text(encoding="utf-8")
+
+    void_tags = {"meta", "link", "br", "hr", "input", "img"}
+    stack, errors = [], []
+
+    class TagChecker(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in void_tags:
+                stack.append(tag)
+
+        def handle_endtag(self, tag):
+            if tag in void_tags:
+                return
+            if not stack or stack[-1] != tag:
+                errors.append(tag)
+            else:
+                stack.pop()
+
+    TagChecker().feed(html_text)
+    assert not stack and not errors, f"HTML errors in mujam_stats.html: unclosed={stack}, mismatched={errors}"
+
+    for expected in [
+        'mujam_ayah_statistics.json',
+        '../data/quran_text_hafs.json',
+        '../assets/quran-meta.js',
+        '../assets/topic-labels.js',
+        '../assets/ayah-popover.js',
+        '../assets/stats.js',
+        'href="mujam_book.html"',
+        'href="ERRATA_REPORT.html"',
+        'href="COMPARISON_AUDIT_REPORT.html"',
+        'href="muallim-tajwid.pdf"',
+        'href="../stats.html"',
+        'href="../combined_stats.html"',
+        'class="stats-switcher-bar"',
+        'id="distributionChart"',
+        'id="majorTopicBars"',
+        'id="surahStatsTable"',
+    ]:
+        assert expected in html_text, f"Missing expected wiring in mujam_stats.html: {expected}"
+    assert 'id="crossBookSection"' not in html_text
+
+
+def test_combined_statistics_json_and_switcher_tabs():
+    from html.parser import HTMLParser
+    from src.db import get_combined_coverage_summary
+
+    comb_json_path = Path("data/combined_ayah_statistics.json")
+    assert comb_json_path.exists(), "data/combined_ayah_statistics.json must exist"
+    data = json.loads(comb_json_path.read_text(encoding="utf-8"))
+    cov = get_combined_coverage_summary()
+
+    assert data["schema"] == "quranic-combined-ayah-statistics-v1"
+    assert data["riwayah"] == "hafs_an_asim"
+    assert data["summary"] == cov["combined"]
+    assert data["overlap"] == cov["overlap"]
+    assert data["untagged_ayahs"] == ["4:67", "5:113", "34:20", "38:46", "38:47", "38:48"]
+    assert len(data["books"]) == 2
+    assert len(data["major_topic_stats"]) == 29
+    assert len(data["surah_stats"]) == 114
+    assert sum(1 for s in data["surah_stats"] if s["untagged_ayahs"] == 0) == 110
+    assert data["top_ayahs"][0]["key"] == "2:177"
+    assert data["top_ayahs"][0]["tag_count"] == 40
+    assert data["top_ayahs"][0]["book_count"] == 2
+    assert sum(d["ayah_count"] for d in data["distribution"]) == 6236
+
+    # combined_stats.html well-formedness
+    comb_html_path = Path("combined_stats.html")
+    assert comb_html_path.exists()
+    html_text = comb_html_path.read_text(encoding="utf-8")
+    void_tags = {"meta", "link", "br", "hr", "input", "img"}
+    stack, errors = [], []
+
+    class TagChecker(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in void_tags:
+                stack.append(tag)
+
+        def handle_endtag(self, tag):
+            if tag in void_tags:
+                return
+            if not stack or stack[-1] != tag:
+                errors.append(tag)
+            else:
+                stack.pop()
+
+    TagChecker().feed(html_text)
+    assert not stack and not errors, f"HTML errors in combined_stats.html: unclosed={stack}, mismatched={errors}"
+
+    # Verify the 3-tab statistics switcher bar is present across all statistics pages
+    for page_path, expected_links in [
+        ("stats.html", ['href="stats.html"', 'href="mujam_mawadi_alquran/mujam_stats.html"', 'href="combined_stats.html"']),
+        ("stats_en.html", ['href="stats_en.html"', 'href="mujam_mawadi_alquran/mujam_stats.html"', 'href="combined_stats.html"']),
+        ("mujam_mawadi_alquran/mujam_stats.html", ['href="../stats.html"', 'href="mujam_stats.html"', 'href="../combined_stats.html"']),
+        ("combined_stats.html", ['href="stats.html"', 'href="mujam_mawadi_alquran/mujam_stats.html"', 'href="combined_stats.html"']),
+    ]:
+        txt = Path(page_path).read_text(encoding="utf-8")
+        assert 'class="stats-switcher-bar"' in txt, f"Missing switcher bar in {page_path}"
+        for lnk in expected_links:
+            assert lnk in txt, f"Missing tab link {lnk} in {page_path}"
 

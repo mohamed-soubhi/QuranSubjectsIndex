@@ -1020,6 +1020,7 @@ def build_html(doc: Dict[str, Any]) -> str:
       <a class="nav-brand-title" href="#page-2">معجم مواضيع القرآن الكريم</a>
       <div class="nav-center-menu">
         <a class="nav-link active" href="mujam_book.html">الكتاب (الأصل الورقي)</a>
+        <a class="nav-link" href="mujam_stats.html">الإحصائيات</a>
         <a class="nav-link" href="ERRATA_REPORT.html">تقرير الاستدراكات (30)</a>
         <a class="nav-link" href="COMPARISON_AUDIT_REPORT.html">تقرير المقارنة</a>
         <a class="nav-link" href="muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
@@ -1232,7 +1233,8 @@ def build_html(doc: Dict[str, Any]) -> str:
           return `<button type="button" class="popover-tag-chip ${{isCur ? 'popover-tag-current' : ''}}" data-jump-tid="${{tid}}" title="${{esc(tip)}}">${{esc(label)}}</button>`;
         }}).join('');
         const extra = tids.length > 12 ? `<span class="popover-tag-chip" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1;cursor:default;">+${{tids.length - 12}} أخرى</span>` : '';
-        return `<div class="popover-tags-section"><div class="popover-tags-header">المواضيع المرتبطة في المعجم (${{tids.length}})</div><div class="popover-tags-list">${{chips}}${{extra}}</div></div>`;
+        const statsLink = `<div style="margin-top:7px;font-size:0.78rem;"><a href="mujam_stats.html?ayah=${{s}}:${{from}}" style="color:#0f5c43;font-weight:700;text-decoration:none;">📊 عرض الآية في إحصائيات المعجم ←</a></div>`;
+        return `<div class="popover-tags-section"><div class="popover-tags-header">المواضيع المرتبطة في المعجم (${{tids.length}})</div><div class="popover-tags-list">${{chips}}${{extra}}</div>${{statsLink}}</div>`;
       }}
 
       function showPopover(el) {{
@@ -1401,6 +1403,16 @@ def build_html(doc: Dict[str, Any]) -> str:
       document.getElementById('nextMatchBtn').addEventListener('click', () => focusMatch(matchIdx + 1));
       document.getElementById('prevMatchBtn').addEventListener('click', () => focusMatch(matchIdx - 1));
       document.getElementById('clearSearchBtn').addEventListener('click', () => {{ filterInput.value = ''; clearSearch(); }});
+
+      /* Support deep links from mujam_stats.html (?page=3&tid=t0004) */
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramTid = urlParams.get('tid');
+      const paramPage = urlParams.get('page');
+      if (paramTid) {{
+        setTimeout(() => goToTopicById(paramTid), 120);
+      }} else if (paramPage) {{
+        setTimeout(() => jumpToPage(paramPage, true), 120);
+      }}
     }})();
   </script>
 </body>
