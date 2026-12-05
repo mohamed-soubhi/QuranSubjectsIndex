@@ -541,7 +541,7 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
         notice_html = f"""      <div>
         <strong>Verified Digital Replica of the Printed Arabic Book (pp. 2–32):</strong>
         {stats['citing_topics']} citing topics &bull; {stats['total_citations']:,} citations ({stats['valid_rate_pct']}% valid) &bull; {stats['unique_ayahs_covered']:,} / {TOTAL_AYAHS_HAFFS_KUFI:,} Ayahs ({stats['unique_ayah_coverage_pct']}%).
-        Hover or click any Ayah number to read its <strong>RasmUthmani text</strong> and <strong>all linked topics</strong>. Printed Arabic headings and Ayah texts are preserved verbatim.
+        Tap or click any Ayah number to read its <strong>RasmUthmani text</strong> and <strong>all linked topics</strong>. Printed Arabic headings and Ayah texts are preserved verbatim.
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <a class="notice-pill warn" href="reports/mujam_errata.html">⚠ {stats['confirmed_source_misprints_topics']} documented errata (AR)</a>
@@ -580,7 +580,7 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
         notice_html = f"""      <div>
         <strong>النسخة الرقمية المدقّقة المطابقة للأصل الورقي (ص ٢ – ص ٣٢):</strong>
         {stats['citing_topics']} موضوعاً محيلاً &bull; {stats['total_citations']:,} إحالة ({stats['valid_rate_pct']}٪ صالحة) &bull; {stats['unique_ayahs_covered']:,} / {TOTAL_AYAHS_HAFFS_KUFI:,} آية ({stats['unique_ayah_coverage_pct']}٪).
-        مرّر أو اضغط على أي رقم آية لعرض <strong>نصها بالرسم العثماني</strong> و<strong>جميع المواضيع المرتبطة بها</strong>.
+        اضغط على أي رقم آية لعرض <strong>نصها بالرسم العثماني</strong> و<strong>جميع المواضيع المرتبطة بها</strong>.
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <a class="notice-pill warn" href="reports/mujam_errata.html">⚠ {stats['confirmed_source_misprints_topics']} استدراكاً مطبعياً موثّقاً</a>
@@ -1133,7 +1133,14 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
           .catch(() => {{ quranPromise = null; return null; }});
         return quranPromise;
       }}
-      window.addEventListener('load', () => setTimeout(loadQuranText, 400));
+      function shouldDeferPreload() {{
+        if (isTouchHoverDisabled()) return true;
+        const conn = navigator && (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+        return Boolean(conn && conn.saveData);
+      }}
+      window.addEventListener('load', () => {{
+        if (!shouldDeferPreload()) setTimeout(loadQuranText, 400);
+      }});
 
       function jumpToPage(pageNum, highlight) {{
         const target = document.querySelector(`section.book-page[data-page="${{pageNum}}"]`);
@@ -1529,13 +1536,62 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
         }});
       }}
 
-      /* Support deep links from mujam_stats.html (?page=3&tid=t0004) */
+      /* Resolve deep link target synchronously so single-page mobile mode opens directly on the target page */
       const urlParams = new URLSearchParams(window.location.search);
       const paramTid = urlParams.get('tid');
       const paramPage = urlParams.get('page');
+      if (paramPage) {{
+        const targetSec = document.querySelector(`section.book-page[data-page="${{paramPage}}"]`);
+        if (targetSec) {{
+          currentIdx = sections.indexOf(targetSec);
+          pageSelect.value = String(paramPage);
+        }}
+      }}
+      /* Phase 4b: Single-page mode by default on phones (<=600px) + mobile bottom bar */
+      if (window.innerWidth <= 600 && !isSingleMode && sections.length) {{
+        isSingleMode = true;
+        document.body.classList.add('single-page-mode');
+        sections.forEach((s, i) => s.classList.toggle('active-single', i === currentIdx));
+        modeBtn.textContent = UI.modeAll;
+      }}
+      if (!document.querySelector('.mobile-book-bar')) {{
+        const bar = document.createElement('nav');
+        bar.className = 'mobile-book-bar';
+        bar.setAttribute('aria-label', UI.isEn ? 'Quick mobile book actions' : 'اختصارات تصفح الكتاب');
+        const expHref = UI.isEn ? 'index_en.html#interactive-explorer' : 'index.html#interactive-explorer';
+        bar.innerHTML = UI.isEn
+          ? `<button type="button" class="mobile-book-bar-btn" data-mbb="pages"><span class="mbb-ico">📄</span><span>Pages</span></button>
+             <button type="button" class="mobile-book-bar-btn" data-mbb="search"><span class="mbb-ico">🔍</span><span>Search</span></button>
+             <a class="mobile-book-bar-btn" href="${{expHref}}"><span class="mbb-ico">🧭</span><span>Explorer</span></a>
+             <button type="button" class="mobile-book-bar-btn" data-mbb="more"><span class="mbb-ico">☰</span><span>More</span></button>`
+          : `<button type="button" class="mobile-book-bar-btn" data-mbb="pages"><span class="mbb-ico">📄</span><span>الصفحات</span></button>
+             <button type="button" class="mobile-book-bar-btn" data-mbb="search"><span class="mbb-ico">🔍</span><span>بحث</span></button>
+             <a class="mobile-book-bar-btn" href="${{expHref}}"><span class="mbb-ico">🧭</span><span>المستعرض</span></a>
+             <button type="button" class="mobile-book-bar-btn" data-mbb="more"><span class="mbb-ico">☰</span><span>المزيد</span></button>`;
+        bar.addEventListener('click', (e) => {{
+          const btn = e.target.closest('[data-mbb]');
+          if (!btn) return;
+          const act = btn.getAttribute('data-mbb');
+          if (act === 'pages') {{
+            modeBtn.click();
+            btn.classList.toggle('active', !isSingleMode);
+          }} else if (act === 'search') {{
+            const ctrl = document.querySelector('.controls-bar');
+            if (ctrl) {{
+              const open = ctrl.classList.toggle('mobile-search-open');
+              btn.classList.toggle('active', open);
+              if (open && filterInput) filterInput.focus();
+            }}
+          }} else if (act === 'more') {{
+            if (navToggle) navToggle.click();
+          }}
+        }});
+        document.body.appendChild(bar);
+      }}
+
       if (paramTid) {{
         setTimeout(() => goToTopicById(paramTid), 120);
-      }} else if (paramPage) {{
+      }} else if (paramPage && !isSingleMode) {{
         setTimeout(() => jumpToPage(paramPage, true), 120);
       }}
     }})();

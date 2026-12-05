@@ -142,7 +142,7 @@
                 title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">
           <span class="dist-count">${d.ayah_count > 0 ? formatNumber(d.ayah_count) : ''}</span>
           <span class="dist-track">
-            <span class="dist-fill" style="height: ${heightPct}%;"></span>
+            <span class="dist-fill" style="height: ${heightPct}%; --bar-pct: ${heightPct}%;"></span>
           </span>
           <span class="dist-label">${d.tag_count}</span>
         </button>
@@ -852,7 +852,28 @@
     }
   }
 
+  function initMobileFilterDrawer() {
+    const grid = document.querySelector('.toolbar-grid');
+    if (!grid || document.querySelector('.mobile-filter-toggle')) return;
+    grid.classList.add('mobile-collapsible');
+    const isEn = Boolean(STATS_TEXT && STATS_TEXT.isEnglish);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mobile-filter-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = isEn ? '⚙️ Filter, Search & Sort' : '⚙️ البحث والتصفية والترتيب';
+    btn.addEventListener('click', () => {
+      const open = grid.classList.toggle('mobile-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open
+        ? (isEn ? '✕ Hide Filters' : '✕ إخفاء خيارات التصفية')
+        : (isEn ? '⚙️ Filter, Search & Sort' : '⚙️ البحث والتصفية والترتيب');
+    });
+    grid.parentNode.insertBefore(btn, grid);
+  }
+
   async function init() {
+    initMobileFilterDrawer();
     bindEvents();
     const statsUrl = STATS_TEXT.statsUrl || 'data/quran_ayah_statistics.json?v=2.0.2';
     try {
@@ -872,8 +893,9 @@
       renderSurahTable();
       applyFiltersAndRender();
 
-      // Load canonical RasmUthmani Ayah text in parallel so cards show authentic text
-      if (typeof loadQuranText === 'function') {
+      // Load canonical RasmUthmani Ayah text in parallel unless Save-Data is requested (#8)
+      const conn = navigator && (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+      if (typeof loadQuranText === 'function' && !(conn && conn.saveData)) {
         const texts = await loadQuranText();
         if (texts) {
           quranTexts = texts;

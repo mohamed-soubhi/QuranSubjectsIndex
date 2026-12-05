@@ -288,8 +288,8 @@ def test_explorer_shows_tags_without_fetching_stats_json(open_page):
 @pytest.mark.parametrize("path", [
     "index.html",
     "fahras_book.html",
-    "mujam_book.html",
-    "mujam_book_en.html",
+    "mujam_book.html?page=3",
+    "mujam_book_en.html?page=3",
     "stats.html",
     "combined_stats.html",
 ])
@@ -318,4 +318,49 @@ def test_mobile_bottom_sheet_popover_and_focus(open_page, path):
     assert not page.locator("#ayahPopover").is_visible()
     assert page.locator(".popover-backdrop.is-open").count() == 0
     assert page.evaluate("document.activeElement && document.activeElement.classList.contains('a-ref')")
+    assert page.errors == []
+
+
+@pytest.mark.parametrize("path", [
+    "fahras_book.html",
+    "fahras_book_en.html",
+    "mujam_book.html?page=3",
+    "mujam_book_en.html?page=3",
+])
+def test_mobile_book_reader_layout_and_targets(open_page, path):
+    page = open_page(path, viewport={"width": 390, "height": 844})
+    page.wait_for_selector(".mobile-book-bar", timeout=5000)
+    # Pinned top chrome <= 112px
+    pinned = page.evaluate("""() => {
+      const nav = document.querySelector('.global-nav');
+      const sub = document.querySelector('.book-subnav, .controls-bar');
+      return (nav ? nav.getBoundingClientRect().height : 0) + (sub ? sub.getBoundingClientRect().height : 0);
+    }""")
+    assert pinned <= 112, f"{path}: pinned top chrome is {pinned}px > 112px"
+    # Single-page mode enabled by default on phones
+    assert page.evaluate("document.body.classList.contains('single-page-mode')")
+    # Touch target on Ayah numbers >= 32px tall
+    ref_h = page.locator("section.active-single .a-ref").first.bounding_box()["height"]
+    assert ref_h >= 32, f"{path}: .a-ref height {ref_h}px < 32px"
+    assert page.locator(".mobile-book-bar").is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.errors == []
+
+
+@pytest.mark.parametrize("path", [
+    "stats.html",
+    "mujam_stats.html",
+    "combined_stats.html",
+])
+def test_mobile_stats_layout_and_filter_drawer(open_page, path):
+    page = open_page(path, viewport={"width": 390, "height": 844})
+    page.wait_for_selector(".dist-bar-col", timeout=10000)
+    assert page.locator(".mobile-filter-toggle").is_visible()
+    # Horizontal distribution bar: width should be wider than height on phones
+    bar_box = page.locator(".dist-bar-col").first.bounding_box()
+    assert bar_box["width"] > 200, f"{path}: expected horizontal dist row, got width={bar_box['width']}"
+    # Filter toggle reveals toolbar-grid
+    page.click(".mobile-filter-toggle")
+    assert page.locator(".toolbar-grid.mobile-open").is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.errors == []
