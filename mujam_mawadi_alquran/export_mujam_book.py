@@ -497,15 +497,10 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
         if is_en
         else "https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html"
     )
-    fonts_href = (
-        "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap"
-        if is_en
-        else "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap"
-    )
     ui_font_stack = (
         "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
         if is_en
-        else "'Tajawal', 'Segoe UI', system-ui, sans-serif"
+        else "'Cairo', -apple-system, BlinkMacSystemFont, sans-serif"
     )
     notice_border_css = (
         "border-left: 4px solid var(--primary); border-right: 1px solid #cbd5e1;"
@@ -636,10 +631,8 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
   <link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book_en.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="{fonts_href}" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/theme.js"></script>
   <style>
     :root {{
       --primary: #10b981;
