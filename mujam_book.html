@@ -1843,8 +1843,76 @@
         }
       });
 
-      /* Popover positioning & rendering */
+      /* Popover positioning, bottom-sheet mode (<=640px), swipe-down & focus management */
+      let popoverBackdrop = null;
+      let sheetSwipeBound = false;
+      function isSheetMode() { return window.innerWidth <= 640; }
+      function isTouchHoverDisabled() {
+        return isSheetMode() || (window.matchMedia && window.matchMedia('(hover: none)').matches);
+      }
+      function ensureSheetChrome() {
+        if (!popoverBackdrop) {
+          popoverBackdrop = document.createElement('div');
+          popoverBackdrop.className = 'popover-backdrop';
+          popoverBackdrop.setAttribute('aria-hidden', 'true');
+          popoverBackdrop.addEventListener('click', () => hidePopover(true));
+          document.body.appendChild(popoverBackdrop);
+        }
+        if (!popover.querySelector('.popover-sheet-handle')) {
+          const handle = document.createElement('div');
+          handle.className = 'popover-sheet-handle';
+          handle.setAttribute('aria-hidden', 'true');
+          popover.insertBefore(handle, popover.firstChild);
+        }
+        if (!sheetSwipeBound) {
+          sheetSwipeBound = true;
+          let startY = 0, deltaY = 0, dragging = false;
+          popover.addEventListener('touchstart', (e) => {
+            if (!popover.classList.contains('is-sheet') || !e.touches || e.touches.length !== 1) return;
+            if (!e.target.closest('.popover-sheet-handle, .popover-header')) return;
+            startY = e.touches[0].clientY; deltaY = 0; dragging = true;
+            popover.style.transition = 'none';
+          }, { passive: true });
+          popover.addEventListener('touchmove', (e) => {
+            if (!dragging || !e.touches || e.touches.length !== 1) return;
+            deltaY = Math.max(0, e.touches[0].clientY - startY);
+            popover.style.transform = `translateY(${deltaY}px)`;
+            if (deltaY > 8) e.preventDefault();
+          }, { passive: false });
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            popover.style.transition = 'transform 0.2s ease';
+            if (deltaY > 70) {
+              popover.style.transform = ''; popover.style.transition = '';
+              hidePopover(true);
+            } else {
+              popover.style.transform = '';
+              setTimeout(() => { popover.style.transition = ''; }, 220);
+            }
+          };
+          popover.addEventListener('touchend', endDrag, { passive: true });
+          popover.addEventListener('touchcancel', endDrag, { passive: true });
+        }
+      }
+
       function positionPopover(el) {
+        ensureSheetChrome();
+        if (isSheetMode()) {
+          popover.classList.add('is-sheet');
+          popover.setAttribute('aria-modal', 'true');
+          popover.style.left = '';
+          popover.style.top = '';
+          popover.style.display = 'flex';
+          if (popoverBackdrop) popoverBackdrop.classList.add('is-open');
+          document.body.classList.add('popover-sheet-open');
+          return;
+        }
+        popover.classList.remove('is-sheet');
+        popover.removeAttribute('aria-modal');
+        popover.style.transform = '';
+        if (popoverBackdrop) popoverBackdrop.classList.remove('is-open');
+        document.body.classList.remove('popover-sheet-open');
         const rect = el.getBoundingClientRect();
         const sx = window.pageXOffset || document.documentElement.scrollLeft;
         const sy = window.pageYOffset || document.documentElement.scrollTop;
@@ -1894,7 +1962,8 @@
         return MUJAM_SURAH_NAMES_AR[String(s)] || UI.unknownSurah;
       }
 
-      function showPopover(el) {
+      function showPopover(el, moveFocus) {
+        const shouldFocus = Boolean(moveFocus || isSheetMode());
         if (activeRef && activeRef !== el) activeRef.classList.remove('active-ayah');
         activeRef = el;
         el.classList.add('active-ayah');
@@ -1919,10 +1988,15 @@
             : `سورة ${sName} (${s}) — الآيات ${from} إلى ${to}`;
         }
         popoverBody.innerHTML = UI.loadingText;
-        popover.style.display = 'block';
+        popover.style.display = isSheetMode() ? 'flex' : 'block';
         positionPopover(el);
+        if (shouldFocus) {
+          const closeBtn = document.getElementById('popoverCloseBtn');
+          if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); } }
+        }
 
         loadQuranText().then(ayahs => {
+          if (activeRef !== el) return;
           let htmlOut = '';
           if (isErr) {
             htmlOut += `<div class="popover-alert"><strong>${UI.erratumTitle}</strong> <span dir="rtl">${esc(errNote)}</span>${suggested ? `<br><strong>${UI.suggestedLabel}</strong> <code dir="ltr">${esc(suggested)}</code>` : ''} &nbsp;<a href="reports/mujam_errata.html#err-${esc(currentTid)}" style="color:#0f5c43;font-weight:700;">${UI.erratumLinkLabel}</a></div>`;
@@ -1957,11 +2031,21 @@
         });
       }
 
-      function hidePopover() {
+      function hidePopover(restoreFocus) {
+        const wasSheet = popover.classList.contains('is-sheet');
+        const prevRef = activeRef;
         popover.style.display = 'none';
+        popover.style.transform = '';
+        popover.classList.remove('is-sheet');
+        popover.removeAttribute('aria-modal');
+        if (popoverBackdrop) popoverBackdrop.classList.remove('is-open');
+        document.body.classList.remove('popover-sheet-open');
         if (activeRef) { activeRef.classList.remove('active-ayah'); activeRef = null; }
+        if ((restoreFocus || wasSheet) && prevRef && typeof prevRef.focus === 'function') {
+          try { prevRef.focus({ preventScroll: true }); } catch (_) { prevRef.focus(); }
+        }
       }
-      document.getElementById('popoverCloseBtn').addEventListener('click', hidePopover);
+      document.getElementById('popoverCloseBtn').addEventListener('click', () => hidePopover(true));
       popoverBody.addEventListener('click', (e) => {
         const chip = e.target.closest('[data-jump-tid]');
         if (chip) goToTopicById(chip.dataset.jumpTid);
@@ -1971,23 +2055,37 @@
         el.tabIndex = 0;
         el.setAttribute('role', 'button');
         el.addEventListener('mouseenter', () => {
+          if (isTouchHoverDisabled()) return;
           clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(() => showPopover(el), 180);
+          hoverTimer = setTimeout(() => showPopover(el, false), 180);
         });
         el.addEventListener('mouseleave', () => { clearTimeout(hoverTimer); });
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           clearTimeout(hoverTimer);
-          showPopover(el);
+          showPopover(el, false);
         });
         el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPopover(el); }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPopover(el, true); }
         });
       });
       document.addEventListener('click', (e) => {
-        if (!popover.contains(e.target) && !e.target.closest('.a-ref')) hidePopover();
+        if (!popover.contains(e.target) && !e.target.closest('.a-ref')) hidePopover(false);
       });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hidePopover(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeRef) { hidePopover(true); return; }
+        if (e.key === 'Tab' && popover.classList.contains('is-sheet') && popover.style.display !== 'none') {
+          const focusables = Array.from(popover.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter(n => n.offsetParent !== null);
+          if (focusables.length) {
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (activeRef && popover.style.display !== 'none') positionPopover(activeRef);
+      });
 
       /* Normalized Arabic + Surah:Ayah Search (matching Book 1 book.js) */
       function norm(str) {
