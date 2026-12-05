@@ -141,7 +141,16 @@ function loadAyahStats() {
   return ayahStatsPromise;
 }
 
+function shouldDeferPreload() {
+  if (typeof window === 'undefined') return false;
+  if (isTouchHoverDisabled()) return true;
+  const conn = navigator && (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+  if (conn && conn.saveData) return true;
+  return false;
+}
+
 window.addEventListener('load', () => {
+  if (shouldDeferPreload()) return; // Phase 4 (#8): load lazily on first tap on touch/Save-Data
   setTimeout(() => {
     const p = loadQuranText();
     if (typeof POPOVER_TEXT !== 'undefined' && POPOVER_TEXT.preloadStats) {

@@ -949,7 +949,7 @@
             <button type="button" class="dist-bar-col${isZero ? ' dist-zero' : ''}${isActive ? ' dist-active' : ''}"
                     data-dist-tags="${d.tag_count}" ${d.ayah_count === 0 ? 'disabled' : ''} title="${esc(tip)}">
               <span class="dist-count">${d.ayah_count > 0 ? fmt(d.ayah_count) : ''}</span>
-              <span class="dist-track"><span class="dist-fill" style="height:${h}%;"></span></span>
+              <span class="dist-track"><span class="dist-fill" style="height:${h}%;--bar-pct:${h}%;"></span></span>
               <span class="dist-label">${d.tag_count}</span>
             </button>
           `;
@@ -1325,7 +1325,25 @@
         });
       }
 
+      function initMobileFilterDrawer() {
+        const grid = document.querySelector('.toolbar-grid');
+        if (!grid || document.querySelector('.mobile-filter-toggle')) return;
+        grid.classList.add('mobile-collapsible');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mobile-filter-toggle';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '⚙️ Filter, Search & Sort';
+        btn.addEventListener('click', () => {
+          const open = grid.classList.toggle('mobile-open');
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? '✕ Hide Filters' : '⚙️ Filter, Search & Sort';
+        });
+        grid.parentNode.insertBefore(btn, grid);
+      }
+
       async function init() {
+        initMobileFilterDrawer();
         bindEvents();
         try {
           const resp = await fetch('data/combined_ayah_statistics.json?v=1.0.0');

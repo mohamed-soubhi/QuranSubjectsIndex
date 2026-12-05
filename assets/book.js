@@ -452,9 +452,72 @@ function initPageFromUrl() {
   }
 }
 
-if (document.readyState === 'loading') {
-  window.addEventListener('DOMContentLoaded', initPageFromUrl);
-} else {
+function initMobileBookExperience() {
+  const isEn = document.documentElement.lang === 'en';
+
+  // Single-page mode by default on phones (<=600px) (#9)
+  if (window.innerWidth <= 600 && !isSingleMode && sections.length) {
+    isSingleMode = true;
+    document.body.classList.add('single-page-mode');
+    sections.forEach((s, idx) => s.classList.toggle('active-single', idx === currentIdx));
+    const modeBtn = document.getElementById('modeBtn');
+    if (modeBtn) {
+      modeBtn.innerText = isEn ? '📜 Continuous Scroll View' : '📜 عرض متتابع لجميع الصفحات';
+    }
+  }
+
+  // Inject fixed 4-button mobile bottom bar (Pages, Search, Explorer, More) (#4)
+  if (!document.querySelector('.mobile-book-bar')) {
+    const bar = document.createElement('nav');
+    bar.className = 'mobile-book-bar';
+    bar.setAttribute('aria-label', isEn ? 'Quick mobile book actions' : 'اختصارات تصفح الكتاب');
+    const explorerHref = isEn ? 'index_en.html#interactive-explorer' : 'index.html#interactive-explorer';
+    bar.innerHTML = isEn
+      ? `<button type="button" class="mobile-book-bar-btn" data-mbb="pages"><span class="mbb-ico">📄</span><span>Pages</span></button>
+         <button type="button" class="mobile-book-bar-btn" data-mbb="search"><span class="mbb-ico">🔍</span><span>Search</span></button>
+         <a class="mobile-book-bar-btn" href="${explorerHref}"><span class="mbb-ico">🧭</span><span>Explorer</span></a>
+         <button type="button" class="mobile-book-bar-btn" data-mbb="more"><span class="mbb-ico">☰</span><span>More</span></button>`
+      : `<button type="button" class="mobile-book-bar-btn" data-mbb="pages"><span class="mbb-ico">📄</span><span>الصفحات</span></button>
+         <button type="button" class="mobile-book-bar-btn" data-mbb="search"><span class="mbb-ico">🔍</span><span>بحث</span></button>
+         <a class="mobile-book-bar-btn" href="${explorerHref}"><span class="mbb-ico">🧭</span><span>المستعرض</span></a>
+         <button type="button" class="mobile-book-bar-btn" data-mbb="more"><span class="mbb-ico">☰</span><span>المزيد</span></button>`;
+    bar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mbb]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-mbb');
+      if (act === 'pages') {
+        toggleViewMode(
+          isEn ? '📖 Single Page View' : '📖 عرض صفحة مفردة',
+          isEn ? '📜 Continuous Scroll View' : '📜 عرض متتابع لجميع الصفحات'
+        );
+        btn.classList.toggle('active', !isSingleMode);
+      } else if (act === 'search') {
+        const sub = document.querySelector('.book-subnav');
+        if (sub) {
+          const open = sub.classList.toggle('mobile-search-open');
+          btn.classList.toggle('active', open);
+          if (open) {
+            const inp = document.getElementById('filterInput');
+            if (inp) inp.focus();
+          }
+        }
+      } else if (act === 'more') {
+        const toggle = document.getElementById('navMobileToggle');
+        if (toggle) toggle.click();
+      }
+    });
+    document.body.appendChild(bar);
+  }
+}
+
+function bootBookPage() {
+  initMobileBookExperience();
   initPageFromUrl();
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', bootBookPage);
+} else {
+  bootBookPage();
 }
 window.addEventListener('hashchange', initPageFromUrl);

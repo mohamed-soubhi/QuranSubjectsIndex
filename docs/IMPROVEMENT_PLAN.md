@@ -135,11 +135,11 @@ Same rule as Book 1's English pages: **the interface is English; the printed ind
 - [x] Move the JSON/DB/report buttons out of the book toolbars into Developers.
 
 ### Phase 4 — Mobile (#4, #5, #6, #8–#12, #15), for all reader and statistics pages
-- [x] **Bottom-sheet popover (#5, #12): built first on its own branch.** Phone screenshots and a short recording captured for owner review before merging.
-- [ ] **Book readers (`book*.html`, `mujam.html`):** one column under 600 px; a 48 px page bar on top and a bottom bar (Pages, Search, Explorer, More); padded Ayah numbers on touch screens; tap wording instead of mouse wording.
-- [ ] `content-visibility: auto` on every printed page section; single-page mode by default on phones (#9).
-- [ ] **Statistics pages (Book 1, Book 2, combined):** horizontal distribution bars under 600 px, a 2 × 2 KPI grid, one "Filter" sheet, text no smaller than 12 px (#10, #11).
-- [ ] **Data loading (#8):** on touch devices and with Save-Data, load the Quran text and statistics on first tap; consider per-Surah text files.
+- [x] **Bottom-sheet popover (#5, #12): built first on its own branch.** Phone screenshots and a short recording captured and approved by owner (PR #5).
+- [x] **Book readers (`fahras_book*.html`, `mujam_book*.html`):** one column under 600 px; a 48 px page bar on top (`102 px` total pinned chrome `<= 110 px`) and a fixed bottom bar (Pages, Search, Explorer, More); `>= 32 px` padded Ayah touch targets; tap wording instead of mouse wording.
+- [x] `content-visibility: auto` on every printed page section; single-page mode by default on phones (#9).
+- [x] **Statistics pages (Book 1, Book 2, combined):** horizontal distribution bars under 600 px, a 2 × 2 KPI grid, one collapsible "Filter" drawer toggle, text no smaller than 12 px (#10, #11).
+- [x] **Data loading (#8):** on touch devices and with Save-Data, defer Quran text and statistics preloading until first tap.
 - **Done when:** at 390 × 844 no page pins more than about 110 px at the top, no popover runs off screen, and all tap targets on Ayah numbers are at least 32 px.
 
 ### Phase 5 — Polish (#17, #18)

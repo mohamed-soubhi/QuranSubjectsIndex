@@ -721,6 +721,364 @@ body.popover-sheet-open {
 }
 
 /* ==========================================================================
+   Phase 4b — Mobile UX: Readers, Statistics, Touch Targets & Performance
+   (#4, #6, #8, #9, #10, #11, #15)
+   ========================================================================== */
+
+/* Skip layout/paint of offscreen printed book pages (#9) */
+section[data-page],
+section.book-page {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
+
+/* Mobile book bottom bar & stats filter toggle hidden on desktop */
+.mobile-book-bar,
+.mobile-filter-toggle {
+  display: none;
+}
+
+/* Touch targets on Ayah references >= 32px on touch/phone screens (#6) */
+@media (max-width: 600px), (pointer: coarse) {
+  .a-ref {
+    min-height: 32px;
+    min-width: 28px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px !important;
+    margin: 2px 1px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --nav-height: 54px;
+  }
+
+  /* Compact 48px top page bar on Book 1 & Book 2 (54 + 48 = 102px <= 110px) (#4) */
+  .book-subnav,
+  .controls-bar {
+    top: var(--nav-height) !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    padding: 4px 8px !important;
+    overflow: hidden;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .controls-bar .controls-inner,
+  .book-subnav .nav-controls {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px !important;
+  }
+
+  .book-subnav .nav-links,
+  .book-subnav #modeBtn,
+  .controls-bar #babSelect,
+  .controls-bar #modeBtn {
+    display: none !important;
+  }
+
+  .book-subnav .nav-controls > .search-box,
+  .controls-bar .controls-inner > .nav-controls:nth-child(2) {
+    display: none !important;
+  }
+
+  .book-subnav.mobile-search-open,
+  .controls-bar.mobile-search-open {
+    height: auto !important;
+    max-height: 104px !important;
+    overflow: visible !important;
+    padding: 6px 8px !important;
+  }
+
+  .book-subnav.mobile-search-open .nav-controls,
+  .controls-bar.mobile-search-open .controls-inner {
+    flex-wrap: wrap !important;
+  }
+
+  .book-subnav.mobile-search-open .nav-controls > .search-box,
+  .controls-bar.mobile-search-open .controls-inner > .nav-controls:nth-child(2) {
+    display: flex !important;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .book-subnav.mobile-search-open .search-box,
+  .controls-bar.mobile-search-open .search-box {
+    width: 100%;
+  }
+
+  .book-subnav.mobile-search-open .search-box .nav-input,
+  .controls-bar.mobile-search-open .search-box .nav-input {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+  }
+
+  .book-subnav #pageSelect,
+  .controls-bar #pageSelect {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100% !important;
+    height: 36px;
+    font-size: 0.84rem !important;
+  }
+
+  .book-subnav .nav-btn,
+  .controls-bar .nav-btn {
+    height: 36px;
+    padding: 0 10px !important;
+    font-size: 0.82rem !important;
+    flex-shrink: 0;
+  }
+
+  /* Single column printed book layout under 600px (#4) */
+  section[data-page] .cols,
+  section.book-page .cols {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    column-count: 1 !important;
+  }
+
+  section[data-page] .cols > div,
+  section.book-page .cols > div {
+    width: 100% !important;
+    border-left: none !important;
+    border-right: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  section[data-page],
+  section.book-page {
+    padding: 14px 12px !important;
+    margin: 12px auto !important;
+  }
+
+  .book-container {
+    padding-bottom: 76px !important;
+  }
+
+  /* Fixed Bottom Bar for Book Readers (#4) */
+  .mobile-book-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.22);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    font-family: var(--font-ui);
+  }
+
+  .mobile-book-bar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 4px 2px;
+  }
+
+  .mobile-book-bar-btn .mbb-ico {
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  .mobile-book-bar-btn:hover,
+  .mobile-book-bar-btn.active {
+    background: rgba(16, 185, 129, 0.22);
+    color: #5eead4;
+  }
+
+  /* Statistics Pages: 2x2 KPI Grid, Horizontal Distribution Bars, Filter Drawer, >=12px floor (#10, #11) */
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+  }
+
+  .kpi-card {
+    padding: 0.85rem 0.75rem !important;
+  }
+
+  .kpi-label {
+    font-size: 0.78rem !important;
+  }
+
+  .kpi-value {
+    font-size: 1.45rem !important;
+  }
+
+  .kpi-sub {
+    font-size: 0.76rem !important;
+  }
+
+  .dist-chart-scroll {
+    overflow-x: visible !important;
+    padding-bottom: 0 !important;
+  }
+
+  .dist-chart {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    min-width: 0 !important;
+    gap: 6px !important;
+    padding: 4px 0 !important;
+  }
+
+  .dist-bar-col {
+    display: grid !important;
+    grid-template-columns: 34px 1fr 56px;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 4px 6px !important;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+
+  .dist-bar-col .dist-label {
+    order: 1;
+    font-size: 0.78rem !important;
+    font-weight: 800;
+    text-align: center;
+    background: #e2e8f0;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 2px 4px;
+  }
+
+  .dist-bar-col .dist-track {
+    order: 2;
+    width: 100% !important;
+    height: 16px !important;
+    background: #e2e8f0 !important;
+    border-radius: 999px !important;
+    overflow: hidden;
+    display: flex !important;
+    align-items: stretch !important;
+  }
+
+  .dist-bar-col .dist-fill {
+    height: 100% !important;
+    width: var(--bar-pct, 8%) !important;
+    border-radius: 999px !important;
+  }
+
+  .dist-bar-col .dist-count {
+    order: 3;
+    font-size: 0.78rem !important;
+    font-weight: 700;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .mobile-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 40px;
+    margin-bottom: 0.65rem;
+    padding: 0.5rem 0.9rem;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobile-filter-toggle[aria-expanded="true"] {
+    background: #e6f6f3;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  .toolbar-grid.mobile-collapsible {
+    display: none !important;
+  }
+
+  .toolbar-grid.mobile-collapsible.mobile-open {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Enforce >=12px readable floor across stats UI (#11) */
+  .major-bar-nums,
+  .major-bar-title,
+  .metric-badge,
+  .stat-topic-chip,
+  .section-subtitle,
+  .overlap-tile-sub,
+  .bm-lbl,
+  .surah-table th,
+  .surah-table td {
+    font-size: max(0.75rem, 12px) !important;
+  }
+
+  /* Compact Home Hero on Phones so Search Box sits higher above the fold */
+  .hero {
+    padding: 1.25rem 0.9rem 1.35rem !important;
+  }
+
+  .hero-title {
+    font-size: 1.55rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  .hero-metadata {
+    font-size: 0.78rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+
+  .two-books-section {
+    margin-top: 0.85rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .book-showcase-card {
+    padding: 0.85rem 0.95rem !important;
+  }
+}
+
+/* ==========================================================================
    Shared Footer
    ========================================================================== */
 .site-footer {

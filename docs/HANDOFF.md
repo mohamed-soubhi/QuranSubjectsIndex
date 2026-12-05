@@ -9,15 +9,15 @@
 
 | Item | State |
 | :-- | :-- |
-| Branch | `feat/phase-4-bottom-sheet-popover` (from `main` `b27602f`, release `v3.2.0`) |
-| Pull request | PR #1 (`b56131d`), PR #2 (`8537b4c`, `v3.0.0`), PR #3 (`55aee7f`, `v3.1.0`), PR #4 (`b27602f`, `v3.2.0`) all merged & live verified. Phase 4 bottom-sheet popover ready on its own branch with 390×844 screenshots & recording for owner review before pushing/merging. |
+| Branch | `feat/phase-4b-mobile-ux` (stacked on `feat/phase-4-bottom-sheet-popover` PR #5) |
+| Pull request | PR #1–#4 merged (`v3.2.0` live). PR #5 (`feat/phase-4-bottom-sheet-popover`) open; Phase 4b mobile UX ready on local branch. |
 | Phase 0 (line endings) | Done, commit `965217c` |
 | Phase 1 (fast deploy and CI) | Done & deployed on `main` (`b56131d`, live site verified) |
 | Phase 2 (Book 2 & combined stats in main site) | Done & deployed on `main` (`8537b4c`, released as `v3.0.0`) |
 | Phase 2b (English pages for Book 2 & combined stats + README GIF demos) | Done & deployed on `main` (`55aee7f`, released as `v3.1.0`) |
 | Phase 3 (Shared `assets/site.css` + `developers.html` / `developers_en.html` + clean book toolbars) | Done & deployed on `main` (`b27602f`, released as `v3.2.0`) |
-| Phase 4a (Bottom-sheet popover #5, #12) | Done on `feat/phase-4-bottom-sheet-popover`: mobile bottom sheet (`<=640px`), blurred scrim backdrop, swipe-down dismiss, scroll-lock, `aria-modal`, Tab trap, and focus restoration across `assets/ayah-popover.js` and `mujam_book*.html` (206 tests passed). Pending owner visual review before merging. |
-| Phase 4b (remaining mobile UX), Phases 5, 6 | Not started |
+| Phase 4 (Full Mobile UX #4, #5, #6, #8–#12, #15) | Phase 4a bottom sheet in PR #5; Phase 4b (1-column mobile readers, 102px top chrome, mobile bottom bar, `>=32px` touch targets, `content-visibility: auto`, single-page mobile default, horizontal stats bars, 2×2 KPIs, filter drawer, lazy touch/Save-Data loading) complete on `feat/phase-4b-mobile-ux`. |
+| Phases 5, 6 | Not started |
 
 ### What Phase 0 and 1 changed
 - `.gitattributes`: `* text=auto`; text files are stored with LF.
