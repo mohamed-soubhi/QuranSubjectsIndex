@@ -364,3 +364,67 @@ def test_mobile_stats_layout_and_filter_drawer(open_page, path):
     assert page.locator(".toolbar-grid.mobile-open").is_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.errors == []
+
+
+@pytest.mark.parametrize("path,expected_font", [
+    ("index.html", "Cairo"),
+    ("index_en.html", "Inter"),
+])
+def test_self_hosted_fonts_load_without_external_requests(browser, base_url, path, expected_font):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    page = ctx.new_page()
+    external_font_reqs = []
+    page.on("request", lambda r: external_font_reqs.append(r.url)
+            if ("fonts.googleapis.com" in r.url or "fonts.gstatic.com" in r.url) else None)
+    page.goto(base_url + path, wait_until="networkidle")
+    loaded = page.evaluate("""async () => {
+      await document.fonts.ready;
+      return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/['"]/g, ''));
+    }""")
+    ctx.close()
+    assert external_font_reqs == [], f"{path}: unexpected external font requests: {external_font_reqs}"
+    assert expected_font in loaded, f"{path}: expected self-hosted {expected_font} in loaded fonts {loaded}"
+
+
+def test_dark_mode_toggle_persistence_and_cream_book_pages(browser, base_url):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, color_scheme="light")
+    page = ctx.new_page()
+    page.goto(base_url + "index.html", wait_until="load")
+    page.wait_for_selector("#themeToggleBtn", timeout=5000)
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
+
+    # Toggle to dark mode and verify persistence across navigation
+    page.click("#themeToggleBtn")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+    assert page.evaluate("localStorage.getItem('qsi_theme')") == "dark"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(11, 18, 32)"
+
+    # Navigate to Book 2 and Book 1: desk stays dark while printed book leaf remains warm cream
+    for book_path, sheet_sel in [
+        ("mujam_book.html", "section.book-page"),
+        ("fahras_book.html", "#bookPages > section"),
+    ]:
+        page.goto(base_url + book_path, wait_until="load")
+        assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(11, 18, 32)"
+        rgb = page.evaluate("""(sel) => {
+          const el = document.querySelector(sel);
+          const m = getComputedStyle(el).backgroundColor.match(/\\d+/g);
+          return m ? m.map(Number) : [0, 0, 0];
+        }""", sheet_sel)
+        assert min(rgb) >= 195, f"{book_path}: expected recognisable warm cream paper in dark mode, got rgb{tuple(rgb)}"
+
+    # Toggle back to light mode
+    page.click("#themeToggleBtn")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
+    ctx.close()
+
+
+def test_dark_mode_follows_prefers_color_scheme(browser, base_url):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="dark")
+    page = ctx.new_page()
+    page.goto(base_url + "combined_stats.html", wait_until="load")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(11, 18, 32)"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    ctx.close()

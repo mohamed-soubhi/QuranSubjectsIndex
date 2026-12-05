@@ -1,12 +1,97 @@
 /* ==========================================================================
    QuranSubjectsIndex — Shared Site Stylesheet (assets/site.css)
-   Central design tokens, global navigation, 3-tab stats switcher, buttons,
-   cards, footer, and floating Ayah popover shared across all pages.
+   Self-hosted woff2 fonts (OFL-1.1: Amiri, Cairo, Inter), design tokens,
+   global navigation, 3-tab stats switcher, buttons, cards, footer,
+   floating Ayah popover / mobile bottom sheet, and dark mode theme.
    ========================================================================== */
 
+/* Self-hosted Font Subsets (SIL Open Font License 1.1) */
+@font-face {
+  font-family: 'Amiri';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/amiri-arabic-400-italic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/amiri-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/amiri-arabic-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/amiri-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/amiri-arabic-700.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/amiri-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('fonts/cairo-arabic-400-900.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('fonts/cairo-latin-400-900.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('fonts/inter-latin-400-900.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
+  color-scheme: light;
   --primary: #0d9488;
   --primary-dark: #0f766e;
+  --primary-darker: #115e59;
   --primary-light: #ccfbf1;
   --nav-bg: #0f5c4c;
   --nav-height: 64px;
@@ -24,6 +109,7 @@
   --bg: #f8fafc;
   --surface: #ffffff;
   --surface-alt: #f1f5f9;
+  --surface-variant: #f8fafc;
   --border: #e2e8f0;
   --text: #0f172a;
   --text-muted: #475569;
@@ -36,7 +122,7 @@
   --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.22);
-  --font-ui-ar: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui-ar: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-ui-en: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-ui: var(--font-ui-ar);
   --font-quran: 'Amiri', 'Traditional Arabic', serif;
@@ -1102,10 +1188,763 @@ section.book-page {
   text-decoration: underline;
 }
 
+/* ==========================================================================
+   Theme Toggle Button in Global Navigation
+   ========================================================================== */
+.nav-utility-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+}
+
+.theme-toggle-btn svg {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .theme-toggle-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode (#18) — Shared Semantic Tokens + Cream Printed Book Preservation
+   Specificity (0, 1, 1) on html[data-theme="dark"] safely overrides page-local
+   :root blocks while keeping printed book leaves warm low-glare antique cream.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --primary: #2dd4bf;
+    --primary-dark: #5eead4;
+    --primary-darker: #99f6e4;
+    --primary-light: rgba(45, 212, 191, 0.16);
+    --nav-bg: #082f28;
+    --accent: #fb923c;
+    --accent-hover: #f97316;
+    --b1-color: #2dd4bf;
+    --b1-bg: rgba(13, 148, 136, 0.16);
+    --b1-border: rgba(45, 212, 191, 0.35);
+    --b2-color: #4ade80;
+    --b2-bg: rgba(34, 197, 94, 0.16);
+    --b2-border: rgba(74, 222, 128, 0.35);
+    --combined-color: #60a5fa;
+    --combined-bg: rgba(59, 130, 246, 0.18);
+    --combined-border: rgba(96, 165, 250, 0.38);
+    --bg: #0b1220;
+    --surface: #111c2e;
+    --surface-alt: #18253a;
+    --surface-variant: #162235;
+    --border: #25344d;
+    --text: #e8eef7;
+    --text-muted: #94a3b8;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.44);
+    --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.62);
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #2dd4bf;
+  --primary-dark: #5eead4;
+  --primary-darker: #99f6e4;
+  --primary-light: rgba(45, 212, 191, 0.16);
+  --nav-bg: #082f28;
+  --accent: #fb923c;
+  --accent-hover: #f97316;
+  --b1-color: #2dd4bf;
+  --b1-bg: rgba(13, 148, 136, 0.16);
+  --b1-border: rgba(45, 212, 191, 0.35);
+  --b2-color: #4ade80;
+  --b2-bg: rgba(34, 197, 94, 0.16);
+  --b2-border: rgba(74, 222, 128, 0.35);
+  --combined-color: #60a5fa;
+  --combined-bg: rgba(59, 130, 246, 0.18);
+  --combined-border: rgba(96, 165, 250, 0.38);
+  --bg: #0b1220;
+  --surface: #111c2e;
+  --surface-alt: #18253a;
+  --surface-variant: #162235;
+  --border: #25344d;
+  --text: #e8eef7;
+  --text-muted: #94a3b8;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.62);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Shared Navigation, Switcher Bar, Popover & Bottom Sheet in Dark Mode */
+html[data-theme="dark"] .global-nav {
+  background-color: var(--nav-bg);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .stats-switcher-bar {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .stats-scope-tab {
+  background: var(--surface-alt);
+  color: #e2e8f0;
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .stats-scope-tab:hover {
+  background: var(--b1-bg);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .stats-scope-tab.active {
+  background: #0f5c4c;
+  border-color: #14b8a6;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #072622 0%, #0b3d35 55%, #0f4c42 100%);
+}
+
+html[data-theme="dark"] .ayah-popover {
+  background: var(--surface) !important;
+  border-color: var(--primary) !important;
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-theme="dark"] .popover-sheet-handle {
+  background: #0d2b2a !important;
+}
+
+html[data-theme="dark"] .popover-sheet-handle::before {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+html[data-theme="dark"] .popover-header {
+  background: #0d2b2a;
+  border-bottom-color: var(--border);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .popover-title {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .popover-close {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .popover-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .popover-body,
+html[data-theme="dark"] .popover-ayah-item,
+html[data-theme="dark"] .popover-ayah-text {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .popover-stats-link {
+  color: var(--primary-dark) !important;
+}
+
+html[data-theme="dark"] .popover-ayah-num {
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .popover-ayah-item + .popover-ayah-item {
+  border-top-color: var(--border);
+}
+
+html[data-theme="dark"] .popover-tags-section {
+  border-top-color: var(--border);
+}
+
+html[data-theme="dark"] .popover-tags-header {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .popover-tag-chip {
+  background: var(--b1-bg);
+  color: var(--primary-dark);
+  border-color: var(--b1-border);
+}
+
+html[data-theme="dark"] .popover-tag-chip:hover {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+
+html[data-theme="dark"] .popover-tag-chip.book-2 {
+  background: var(--b2-bg);
+  color: #86efac;
+  border-color: var(--b2-border);
+}
+
+html[data-theme="dark"] .popover-tag-chip.book-2:hover {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #15803d;
+}
+
+html[data-theme="dark"] .popover-book-badge,
+html[data-theme="dark"] .popover-book-book_1 {
+  background: rgba(13, 148, 136, 0.25);
+  color: #99f6e4;
+}
+
+html[data-theme="dark"] .popover-book-book_2 {
+  background: rgba(34, 197, 94, 0.25);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .popover-loading,
+html[data-theme="dark"] .popover-note {
+  color: var(--text-muted);
+}
+
+/* Home & Multi-Book Explorer (index.html / index_en.html) */
+html[data-theme="dark"] .book-showcase-card,
+html[data-theme="dark"] .explorer-card,
+html[data-theme="dark"] .topic-card,
+html[data-theme="dark"] .info-card,
+html[data-theme="dark"] .card-404 {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .book-showcase-title,
+html[data-theme="dark"] .topic-title,
+html[data-theme="dark"] .info-card h2,
+html[data-theme="dark"] .info-card h3 {
+  color: var(--text);
+}
+
+html[data-theme="dark"] .info-card p,
+html[data-theme="dark"] .info-card li,
+html[data-theme="dark"] .book-showcase-desc {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .book-metric-pill,
+html[data-theme="dark"] .book-action-secondary,
+html[data-theme="dark"] .book-filter-btn,
+html[data-theme="dark"] .regex-toggle-btn,
+html[data-theme="dark"] .search-hint-box,
+html[data-theme="dark"] .search-chip,
+html[data-theme="dark"] .regex-chip {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .book-action-secondary:hover,
+html[data-theme="dark"] .regex-toggle-btn:hover,
+html[data-theme="dark"] .book-filter-btn:hover {
+  background: #22324d;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .book-filter-btn.active,
+html[data-theme="dark"] .filter-btn.active,
+html[data-theme="dark"] .filter-btn:hover {
+  background: #0f766e;
+  border-color: #14b8a6;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .filter-btn {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] #topicSearch,
+html[data-theme="dark"] .toolbar-input,
+html[data-theme="dark"] .toolbar-select {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .search-clear-btn {
+  background: #25344d;
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .search-clear-btn:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .search-hint-box.active-regex {
+  background: rgba(234, 88, 12, 0.16);
+  border-color: rgba(251, 146, 60, 0.45);
+  color: #fed7aa;
+}
+
+html[data-theme="dark"] .topic-book-btn,
+html[data-theme="dark"] .book-page-link,
+html[data-theme="dark"] .book-flag-b1 {
+  background: var(--b1-bg);
+  border-color: var(--b1-border);
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .book-flag-b2 {
+  background: var(--b2-bg);
+  border-color: var(--b2-border);
+  color: #86efac;
+}
+
+html[data-theme="dark"] .topic-level-badge {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .topic-level-major {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+html[data-theme="dark"] .topic-level-section {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}
+
+html[data-theme="dark"] .topic-level-subtopic {
+  background: rgba(20, 184, 166, 0.2);
+  color: #99f6e4;
+}
+
+html[data-theme="dark"] .skeleton-title,
+html[data-theme="dark"] .skeleton-badges,
+html[data-theme="dark"] .skeleton-sub {
+  background: #1e293b;
+}
+
+html[data-theme="dark"] .code-404 {
+  color: var(--primary);
+}
+
+/* Book Readers (fahras_book*.html & mujam_book*.html)
+   Dark desk & dark chrome, while keeping the printed book pages warm antique
+   low-glare cream paper so the printed-book layout remains unmistakable. */
+html[data-theme="dark"] body.book-reader-page,
+html[data-theme="dark"] body:has(section.book-page),
+html[data-theme="dark"] body:has(#bookPages),
+html[data-theme="dark"] body:has(#bookMain),
+html[data-theme="dark"] body:has(.controls-bar),
+html[data-theme="dark"] body:has(.book-subnav) {
+  background: #0b1220;
+  color: var(--text);
+}
+
+html[data-theme="dark"] .controls-bar,
+html[data-theme="dark"] .book-subnav {
+  background: #0f172a;
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .book-notice {
+  background: var(--surface);
+  border-color: var(--border);
+  border-inline-start-color: var(--primary);
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .book-notice > div {
+  color: var(--text-muted) !important;
+  border-top-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .book-notice a {
+  color: var(--primary-dark) !important;
+}
+
+html[data-theme="dark"] .book-notice strong,
+html[data-theme="dark"] .notice-title {
+  color: var(--text);
+}
+
+html[data-theme="dark"] .book-credits {
+  color: var(--text-muted);
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .notice-pill {
+  background: var(--b1-bg);
+  color: var(--primary-dark);
+  border-color: var(--b1-border);
+}
+
+html[data-theme="dark"] .notice-pill.warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* Recognisable Warm Cream Printed Book Leaves on Dark Desk */
+html[data-theme="dark"] section.book-page {
+  background: #ece3cf;
+  color: #1c1917;
+  border-color: #9e8f75;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.58);
+}
+
+html[data-theme="dark"] #bookPages > section,
+html[data-theme="dark"] main > section[data-page]:not(.book-page) {
+  background: #e5ecd8;
+  color: #1c1917;
+  border-color: #5b6e58;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.58);
+}
+
+html[data-theme="dark"] section.book-page .a-ref,
+html[data-theme="dark"] #bookPages > section .a-ref,
+html[data-theme="dark"] main > section[data-page] .a-ref {
+  color: #1c1917;
+}
+
+html[data-theme="dark"] .mobile-book-bar {
+  background: #0f172a;
+  border-top-color: var(--border);
+}
+
+/* Statistics Suite (stats*.html, mujam_stats*.html, combined_stats*.html) */
+html[data-theme="dark"] .section-card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .book-compare-card,
+html[data-theme="dark"] .ayah-stat-card {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .bm-item {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .ayah-card-untagged {
+  background: #141f33;
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .section-head h2 {
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .kpi-value,
+html[data-theme="dark"] .book-compare-title,
+html[data-theme="dark"] .bm-val,
+html[data-theme="dark"] .overlap-tile-val {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .hero-btn-primary {
+  background: var(--surface);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="dark"] .hero-btn-primary:hover {
+  background: var(--surface-alt);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .mini-link,
+html[data-theme="dark"] .preset-tab,
+html[data-theme="dark"] .kpi-jump-muted,
+html[data-theme="dark"] .surah-untagged-btn,
+html[data-theme="dark"] .mobile-filter-toggle {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .mobile-filter-toggle[aria-expanded="true"] {
+  background: var(--b1-bg);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .preset-tab.active {
+  background: #0f766e;
+  border-color: #14b8a6;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .overlap-bar-wrap,
+html[data-theme="dark"] .major-bar-track,
+html[data-theme="dark"] .cov-bar {
+  background: #24334b;
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .overlap-tile,
+html[data-theme="dark"] .major-bar-row,
+html[data-theme="dark"] .empty-state {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .major-bar-row:hover,
+html[data-theme="dark"] .dist-bar-col:hover:not(:disabled) {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: var(--primary);
+}
+
+html[data-theme="dark"] .major-bar-row.active,
+html[data-theme="dark"] .dist-bar-col.dist-active {
+  background: rgba(234, 88, 12, 0.18);
+  border-color: var(--accent);
+}
+
+html[data-theme="dark"] .dist-bar-col .dist-label {
+  background: #24334b;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .dist-bar-col .dist-track {
+  background: #24334b !important;
+}
+
+html[data-theme="dark"] .dist-bar-col {
+  border-color: var(--border);
+}
+
+@media (max-width: 600px) {
+  html[data-theme="dark"] .dist-bar-col {
+    background: var(--surface-alt);
+    border-color: var(--border);
+  }
+}
+
+html[data-theme="dark"] .kpi-jump-btn,
+html[data-theme="dark"] .univ-untagged-pill,
+html[data-theme="dark"] .active-filter-chip,
+html[data-theme="dark"] .metric-tags {
+  background: rgba(234, 88, 12, 0.18);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.42);
+}
+
+html[data-theme="dark"] .ayah-key-pill,
+html[data-theme="dark"] .metric-majors,
+html[data-theme="dark"] .surah-top-ref {
+  background: var(--b1-bg);
+  color: var(--primary-dark);
+  border-color: var(--b1-border);
+}
+
+html[data-theme="dark"] .metric-split,
+html[data-theme="dark"] .metric-untagged {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .ayah-quran-text {
+  background: #142136;
+  color: #f1f5f9;
+  border-right-color: var(--primary);
+  border-left-color: var(--primary);
+}
+
+html[data-theme="dark"] .ayah-end-mark {
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .stat-topic-chip {
+  background: var(--surface-alt);
+  color: var(--primary-dark);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .stat-topic-chip.chip-b1 {
+  background: var(--b1-bg);
+  color: #5eead4;
+  border-color: var(--b1-border);
+}
+
+html[data-theme="dark"] .stat-topic-chip.chip-b2 {
+  background: var(--b2-bg);
+  color: #86efac;
+  border-color: var(--b2-border);
+}
+
+html[data-theme="dark"] .surah-table th,
+html[data-theme="dark"] .dev-table th,
+html[data-theme="dark"] table th {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .surah-table th:hover {
+  background-color: #22324d;
+}
+
+html[data-theme="dark"] .surah-table th.sort-active {
+  background-color: var(--b1-bg);
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .surah-table td,
+html[data-theme="dark"] .dev-table td,
+html[data-theme="dark"] table td {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .surah-table tbody tr:hover,
+html[data-theme="dark"] .dev-table tr:hover td,
+html[data-theme="dark"] tr:hover td {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+html[data-theme="dark"] .surah-filter-link {
+  color: var(--primary-dark);
+}
+
+/* Developers & Verification Report Pages */
+html[data-theme="dark"] .dev-section,
+html[data-theme="dark"] .report-card,
+html[data-theme="dark"] .card {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .report-tile,
+html[data-theme="dark"] .schema-box {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .schema-box ul {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .dev-table code,
+html[data-theme="dark"] .schema-box code,
+html[data-theme="dark"] code {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .dl-btn {
+  background: var(--b1-bg);
+  color: var(--primary-dark);
+  border-color: var(--b1-border);
+}
+
+html[data-theme="dark"] .badge-b2 {
+  background: var(--b2-bg);
+  color: #86efac;
+  border-color: var(--b2-border);
+}
+
+html[data-theme="dark"] .badge-both {
+  background: var(--combined-bg);
+  color: #93c5fd;
+  border-color: var(--combined-border);
+}
+
+html[data-theme="dark"] .highlight-box {
+  background-color: rgba(22, 163, 74, 0.14);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .alert-box {
+  background-color: rgba(217, 119, 6, 0.16);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .tag-claude {
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .tag-gemini {
+  background: rgba(59, 130, 246, 0.22);
+  color: #bfdbfe;
+}
+
+html[data-theme="dark"] .tag-ollama {
+  background: rgba(249, 115, 22, 0.22);
+  color: #fed7aa;
+}
+
+html[data-theme="dark"] .nav-btn.light {
+  background: var(--surface-alt);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .site-footer {
+  background: #060b14;
+  border-top: 1px solid var(--border);
+}
+
 @media print {
+  html[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+  }
+
   .global-nav,
   .stats-switcher-bar,
-  .ayah-popover {
+  .ayah-popover,
+  .theme-toggle-btn,
+  .mobile-book-bar {
     display: none !important;
   }
 }

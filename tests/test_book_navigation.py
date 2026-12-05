@@ -27,7 +27,13 @@ def test_book_pages_load_shared_scripts(filename):
         content = f.read()
 
     srcs = [s.get("src") for s in BeautifulSoup(content, "html.parser").find_all("script") if s.get("src")]
-    assert srcs == ["assets/quran-meta.js", "assets/topic-labels.js", "assets/ayah-popover.js", "assets/book.js"]
+    assert srcs == [
+        "assets/theme.js",
+        "assets/quran-meta.js",
+        "assets/topic-labels.js",
+        "assets/ayah-popover.js",
+        "assets/book.js",
+    ]
     assert "const POPOVER_TEXT" in content, f"{filename} must define its popover strings"
 
 

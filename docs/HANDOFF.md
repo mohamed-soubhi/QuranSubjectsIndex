@@ -1,6 +1,6 @@
 # Handoff: Review Follow-up Work
 
-**Last updated:** 4 Dec 2026
+**Last updated:** 5 Dec 2026
 **Read first:** [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) is the approved plan (phases, target URLs, quality gates). This file tracks where the work stands, what the next agent must know, and what to do next.
 
 ---
@@ -9,15 +9,16 @@
 
 | Item | State |
 | :-- | :-- |
-| Branch | `feat/phase-4b-mobile-ux` (stacked on `feat/phase-4-bottom-sheet-popover` PR #5) |
-| Pull request | PR #1–#4 merged (`v3.2.0` live). PR #5 (`feat/phase-4-bottom-sheet-popover`) open; Phase 4b mobile UX ready on local branch. |
+| Branch | `feat/phase-5-fonts-dark-mode` |
+| Pull request | PR #1–#6 merged (`v3.3.0` live). Phase 5 ready on local branch. |
 | Phase 0 (line endings) | Done, commit `965217c` |
 | Phase 1 (fast deploy and CI) | Done & deployed on `main` (`b56131d`, live site verified) |
 | Phase 2 (Book 2 & combined stats in main site) | Done & deployed on `main` (`8537b4c`, released as `v3.0.0`) |
 | Phase 2b (English pages for Book 2 & combined stats + README GIF demos) | Done & deployed on `main` (`55aee7f`, released as `v3.1.0`) |
 | Phase 3 (Shared `assets/site.css` + `developers.html` / `developers_en.html` + clean book toolbars) | Done & deployed on `main` (`b27602f`, released as `v3.2.0`) |
-| Phase 4 (Full Mobile UX #4, #5, #6, #8–#12, #15) | Phase 4a bottom sheet in PR #5; Phase 4b (1-column mobile readers, 102px top chrome, mobile bottom bar, `>=32px` touch targets, `content-visibility: auto`, single-page mobile default, horizontal stats bars, 2×2 KPIs, filter drawer, lazy touch/Save-Data loading) complete on `feat/phase-4b-mobile-ux`. |
-| Phases 5, 6 | Not started |
+| Phase 4 (Full Mobile UX #4, #5, #6, #8–#12, #15) | Done & deployed on `main` (`eb988e8`, released as `v3.3.0`, live verified) |
+| Phase 5 (Self-hosted `woff2` fonts #17 + Dark mode #18) | Complete on `feat/phase-5-fonts-dark-mode` (`assets/fonts/*.woff2`, `assets/theme.js`, `assets/site.css` dark tokens + warm cream printed book pages). |
+| Phase 6 (Clean-up inventory, `docs/PIPELINE.md`, `add-index-book` skill, `requirements-dev.txt`) | Not started |
 
 ### What Phase 0 and 1 changed
 - `.gitattributes`: `* text=auto`; text files are stored with LF.

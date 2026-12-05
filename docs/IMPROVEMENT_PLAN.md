@@ -143,8 +143,8 @@ Same rule as Book 1's English pages: **the interface is English; the printed ind
 - **Done when:** at 390 × 844 no page pins more than about 110 px at the top, no popover runs off screen, and all tap targets on Ayah numbers are at least 32 px.
 
 ### Phase 5 — Polish (#17, #18)
-- [ ] Self-hosted `woff2` subsets of Amiri, Cairo and Inter.
-- [ ] Dark mode on the shared tokens, keeping the cream printed page recognisable.
+- [x] Self-hosted `woff2` subsets of Amiri (Arabic/Latin 400, 700, 400 italic), Cairo (Arabic/Latin variable 400–900), and Inter (Latin variable 400–900) in `assets/fonts/` (`480.9 KB` total, OFL-1.1), declared in `assets/site.css` with all external Google Fonts links removed.
+- [x] Dark mode on the shared tokens (`assets/site.css` + zero-FOUC `assets/theme.js` with navbar toggle, `localStorage` persistence, and live `prefers-color-scheme` tracking), keeping the printed book pages warm low-glare cream paper on a dark reading desk.
 
 ### Phase 6 — Clean-up and pipeline documentation (#13, #14, #20)
 - [ ] **Inventory first:** a table of every file proposed for deletion or moving (for example `chunk1.jpg`, `quran_topics_index.md`, `COMPARISON_REPORT.md`, `__pycache__/`, the extraction scripts, old screenshots), with a reason for each. **Nothing is deleted until the list is approved.**

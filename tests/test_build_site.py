@@ -98,3 +98,25 @@ def test_broken_local_links_fail_the_build(tmp_path):
     page = tmp_path / "page.html"
     page.write_text('<a href="missing.html">x</a><a href="https://example.org/a.html">y</a>', encoding="utf-8")
     assert build_site.find_broken_refs(str(tmp_path)) == [("page.html", "missing.html")]
+
+
+def test_site_uses_self_hosted_fonts_and_theme_js(site):
+    expected_assets = [
+        "assets/theme.js",
+        "assets/fonts/amiri-arabic-400.woff2",
+        "assets/fonts/amiri-arabic-700.woff2",
+        "assets/fonts/cairo-arabic-400-900.woff2",
+        "assets/fonts/inter-latin-400-900.woff2",
+    ]
+    for asset in expected_assets:
+        assert asset in site["files"], f"Missing self-hosted Phase 5 asset: {asset}"
+
+    external_font_pages = []
+    for rel in site["files"]:
+        if not rel.endswith(".html") or rel.startswith("reports/"):
+            continue
+        with open(os.path.join(site["dir"], rel), encoding="utf-8") as f:
+            html = f.read()
+        if "fonts.googleapis.com" in html or "fonts.gstatic.com" in html:
+            external_font_pages.append(rel)
+    assert external_font_pages == [], f"External Google Fonts links still present in: {external_font_pages}"
