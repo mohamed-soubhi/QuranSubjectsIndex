@@ -31,6 +31,7 @@ GENERATORS: List[Tuple[str, str]] = [
     ("Book 1 JSON & HTML pages", "scripts/export_book_data.py"),
     ("Book 2 Markdown & HTML pages", "scripts/export_mujam_book.py"),
     ("Multi-book SQLite DB & statistics JSONs", "scripts/build_db.py"),
+    ("Phase 7a Combined Index candidates report", "scripts/combined_index/match_topics.py"),
 ]
 
 TEXT_OUTPUTS: List[str] = [
@@ -44,6 +45,8 @@ TEXT_OUTPUTS: List[str] = [
     "data/quran_ayah_statistics.json",
     "data/mujam_ayah_statistics.json",
     "data/combined_ayah_statistics.json",
+    "reports/combined_index_candidates.json",
+    "reports/combined_index_candidates.html",
 ]
 
 DB_OUTPUT = "data/quran_topics.db"

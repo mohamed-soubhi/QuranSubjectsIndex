@@ -271,6 +271,50 @@ def generate_combined_statistics(
     b1_sum = b1["summary"]
     b2_sum = b2["summary"]
 
+    # Scholarly quality & cross-book agreement indicators (mapping count alone is not quality)
+    from scripts.combined_index.match_topics import compute_candidates as _compute_topic_matches
+
+    db_path = os.path.join(ROOT_DIR, "data", "quran_topics.db")
+    cand_report = _compute_topic_matches() if os.path.exists(db_path) else None
+    b3 = cand_report["summary"]["book_2_3plus_ayahs_overlap"] if cand_report else {"total": 0, "gte_50": 0}
+    cc = cand_report["summary"]["case_counts"] if cand_report else {}
+    exact_hi = int(cc.get("same_title_high_agreement", 0))
+    partial_ov = int(cc.get("same_title_partial_overlap", 0))
+    diff_hi = int(cc.get("diff_title_high_overlap", 0))
+    conflicts = int(cc.get("same_title_conflict", 0))
+    one_to_many = int(cc.get("one_to_many", 0))
+
+    quality_indicators: Dict[str, Any] = {
+        "dual_book_ayah_corroboration": {
+            "ayahs": both_books_ayahs,
+            "total_ayahs": total_ayahs,
+            "pct": round(100.0 * both_books_ayahs / total_ayahs, 2) if total_ayahs else 0.0,
+        },
+        "single_citation_precision": {
+            "combined_single": total_single_mappings,
+            "combined_range": total_range_mappings,
+            "combined_pct": round(100.0 * total_single_mappings / total_tag_mappings, 2) if total_tag_mappings else 0.0,
+            "book_1_pct": round(100.0 * b1_sum["single_citation_mappings"] / b1_sum["total_tag_mappings"], 2) if b1_sum.get("total_tag_mappings") else 0.0,
+            "book_2_pct": round(100.0 * b2_sum["single_citation_mappings"] / b2_sum["total_tag_mappings"], 2) if b2_sum.get("total_tag_mappings") else 0.0,
+        },
+        "cross_book_topic_agreement": {
+            "book_2_topics_3plus_total": int(b3.get("total", 0)),
+            "book_2_topics_3plus_gte50": int(b3.get("gte_50", 0)),
+            "book_2_topics_3plus_gte50_pct": round(100.0 * b3["gte_50"] / b3["total"], 2) if b3.get("total") else 0.0,
+            "exact_title_high_agreement": exact_hi,
+            "same_title_partial_overlap": partial_ov,
+            "diff_title_high_overlap": diff_hi,
+            "strong_corroborated_pairs": exact_hi + diff_hi,
+            "same_title_conflicts": conflicts,
+            "one_to_many_pairs": one_to_many,
+        },
+        "editorial_transparency": {
+            "documented_errata": 31,
+            "audited_ocr_fixes": 12,
+            "universally_untagged_verified": untagged_ayahs,
+        },
+    }
+
     books_summary = [
         {
             "book_id": "book_1",
@@ -322,6 +366,7 @@ def generate_combined_statistics(
             "only_book_2_ayahs": only_book_2_ayahs,
             "neither_book_ayahs": untagged_ayahs,
         },
+        "quality_indicators": quality_indicators,
         "summary": {
             "total_ayahs": total_ayahs,
             "tagged_ayahs": tagged_ayahs,

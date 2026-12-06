@@ -15,8 +15,8 @@
 | 4 Mobile (bottom sheet, readers, stats) | Done, live (PR #5, #6; v3.3.0) |
 | 5 Fonts and dark mode | Done, live (PR #7; v3.4.0) |
 | **Review 2** (plan §8): R1 slim DB, R2 docs, R3 Book 2 reports, R6 deploy re-run, R8 link previews, R11 chart labels, plus the Phase 7 plan | Done, merged on `main` (PR #8, `273c6ea`) |
-| **6 Clean-up, `docs/PIPELINE.md`, skill, requirements split, R4 & R5** | Complete on branch `feat/phase-6-cleanup-pipeline-docs` (`tools/`, `scripts/`, `reports/COMPARISON_REPORT.md`, `data/quran_topics_index.md`, `docs/PROJECT_PRESENTATION.md`, `scripts/rebuild_all.py --check`, `docs/PIPELINE.md`, `.claude/skills/add-index-book/SKILL.md`, pinned `requirements.txt` + `requirements-dev.txt`). |
-| 7 Combined Index (الفهرس المجمع) | Planned in `COMBINED_INDEX_PLAN.md`; starts after Phase 6 merges |
+| **6 Clean-up, `docs/PIPELINE.md`, skill, requirements split, R4 & R5** | Done, merged & live (PR #9, #10; v3.5.0, v3.5.1; lightweight 20.7 MB Pages site with GitHub downloads) |
+| **7 Combined Index (الفهرس المجمع)** | **Stage 7a complete** on `feat/phase-7a-combined-index-matching` (`scripts/combined_index/match_topics.py`, `reports/combined_index_candidates.json` & `.html`, `tests/test_combined_index_matching.py`). Waiting on owner answers to `COMBINED_INDEX_PLAN.md` §10 before Stage 7b. |
 
 **Live site:** https://mohamed-soubhi.github.io/QuranSubjectsIndex/
 **Checks:** 221 tests, `scripts/rebuild_all.py --check`, and all pre-commit hooks pass. Heavy download-only datasets & PDFs (`quran_topics.db`, `quran_topics_with_ayahs.json`, `quran_topics_book.json`, Markdown dumps, and PDF scans) are served directly from GitHub via `EXTERNAL_FILES` in `scripts/build_site.py`, keeping `_site/` lightweight (**20.7 MB**, 58 files; limit 30 MB, `test_site_stays_small`).

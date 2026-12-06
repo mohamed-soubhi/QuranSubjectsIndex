@@ -448,3 +448,20 @@ def test_book2_reports_follow_site_theme_and_fit_phones(browser, base_url, path)
     assert page.evaluate("localStorage.getItem('qsi_theme')") == "light"
     assert page.evaluate("[...document.images].every(i => i.loading === 'lazy' || i.src.startsWith('data:'))")
     ctx.close()
+
+
+def test_combined_index_candidates_report_mobile_and_filters(browser, base_url):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="dark")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base_url + "reports/combined_index_candidates.html", wait_until="load")
+    assert errors == []
+    assert page.locator("h1").count() == 1
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#caseFilters .case-btn[data-filter='same_title_conflict']")
+    visible_conflicts = page.locator("#candList .cand-card[data-case='same_title_conflict']:visible").count()
+    visible_other = page.locator("#candList .cand-card[data-case='same_title_high_agreement']:visible").count()
+    assert visible_conflicts >= 70 and visible_other == 0
+    ctx.close()

@@ -155,7 +155,7 @@ Same rule as Book 1's English pages: **the interface is English; the printed ind
 
 ### Phase 7 — The Combined Index (الفهرس المجمع), future feature
 A new index built from both books: topics found in both are merged, conflicts are reviewed and resolved, and the result is published as a new JSON (`data/combined_index.json`), a new DB (`data/combined_index.db`) and new pages (`combined_index.html`, then `_en`). The source books are never edited. **Full plan: [`COMBINED_INDEX_PLAN.md`](COMBINED_INDEX_PLAN.md).**
-- [ ] 7a: matching and a candidates report. A first measurement: 392 shared titles, 310 Book 2 topics sharing ≥ 50% of their Ayahs with a Book 1 topic, and 78 same-title conflict candidates.
+- [x] 7a: matching and a candidates report (`scripts/combined_index/match_topics.py` → `reports/combined_index_candidates.json` & `.html`, wired into `scripts/rebuild_all.py --check`). Reproducible measurement: 452 Book 2 exact-title matches (438 distinct), 311/423 Book 2 topics (≥3 Ayahs) sharing ≥50% of Ayahs with Book 1, 285 high-agreement auto-merge candidates, 115 partial-overlap candidates, 83 conflict candidates, 271 alias candidates, 127 one-to-many pairs, and a 14-row `bab → major_topic` mapping draft.
 - [ ] 7b: review loop; every merge, split and title choice is recorded in `data/combined_index_decisions.json`.
 - [ ] 7c: build the JSON and DB, with tests (every source topic accounted for, Ayah union, coverage 6,230 of 6,236).
 - [ ] 7d: Arabic page and site integration (landing card, menu, an «المجمع» explorer filter).
