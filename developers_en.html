@@ -174,7 +174,7 @@
         Everything you need to build on top of both curated Quranic thematic indexes: our unified multi-book <strong>SQLite</strong> database with <code>FTS5</code> search, canonical <strong>JSON</strong> and <strong>Markdown</strong> files, scholarly verification and errata reports for both books, and reproducible local build steps.
       </p>
       <div class="hero-quick-links">
-        <a href="data/quran_topics.db" download class="hero-pill-btn primary">🗄️ Download Multi-Book SQLite DB (13.69 MB)</a>
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics.db" target="_blank" rel="noopener" class="hero-pill-btn primary">🗄️ Download Multi-Book SQLite DB from GitHub (13.69 MB)</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest" target="_blank" rel="noopener" class="hero-pill-btn outline">📦 Latest GitHub Release</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener" class="hero-pill-btn outline">💻 GitHub Repository</a>
       </div>
@@ -185,7 +185,15 @@
     <!-- 1. Datasets & Downloads -->
     <section class="dev-card" id="downloads">
       <h2>📦 Curated Datasets &amp; Source Scans</h2>
-      <p class="dev-card-sub">All datasets follow canonical Kufi numbering under Hafs 'an 'Asim (114 Surahs / 6,236 Ayahs) and pass Marqoom <code>quranic-data</code> validation with 0 errors.</p>
+      <p class="dev-card-sub">
+        All datasets follow canonical Kufi numbering under Hafs 'an 'Asim (114 Surahs / 6,236 Ayahs) and pass Marqoom <code>quranic-data</code> validation with 0 errors.
+        All downloadable datasets and source scans are served directly from the GitHub repository so the web portal stays lightweight and fast:
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 700;">💻 GitHub Repository (mohamed-soubhi/QuranSubjectsIndex)</a>
+        &bull;
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/tree/main/data" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 700;">📁 Browse <code>data/</code></a>
+        &bull;
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 700;">📦 Latest Release</a>.
+      </p>
       <div class="table-scroll">
         <table class="dev-table">
           <thead>
@@ -193,87 +201,93 @@
               <th scope="col">File</th>
               <th scope="col">Scope</th>
               <th scope="col">Description &amp; Verified Counts</th>
-              <th scope="col">Download</th>
+              <th scope="col">Download (GitHub)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>data/quran_topics.db</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics.db" target="_blank" rel="noopener"><code>data/quran_topics.db</code></a></td>
               <td><span class="badge-both">Both Books</span></td>
               <td>Unified multi-book SQLite database (13.69 MB): <strong>2,160</strong> topics, <strong>36,197</strong> mappings, <strong>31</strong> errata, <strong>12</strong> OCR fixes, and <code>FTS5 (trigram)</code> indexes.</td>
-              <td><a href="data/quran_topics.db" download class="dl-btn">⬇ SQLite</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics.db" target="_blank" rel="noopener" class="dl-btn">⬇ SQLite</a></td>
             </tr>
             <tr>
-              <td><code>data/combined_ayah_statistics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/combined_ayah_statistics.json" target="_blank" rel="noopener"><code>data/combined_ayah_statistics.json</code></a></td>
               <td><span class="badge-both">Both Books</span></td>
               <td>Combined coverage &amp; overlap JSON: <strong>6,230 / 6,236 Ayahs (99.90%)</strong> — 5,491 shared, 696 Mujam only, 43 Fahras only, 6 untagged in both.</td>
-              <td><a href="data/combined_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/combined_ayah_statistics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_topics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics.json" target="_blank" rel="noopener"><code>data/quran_topics.json</code></a></td>
               <td><span class="badge-b1">Book 1</span></td>
               <td>Book 1 (<em>Fahras</em>) canonical Marqoom JSON: <strong>1,292</strong> topics, <strong>12,696</strong> citations, <strong>5,534</strong> Ayahs (88.74%).</td>
-              <td><a href="data/quran_topics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_topics_with_ayahs.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics_with_ayahs.json" target="_blank" rel="noopener"><code>data/quran_topics_with_ayahs.json</code></a></td>
               <td><span class="badge-b1">Book 1</span></td>
               <td>Book 1 enriched with full RasmUthmani Quranic Ayah texts (17.54 MB).</td>
-              <td><a href="data/quran_topics_with_ayahs.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics_with_ayahs.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_topics_book.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics_book.json" target="_blank" rel="noopener"><code>data/quran_topics_book.json</code></a></td>
               <td><span class="badge-b1">Book 1</span></td>
               <td>Book 1 structured by printed page and column (PDF pp. 2–49).</td>
-              <td><a href="data/quran_topics_book.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics_book.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_ayah_statistics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics_index.md" target="_blank" rel="noopener"><code>data/quran_topics_index.md</code></a></td>
+              <td><span class="badge-b1">Book 1</span></td>
+              <td>Complete structured Markdown edition of all chapters and topics in Book 1 (<em>Fahras</em>).</td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics_index.md" target="_blank" rel="noopener" class="dl-btn">⬇ Markdown</a></td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_ayah_statistics.json" target="_blank" rel="noopener"><code>data/quran_ayah_statistics.json</code></a></td>
               <td><span class="badge-b1">Book 1</span></td>
               <td>Book 1 standalone statistics: 18,521 mappings, 5,534 covered Ayahs, 702 untagged.</td>
-              <td><a href="data/quran_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_ayah_statistics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/mujam_curated.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/mujam_curated.json" target="_blank" rel="noopener"><code>data/mujam_curated.json</code></a></td>
               <td><span class="badge-b2">Book 2</span></td>
               <td>Book 2 (<em>Mujam</em>) curated JSON: <strong>868</strong> topics, <strong>17,676</strong> mappings, <strong>6,187</strong> Ayahs (99.21%), plus 30 errata and 12 audited OCR fixes.</td>
-              <td><a href="data/mujam_curated.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/mujam_curated.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/mujam_curated.md</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/mujam_curated.md" target="_blank" rel="noopener"><code>data/mujam_curated.md</code></a></td>
               <td><span class="badge-b2">Book 2</span></td>
               <td>Complete structured Markdown edition of all 14 chapters and 868 topics in Book 2.</td>
-              <td><a href="data/mujam_curated.md" download class="dl-btn">⬇ Markdown</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/mujam_curated.md" target="_blank" rel="noopener" class="dl-btn">⬇ Markdown</a></td>
             </tr>
             <tr>
-              <td><code>data/mujam_ayah_statistics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/mujam_ayah_statistics.json" target="_blank" rel="noopener"><code>data/mujam_ayah_statistics.json</code></a></td>
               <td><span class="badge-b2">Book 2</span></td>
               <td>Book 2 standalone statistics: 6,187 covered Ayahs, 49 untagged, 106/114 Surahs at 100%.</td>
-              <td><a href="data/mujam_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/mujam_ayah_statistics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_text_hafs.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_text_hafs.json" target="_blank" rel="noopener"><code>data/quran_text_hafs.json</code></a></td>
               <td><span class="badge-both">Reference</span></td>
               <td>Complete canonical Quranic text in RasmUthmani (Hafs 'an 'Asim, 6,236 Ayahs).</td>
-              <td><a href="data/quran_text_hafs.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_text_hafs.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>BOOK_27464_1.pdf</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/BOOK_27464_1.pdf" target="_blank" rel="noopener"><code>BOOK_27464_1.pdf</code></a></td>
               <td><span class="badge-b1">Source Scan</span></td>
               <td>Printed source scan of Book 1 (<em>Fahras</em>, 48 pages, 15 MB).</td>
-              <td><a href="BOOK_27464_1.pdf" download class="dl-btn">⬇ PDF</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/BOOK_27464_1.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
             </tr>
             <tr>
-              <td><code>muallim-tajwid معجم مواضيع القرأن.pdf</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank" rel="noopener"><code>muallim-tajwid معجم مواضيع القرأن.pdf</code></a></td>
               <td><span class="badge-b2">Source Scan</span></td>
               <td>Printed source scan of Book 2 (<em>Mujam</em> appendix, 32 pages, 6 MB).</td>
-              <td><a href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" download class="dl-btn">⬇ PDF</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
             </tr>
             <tr>
-              <td><code>mujam_mawadi_alquran/muallim-tajwid.pdf</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener"><code>mujam_mawadi_alquran/muallim-tajwid.pdf</code></a></td>
               <td><span class="badge-b2">Full Mushaf</span></td>
               <td>Full <em>Muallim Tajwid</em> Mushaf scan (140 MB, hosted via GitHub LFS).</td>
-              <td><a href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
             </tr>
           </tbody>
         </table>

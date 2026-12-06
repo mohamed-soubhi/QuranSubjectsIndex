@@ -174,7 +174,7 @@
         كل ما تحتاجه للبناء فوق بيانات الكتابين الموحدين: قاعدة بيانات <strong>SQLite</strong> متعددة الكتب بفهارس بحث <code>FTS5</code>، ملفات <strong>JSON</strong> و<strong>Markdown</strong> المعيارية، تقارير التدقيق والاستدراكات للكتابين، وخطوات إعادة البناء والتحقق محلياً.
       </p>
       <div class="hero-quick-links">
-        <a href="data/quran_topics.db" download class="hero-pill-btn primary">🗄️ تحميل قاعدة SQLite الموحدة (13.69 ميجابايت)</a>
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics.db" target="_blank" rel="noopener" class="hero-pill-btn primary">🗄️ تحميل قاعدة SQLite الموحدة من GitHub (13.69 ميجابايت)</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest" target="_blank" rel="noopener" class="hero-pill-btn outline">📦 أحدث إصدار على GitHub</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener" class="hero-pill-btn outline">💻 المستودع البرمجي</a>
       </div>
@@ -185,7 +185,15 @@
     <!-- 1. Datasets & Downloads -->
     <section class="dev-card" id="downloads">
       <h2>📦 ملفات البيانات والمصادر المصوّرة للتحميل المباشر</h2>
-      <p class="dev-card-sub">جميع ملفات البيانات مضبوطة على العد الكوفي برواية حفص عن عاصم (١١٤ سورة / ٦,٢٣٦ آية) ومجتازة لمدققات مرقوم (<code>quranic-data</code>).</p>
+      <p class="dev-card-sub">
+        جميع ملفات البيانات مضبوطة على العد الكوفي برواية حفص عن عاصم (١١٤ سورة / ٦,٢٣٦ آية) ومجتازة لمدققات مرقوم (<code>quranic-data</code>).
+        تُستضاف جميع ملفات التحميل والمصادر المصوّرة مباشرة في مستودع GitHub لتبقى البوابة خفيفة وسريعة:
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 700;">💻 مستودع GitHub (mohamed-soubhi/QuranSubjectsIndex)</a>
+        &bull;
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/tree/main/data" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 700;">📁 مجلد <code>data/</code></a>
+        &bull;
+        <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 700;">📦 أحدث إصدار</a>.
+      </p>
       <div class="table-scroll">
         <table class="dev-table">
           <thead>
@@ -193,87 +201,93 @@
               <th scope="col">الملف</th>
               <th scope="col">النطاق</th>
               <th scope="col">الوصف والأرقام المعتمدة</th>
-              <th scope="col">التحميل</th>
+              <th scope="col">التحميل من GitHub</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>data/quran_topics.db</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics.db" target="_blank" rel="noopener"><code>data/quran_topics.db</code></a></td>
               <td><span class="badge-both">الكتابان معاً</span></td>
               <td>قاعدة بيانات SQLite الموحدة (١٣.٦٩ ميجابايت): <strong>٢,١٦٠</strong> موضوعاً، <strong>٣٦,١٩٧</strong> ارتباطاً، <strong>٣١</strong> استدراكاً، <strong>١٢</strong> تصحيحاً، وفهارس <code>FTS5 (trigram)</code>.</td>
-              <td><a href="data/quran_topics.db" download class="dl-btn">⬇ SQLite</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics.db" target="_blank" rel="noopener" class="dl-btn">⬇ SQLite</a></td>
             </tr>
             <tr>
-              <td><code>data/combined_ayah_statistics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/combined_ayah_statistics.json" target="_blank" rel="noopener"><code>data/combined_ayah_statistics.json</code></a></td>
               <td><span class="badge-both">الكتابان معاً</span></td>
               <td>الإحصائيات المدمجة وتقاطع التغطية: <strong>٦,٢٣٠ / ٦,٢٣٦ آية (٩٩.٩٠٪)</strong>، ٥,٤٩١ مشتركة، ٦٩٦ للمعجم، ٤٣ للفهرس، و٦ غير مفهرسة.</td>
-              <td><a href="data/combined_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/combined_ayah_statistics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_topics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics.json" target="_blank" rel="noopener"><code>data/quran_topics.json</code></a></td>
               <td><span class="badge-b1">الكتاب الأول</span></td>
               <td>بيانات «فهرس مواضيع القرآن الكريم» المعيارية: <strong>١,٢٩٢</strong> موضوعاً، <strong>١٢,٦٩٦</strong> استشهاداً، <strong>٥,٥٣٤</strong> آية (٨٨.٧٤٪).</td>
-              <td><a href="data/quran_topics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_topics_with_ayahs.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics_with_ayahs.json" target="_blank" rel="noopener"><code>data/quran_topics_with_ayahs.json</code></a></td>
               <td><span class="badge-b1">الكتاب الأول</span></td>
               <td>بيانات الكتاب الأول مدمجة مع نصوص الآيات القرآنية الكاملة بالرسم العثماني (١٧.٥٤ ميجابايت).</td>
-              <td><a href="data/quran_topics_with_ayahs.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics_with_ayahs.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_topics_book.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics_book.json" target="_blank" rel="noopener"><code>data/quran_topics_book.json</code></a></td>
               <td><span class="badge-b1">الكتاب الأول</span></td>
               <td>الكتاب الأول مهيكلاً حسب الصفحات والأعمدة المطابقة للمطبوع (ص ٢ – ص ٤٩).</td>
-              <td><a href="data/quran_topics_book.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics_book.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_ayah_statistics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_topics_index.md" target="_blank" rel="noopener"><code>data/quran_topics_index.md</code></a></td>
+              <td><span class="badge-b1">الكتاب الأول</span></td>
+              <td>نسخة Markdown نصية كاملة لجميع الأبواب والمواضيع في الكتاب الأول (الفهرس).</td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_topics_index.md" target="_blank" rel="noopener" class="dl-btn">⬇ Markdown</a></td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_ayah_statistics.json" target="_blank" rel="noopener"><code>data/quran_ayah_statistics.json</code></a></td>
               <td><span class="badge-b1">الكتاب الأول</span></td>
               <td>الإحصائيات المستقلة للكتاب الأول: ١٨,٥٢١ ارتباطاً، ٥,٥٣٤ آية مغطاة، ٧٠٢ غير مفهرسة.</td>
-              <td><a href="data/quran_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_ayah_statistics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/mujam_curated.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/mujam_curated.json" target="_blank" rel="noopener"><code>data/mujam_curated.json</code></a></td>
               <td><span class="badge-b2">الكتاب الثاني</span></td>
               <td>بيانات «معجم مواضيع القرآن الكريم» المدقّقة: <strong>٨٦٨</strong> موضوعاً، <strong>١٧,٦٧٦</strong> ارتباطاً، <strong>٦,١٨٧</strong> آية (٩٩.٢١٪)، مع سجل الاستدراكات والتصحيحات.</td>
-              <td><a href="data/mujam_curated.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/mujam_curated.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/mujam_curated.md</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/mujam_curated.md" target="_blank" rel="noopener"><code>data/mujam_curated.md</code></a></td>
               <td><span class="badge-b2">الكتاب الثاني</span></td>
               <td>نسخة Markdown نصية كاملة ومنظمة لجميع الأبواب والمواضيع في الكتاب الثاني.</td>
-              <td><a href="data/mujam_curated.md" download class="dl-btn">⬇ Markdown</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/mujam_curated.md" target="_blank" rel="noopener" class="dl-btn">⬇ Markdown</a></td>
             </tr>
             <tr>
-              <td><code>data/mujam_ayah_statistics.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/mujam_ayah_statistics.json" target="_blank" rel="noopener"><code>data/mujam_ayah_statistics.json</code></a></td>
               <td><span class="badge-b2">الكتاب الثاني</span></td>
               <td>الإحصائيات المستقلة للكتاب الثاني: ٦,١٨٧ آية مغطاة، ٤٩ غير مفهرسة، ١٠٦ سور بتغطية ١٠٠٪.</td>
-              <td><a href="data/mujam_ayah_statistics.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/mujam_ayah_statistics.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>data/quran_text_hafs.json</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/data/quran_text_hafs.json" target="_blank" rel="noopener"><code>data/quran_text_hafs.json</code></a></td>
               <td><span class="badge-both">مرجعي</span></td>
               <td>النص القرآني الكامل برواية حفص عن عاصم بالرسم العثماني (٦,٢٣٦ آية).</td>
-              <td><a href="data/quran_text_hafs.json" download class="dl-btn">⬇ JSON</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/data/quran_text_hafs.json" target="_blank" rel="noopener" class="dl-btn">⬇ JSON</a></td>
             </tr>
             <tr>
-              <td><code>BOOK_27464_1.pdf</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/BOOK_27464_1.pdf" target="_blank" rel="noopener"><code>BOOK_27464_1.pdf</code></a></td>
               <td><span class="badge-b1">أصل مصوّر</span></td>
               <td>النسخة المصوّرة للكتاب الأول «فهرس مواضيع القرآن الكريم» (٤٨ صفحة، ١٥ ميجابايت).</td>
-              <td><a href="BOOK_27464_1.pdf" download class="dl-btn">⬇ PDF</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/BOOK_27464_1.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
             </tr>
             <tr>
-              <td><code>muallim-tajwid معجم مواضيع القرأن.pdf</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank" rel="noopener"><code>muallim-tajwid معجم مواضيع القرأن.pdf</code></a></td>
               <td><span class="badge-b2">أصل مصوّر</span></td>
               <td>النسخة المصوّرة لملحق الكتاب الثاني «معجم مواضيع القرآن الكريم» (٣٢ صفحة، ٦ ميجابايت).</td>
-              <td><a href="mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" download class="dl-btn">⬇ PDF</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
             </tr>
             <tr>
-              <td><code>mujam_mawadi_alquran/muallim-tajwid.pdf</code></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/blob/main/mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener"><code>mujam_mawadi_alquran/muallim-tajwid.pdf</code></a></td>
               <td><span class="badge-b2">مصحف كامل</span></td>
               <td>مصحف «معلم التجويد» الكامل المصوّر (١٤٠ ميجابايت، مستضاف على GitHub LFS).</td>
-              <td><a href="mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
+              <td><a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf" target="_blank" rel="noopener" class="dl-btn">↗ GitHub PDF</a></td>
             </tr>
           </tbody>
         </table>

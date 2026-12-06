@@ -222,7 +222,7 @@ def test_seo_and_root_reachability_files():
     assert "<urlset" in sitemap_content
     assert "index.html" in sitemap_content or "QuranSubjectsIndex/" in sitemap_content
     assert "book.html" in sitemap_content
-    assert "quran_topics_with_ayahs.json" in sitemap_content
+    assert "quran_topics.json" in sitemap_content
 
     # 4. Validate index.html contains canonical, og, geo, and json-ld
     with open(os.path.join(root_dir, "index.html"), "r", encoding="utf-8") as f:

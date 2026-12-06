@@ -169,61 +169,40 @@
     <priority>0.80</priority>
   </url>
 
-  <!-- Public Datasets -->
+  <!-- Public Runtime JSON Datasets (heavy download-only DB/PDF/JSON assets live on GitHub) -->
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics.json</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics_with_ayahs.json</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_ayah_statistics.json</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/mujam_curated.json</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/mujam_ayah_statistics.json</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/combined_ayah_statistics.json</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/data/quran_topics.db</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-
-  <url>
-    <loc>https://mohamed-soubhi.github.io/QuranSubjectsIndex/BOOK_27464_1.pdf</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.70</priority>
   </url>
 
 </urlset>

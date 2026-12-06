@@ -42,26 +42,43 @@ PUBLIC_FILES = [
     "site.webmanifest",
     "sitemap.xml",
     "robots.txt",
-    "BOOK_27464_1.pdf",
-    # Book 2 PDF (6 MB) and workspace audit companions linked from reports/mujam_audit.html
+    # Book 2 workspace audit companions linked from reports/mujam_audit.html
     "mujam_mawadi_alquran/ERRATA_REPORT.md",
     "mujam_mawadi_alquran/COMPARISON_AUDIT_REPORT.md",
     "mujam_mawadi_alquran/PHASE_A_REVIEW_LOOP.html",
     "mujam_mawadi_alquran/BASELINE.md",
     "mujam_mawadi_alquran/phase_a_decisions.json",
-    "mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf",   # 6 MB
 ]
 PUBLIC_DIRS = {
     "assets": [],
-    "data": ["cache/*", "columns/*"],   # glob patterns excluded inside the folder
+    # Keep only the 6 runtime JSON files fetched by the web app; heavy download-only
+    # datasets (DB, full-text JSON, book JSON, Markdown exports) are served from GitHub.
+    "data": [
+        "cache/*",
+        "columns/*",
+        "quran_topics.db",
+        "quran_topics_with_ayahs.json",
+        "quran_topics_book.json",
+        "quran_topics_index.md",
+        "mujam_curated.md",
+        "validation_report.json",
+    ],
     "reports": [],
     "screenshots": ["*.gif", "0*_*.png"],  # README-only previews stay in repo, not Pages _site/
 }
 
-# Files linked from the pages but too large for the site: links to them are
-# rewritten to their copy on GitHub.
+# Files linked from the pages for direct download (never fetched by browser JS):
+# kept out of _site/ to keep GitHub Pages lightweight (~20 MB), with links rewritten
+# to their copy in the GitHub repository.
 EXTERNAL_FILES = {
-    "mujam_mawadi_alquran/muallim-tajwid.pdf",   # 140 MB scan of Book 2
+    "data/quran_topics.db",                                       # 13.7 MB SQLite DB
+    "data/quran_topics_with_ayahs.json",                          # 17.5 MB full-text JSON
+    "data/quran_topics_book.json",                                # 3.4 MB book-layout JSON
+    "data/quran_topics_index.md",                                 # Book 1 Markdown dump
+    "data/mujam_curated.md",                                      # Book 2 Markdown dump
+    "BOOK_27464_1.pdf",                                           # 15 MB Book 1 PDF scan
+    "mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf", # 6 MB Book 2 PDF scan
+    "mujam_mawadi_alquran/muallim-tajwid.pdf",                    # 140 MB full Mushaf scan
 }
 
 LFS_POINTER_PREFIX = b"version https://git-lfs"
