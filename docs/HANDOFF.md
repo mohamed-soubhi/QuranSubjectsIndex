@@ -1,92 +1,45 @@
 # Handoff: Review Follow-up Work
 
-**Last updated:** 5 Dec 2026
-**Read first:** [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) is the approved plan (phases, target URLs, quality gates). This file tracks where the work stands, what the next agent must know, and what to do next.
+**Last updated:** 6 Dec 2026
+**Read first:** [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) is the approved plan (phases, target URLs, quality gates, and §8 Review 2). [`COMBINED_INDEX_PLAN.md`](COMBINED_INDEX_PLAN.md) is the future Phase 7. This file tracks where the work stands and what the next agent must know. **Update it at the end of every phase.**
 
 ---
 
 ## 1. Where Things Stand
 
-| Item | State |
+| Phase | State |
 | :-- | :-- |
-| Branch | `feat/phase-5-fonts-dark-mode` |
-| Pull request | PR #1–#6 merged (`v3.3.0` live). Phase 5 ready on local branch. |
-| Phase 0 (line endings) | Done, commit `965217c` |
-| Phase 1 (fast deploy and CI) | Done & deployed on `main` (`b56131d`, live site verified) |
-| Phase 2 (Book 2 & combined stats in main site) | Done & deployed on `main` (`8537b4c`, released as `v3.0.0`) |
-| Phase 2b (English pages for Book 2 & combined stats + README GIF demos) | Done & deployed on `main` (`55aee7f`, released as `v3.1.0`) |
-| Phase 3 (Shared `assets/site.css` + `developers.html` / `developers_en.html` + clean book toolbars) | Done & deployed on `main` (`b27602f`, released as `v3.2.0`) |
-| Phase 4 (Full Mobile UX #4, #5, #6, #8–#12, #15) | Done & deployed on `main` (`eb988e8`, released as `v3.3.0`, live verified) |
-| Phase 5 (Self-hosted `woff2` fonts #17 + Dark mode #18) | Complete on `feat/phase-5-fonts-dark-mode` (`assets/fonts/*.woff2`, `assets/theme.js`, `assets/site.css` dark tokens + warm cream printed book pages). |
-| Phase 6 (Clean-up inventory, `docs/PIPELINE.md`, `add-index-book` skill, `requirements-dev.txt`) | Not started |
+| 0 Line endings · 1 Fast deploy and CI | Done, live (PR #1) |
+| 2 Book 2 in the main site · 2b English pages | Done, live (PR #2, #3; v3.0.0, v3.1.0) |
+| 3 Shared CSS and Developers page | Done, live (PR #4; v3.2.0) |
+| 4 Mobile (bottom sheet, readers, stats) | Done, live (PR #5, #6; v3.3.0) |
+| 5 Fonts and dark mode | Done, live (PR #7; v3.4.0) |
+| **Review 2** (plan §8): R1 slim DB, R2 docs, R3 Book 2 reports, R6 deploy re-run, R8 link previews, R11 chart labels, plus the Phase 7 plan | **PR open** on branch `review-2` |
+| 6 Clean-up, `docs/PIPELINE.md`, skill, requirements split | Inventory approved with the §8.3 corrections. **Start it from `main` after the Review 2 PR is merged.** |
+| 7 Combined Index (الفهرس المجمع) | Planned in `COMBINED_INDEX_PLAN.md`; starts after Phase 6 |
 
-### What Phase 0 and 1 changed
-- `.gitattributes`: `* text=auto`; text files are stored with LF.
-- `scripts/build_site.py`: builds `_site/` from an explicit list of public files (94.4 MB, 51 files).
-  - Stamps `?v=<commit>` on every `assets/*.js|css` URL.
-  - Rewrites links to the 140 MB Book 2 scan `mujam_mawadi_alquran/muallim-tajwid.pdf` to its GitHub copy (`EXTERNAL_FILES`).
-  - Fails on Git LFS pointer files and on links to files missing from the site.
-  - **When you add, move or rename a public page or file, update `PUBLIC_FILES` / `PUBLIC_DIRS` there**, or the build fails with "Links to files missing from the site".
-- `.github/workflows/pages.yml`:
-  - The `test` job runs on every push and pull request: pre-commit `--all-files`, then `pytest` with Playwright Chromium.
-  - The `deploy` job has `needs: test`, runs only on `main`, and uploads `_site/`.
-  - Both jobs run `git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf`.
-- `tests/test_build_site.py`: 8 tests. Full suite: **174 passed** locally and on CI.
-- `export_topics_with_ayahs.py`: Marqoom names (`surah_number`, `RasmUthmani`). `data/quran_topics_with_ayahs.json` was regenerated; only `metadata.script` changed.
-- `requirements.txt`: added `beautifulsoup4`.
+**Live site:** https://mohamed-soubhi.github.io/QuranSubjectsIndex/
+**Checks on `main` + Review 2:** 221 tests and all pre-commit hooks pass. The site is 75.9 MB (limit 100 MB, `test_site_stays_small`).
+**Data counts (must not change unless a phase means to):** Book 1 1,292 topics / 18,521 links / 5,534 Ayahs · Book 2 868 / 17,676 / 6,187 · combined 6,230 of 6,236 Ayahs · `topic_ayahs` 36,197 rows.
+
+### Things the next agent must know
+- **`topic_ayahs` stores links only** (since Review 2). Read the Ayah text, topic title, parents, level, page and Surah names from **`v_topic_ayahs`**, never from `topic_ayahs`. A test keeps the table slim.
+- **Every public file must be listed in `scripts/build_site.py`** (`PUBLIC_FILES` / `PUBLIC_DIRS`), or the build fails on a broken link. Files moved to `docs/` are **not** published.
+- **Deploys:** if one fails on a temporary GitHub error, "Re-run failed jobs" now works (the artifact is named per attempt).
+- **`PHASE_A_REVIEW_LOOP.html` stays published** (owner decision, §8.5): GitHub cannot show it as a page.
 
 ---
 
 ## 2. Next Steps (in order)
 
-### Step 1: Merge and verify the first deploy
-1. Wait for the owner to merge PR #1. **Do not merge it yourself.**
-2. Watch the run on `main`: `gh run list --branch main --limit 1`, then `gh run watch <id>`.
-3. Check the live site at https://mohamed-soubhi.github.io/QuranSubjectsIndex/:
-   - `index.html`, `book.html`, `stats.html`, `combined_stats.html` and `mujam_mawadi_alquran/mujam_book.html` load with no console errors.
-   - Script URLs carry `?v=<8-char commit>`.
-   - The Book 2 "original scan" link opens `github.com/.../raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf`.
-   - `data/quran_topics.db` downloads as a real SQLite file (starts with `SQLite format 3`), not an LFS pointer.
-4. If the deploy fails, fix it on a new branch with a pull request.
-
-### Step 2: Phase 2, Book 2 and combined statistics in the main site
-Create a new branch from the updated `main`, for example `feat/phase-2-book2-integration`. The tasks are in plan §4, Phase 2. Groundwork already gathered:
-
-**Generators and where they write** (all must change when pages move to the §3 URLs `mujam.html`, `mujam_stats.html`):
-
-| Script | Output | Hard-coded links to update |
-| :-- | :-- | :-- |
-| `mujam_mawadi_alquran/export_mujam_book.py` | `mujam_mawadi_alquran/mujam_book.html` (`OUT_HTML`, line 30), `mujam_curated.md` | nav links at about lines 1022–1023, JSON download at about line 1068, stats deep link at about line 1236 |
-| `mujam_mawadi_alquran/export_mujam_statistics.py` | `mujam_mawadi_alquran/mujam_ayah_statistics.json` | — |
-| `mujam_mawadi_alquran/build_mujam_curated.py` | `mujam_mawadi_alquran/mujam_curated.json` | — |
-| `export_combined_statistics.py` | `data/combined_ayah_statistics.json` | `book_html` / `stats_html` at about lines 290–291 |
-| `build_db.py` | `data/quran_topics.db` | Book 2 source paths at about lines 255–257 (the `books` table) |
-
-- `tests/test_mujam_curated.py:273` checks for `href="muallim-tajwid.pdf"` in the source page. Keep it consistent if the page moves, because the relative path changes.
-- Book 2 pages read the Quran text through a config path (`quranTextUrl: '../data/quran_text_hafs.json'`). Fix the `../` prefixes when the pages move to the root.
-
-**Explorer (`assets/explorer.js`)** loads only Book 1 today:
-- `loadData()` at about line 188 fetches `data/quran_topics.json`, and `renderTopics()` at about line 242 builds the cards.
-- The two books' data have different shapes, so normalize Book 2 into Book 1's card shape when loading:
-
-| Field | Book 1 (`data/quran_topics.json` → `topics[]`) | Book 2 (`mujam_curated.json` → `topics[]`, 868 items) |
-| :-- | :-- | :-- |
-| Title | `title` | `title` |
-| Level | `level`: `major_topic` / `section` / `subtopic` | `kind`: `bab` 14, `fasl` 7, `section` 33, `letter` 183, `number` 628, `other` 3 |
-| Page and column | `page_number`, `column` | `page`, `column` |
-| Ayah references | `references: [{surah_number, ayahs: [n or [from, to]]}]` | `refs: [{surah_number, ayah_from, ayah_to, valid}]` |
-| Parents | computed in `loadData()` | `parent` (id) and `path` (list of titles) |
-
-- Add a `book` field (`book_1` / `book_2`), a book badge on each card, and book filter chips (الكل / الفهرس / المعجم) with counts.
-- Book 2 result links go to the Book 2 reader, with `?page=&tid=`; the deep link is supported at about line 1407 of `export_mujam_book.py`.
-- Load Book 2 data after first paint.
-
-**Facts to keep exact** (check them against the DB, never by hand):
-- Book 1 (fahras): 1,292 topics, 18,521 links, 5,534 Ayahs.
-- Book 2 (mujam, author محمد فايز كامل, reviewer د. علي أبو الخير): 868 topics, 17,676 links, 6,187 Ayahs.
-- Combined: **6,230 of 6,236 Ayahs**.
-
-Then do Phase 2b (English pages) and Phases 3–6 as the plan lists them, one branch and one pull request per phase.
+1. **Owner merges the Review 2 PR.** Then check that the deploy run on `main` succeeds and the live DB downloads as a real SQLite file of about 13.7 MB.
+2. **Phase 6** (other agent), from the updated `main`:
+   - Clean-up and moves as approved, following plan §8.3: build scripts to `scripts/`, extraction scripts to `tools/`, `COMPARISON_REPORT.md` to `reports/`, `quran_topics_index.md` to `data/`, `PROJECT_PRESENTATION.md` to `docs/`. Update every link, import and `build_site.py`.
+   - `docs/PIPELINE.md`, `.claude/skills/add-index-book/SKILL.md`, the `requirements-dev.txt` split and CI version pinning.
+   - **R5:** `scripts/rebuild_all.py` runs every generator in order; `--check` fails if any committed file would change; CI runs it.
+   - R6 (the deploy artifact name) is **already done** in Review 2; do not redo it.
+3. **Remaining Review 2 items** (low priority, plan §8.6): R7 shared stats/home CSS, R9 one digit style per language on the Book 2 reader, R12 optional.
+4. **Phase 7, the Combined Index:** `COMBINED_INDEX_PLAN.md`. The owner answers its §10 questions before stage 7b.
 
 ---
 
@@ -101,6 +54,8 @@ Then do Phase 2b (English pages) and Phases 3–6 as the plan lists them, one br
 - **Explorer:** searches all books by default, with a book flag on each result.
 - **English:** Book 2 launches in Arabic first; the English pages follow in Phase 2b. As on Book 1's English pages, printed Arabic text is never translated in place.
 - **Git:** commit locally freely, ask before pushing a new branch or opening a pull request, and never merge. The owner merges.
+- **Review 2 answers (6 Dec 2026):** keep the 100 MB site limit and shrink the DB; keep `PHASE_A_REVIEW_LOOP.html` on the site (GitHub cannot show it as a page); keep «معجم…» in the Book 2 page header.
+- **Combined Index (الفهرس المجمع):** a future feature (Phase 7). The source books are never edited, and every merge is a human-reviewed, recorded decision.
 
 ---
 
@@ -110,11 +65,10 @@ Then do Phase 2b (English pages) and Phases 3–6 as the plan lists them, one br
   - Commit from Windows, not WSL (line-ending stash risk).
   - Never use `--no-verify`.
 - **Run the whole suite before pushing:** `pre-commit run --all-files`. The commit hook only checks changed files, and CI checks every file.
-- **Arabic output:** printing Arabic from Python crashes the Windows console (cp1252). Write to a file or print `ascii(...)`. `PYTHONIOENCODING` is ignored under `python -I`.
+- **Arabic output:** printing Arabic from Python crashes the Windows console (cp1252). Run generators with `PYTHONIOENCODING=utf-8` (for example `PYTHONIOENCODING=utf-8 python build_db.py`), or write to a file / print `ascii(...)`. `PYTHONIOENCODING` is ignored under `python -I`.
 - **LFS files:** `data/quran_topics.db`, `data/quran_topics_with_ayahs.json`, `BOOK_27464_1.pdf` and the Book 2 PDFs are in Git LFS. `git diff` on them only shows the pointer, so compare the content with Python instead.
-  - `export_topics_with_ayahs.py` reproduces its JSON byte for byte, so regenerating is safe.
+  - `export_topics_with_ayahs.py`, `build_db.py` (its four statistics JSON files) and `export_mujam_book.py` reproduce their committed output exactly, so regenerating is safe; check `git status` afterwards.
 - **Two Book 2 PDFs:** `muallim-tajwid.pdf` is the **140 MB** scan (linked from GitHub). `muallim-tajwid معجم مواضيع القرأن.pdf` is **6 MB** and is published.
-  - Plan §6 and older notes say "147 MB"; that figure is wrong.
 - **Local build:** `python scripts/build_site.py` empties `_site/` rather than deleting it, so it works while a terminal is open inside it. `_site/` is git-ignored.
-- **Tests:** about 65 s locally. Playwright smoke tests need Chromium (`python -m playwright install chromium`).
-- **Phone checks:** use Playwright at 390 × 844. The earlier audit found no horizontal overflow, a 325 px sticky header on the book page, the stats popover running off screen, and the home search box 1.7 screens down. These are the Phase 4 targets.
+- **Tests:** about 1.5–3.5 minutes locally, about 2 minutes on CI. Playwright smoke tests need Chromium (`python -m playwright install chromium`).
+- **Phone checks:** use Playwright at 390 × 844, light and dark. Review 2 found no errors or overflow on any page; pinned headers are 54–64 px.

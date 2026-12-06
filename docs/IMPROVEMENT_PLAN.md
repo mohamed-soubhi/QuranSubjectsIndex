@@ -3,7 +3,7 @@
 > **Project:** QuranSubjectsIndex (`فهرس مواضيع القرآن الكريم` + `معجم مواضيع القرآن الكريم`)
 > **Baseline:** `main` at `e4ea634` (4 Dec 2026): Book 1 site v2.0, Book 2 pages, multi-book SQLite, combined statistics
 > **Inputs:** the project review (20 findings + 4 phone mockups) and the owner's comments on each point
-> **Status:** Approved 4 Dec 2026. Phases 0–5 are done and live (v3.4.0, 5 Dec 2026). Phase 6 is waiting for the owner's approval of the clean-up list. **Review 2** (§8) adds fixes, and Phase 7 (the Combined Index) is planned. Current state: [`HANDOFF.md`](HANDOFF.md).
+> **Status:** Approved 4 Dec 2026. Phases 0–5 are done and live (v3.4.0, 5 Dec 2026). Phase 6 is waiting for the owner's approval of the clean-up list. **Review 2** (§8) fixes are in the Review 2 PR, and Phase 7 (the Combined Index) is planned. Current state: [`HANDOFF.md`](HANDOFF.md).
 
 ---
 
@@ -254,7 +254,24 @@ A new index built from both books: topics found in both are merged, conflicts ar
 2. **Phase 6b, the Review 2 fixes:** R1 (slim DB), R2 (docs), R3 (Book 2 reports), R6 (deploy re-run), then R7–R12 as time allows.
 3. **Phase 7, the Combined Index.** R1 must land first, so its new JSON and DB fit the site budget.
 
-### 8.5 Questions for the owner
-1. **Site budget (R1):** keep the 100 MB target and slim the DB (recommended)? Or also move the 17.5 MB `quran_topics_with_ayahs.json` and the PDFs to GitHub Release assets only?
-2. **`PHASE_A_REVIEW_LOOP.html` (§8.3):** keep it public, or link to its GitHub copy?
-3. **Book 2 page headers (R10):** match the print, or keep «معجم…» on purpose?
+### 8.5 Owner's answers (6 Dec 2026)
+1. **Site budget (R1):** keep the 100 MB limit and shrink the DB. ✅ Done.
+2. **`PHASE_A_REVIEW_LOOP.html`:** link to its GitHub copy *if readers can still reach it*. They cannot: GitHub shows an `.html` file as source code, and its raw link is served as plain text. **So it stays published on the site**, where it opens normally. The smaller DB leaves room for it.
+3. **Book 2 page headers (R10):** keep «معجم…» as is. ✅ Closed, no change.
+
+### 8.6 Status of the findings (PR "Review 2")
+
+| # | Status | What changed |
+| :-- | :-- | :-- |
+| R1 | ✅ Done | `topic_ayahs` keeps ids and range flags only; `v_topic_ayahs` rebuilds the full row with joins. Its original 18 columns hash identically, and it gains `topic_title_search`. The statistics views read `parent_major` from `topics`. **DB 33.1 → 13.7 MB, site 95.3 → 75.9 MB.** Counts and the four statistics JSON files are unchanged. New test: `test_topic_ayahs_stores_links_only_and_view_restores_full_rows`. |
+| R2 | ✅ Done | README badges read the version from GitHub; the download links go to `/releases/latest`. `HANDOFF.md` is rewritten for the current state. |
+| R3 | ✅ Done | Both Book 2 reports load `assets/theme.js` (shared saved theme and system preference). Their header is not pinned on phones, small text is ≥ 12 px, the screenshots load lazily, and there is a home link. New smoke test. |
+| R4 | ➡️ Phase 6 | The other agent's revised inventory follows §8.3. |
+| R5 | ➡️ Phase 6 | `scripts/rebuild_all.py --check` belongs with `docs/PIPELINE.md`. |
+| R6 | ✅ Done | The Pages artifact is named `github-pages-<run_attempt>`, so "Re-run failed jobs" works. |
+| R7 | Open | Move the duplicated page CSS into `assets/stats.css` / `assets/home.css`. |
+| R8 | ✅ Done | `og:`/`twitter:` tags on `mujam_book*` (through the generator), `mujam_stats*`, `combined_stats*` and `developers*`. |
+| R9 | Open | One digit style per language on the Book 2 reader (generator change). |
+| R10 | ✅ Closed | Owner: keep as is. |
+| R11 | ✅ Done | Chart counts are at least 12 px on all six statistics pages; no overlap on the 41-column combined chart. |
+| R12 | Open (optional) | Load `data/mujam_curated.json` instead of inlining it in both Book 2 reader pages. |
