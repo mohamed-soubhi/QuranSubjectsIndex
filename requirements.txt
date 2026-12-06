@@ -1,7 +1,7 @@
 # Core runtime dependencies for PDF extraction and site/data build scripts.
 # For testing, Playwright browser smoke tests, and pre-commit linters, install requirements-dev.txt.
-pypdf==6.20.1
-pillow==12.3.0
-numpy==2.2.0
+pypdf==7.2.0
+pillow==13.0.0
+numpy==2.5.5
 requests==2.34.2
 beautifulsoup4==4.15.0
