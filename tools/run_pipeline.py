@@ -8,6 +8,10 @@ import sys
 import time
 from typing import List
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from src.page_preprocessor import extract_page_image, slice_page_columns
 from src.extractor import call_ollama_vision, parse_llm_json_response, clean_and_normalize_topic
 from src.validator import TopicItem, TopicReference, validate_all_topics
@@ -101,7 +105,7 @@ def main():
     parser.add_argument("--start-page", type=int, default=2, help="Start page (inclusive, default: 2)")
     parser.add_argument("--end-page", type=int, default=49, help="End page (inclusive, default: 49)")
     parser.add_argument("--model", default="deepseek-v4.1-flash:cloud", help="Ollama model to use")
-    parser.add_argument("--output-md", default="quran_topics_index.md", help="Output Markdown path")
+    parser.add_argument("--output-md", default=os.path.join(ROOT_DIR, "data", "quran_topics_index.md"), help="Output Markdown path")
     parser.add_argument("--output-json", default="data/quran_topics.json", help="Output JSON path")
     parser.add_argument("--report-json", default="data/validation_report.json", help="Validation report path")
     parser.add_argument("--force", action="store_true", help="Force re-extraction of cached pages")

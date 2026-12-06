@@ -11,7 +11,13 @@ Follows Marqoom Quranic data standards and riwayah: hafs_an_asim.
 import json
 import os
 import re
+import sys
 import urllib.request
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from src.arabic import normalize_arabic
 from src.quran_metadata import SURAHS
 from src.quran_text import strip_basmalah_prefix
@@ -513,4 +519,5 @@ def splice_book_page(path, sections_html, options_html):
 
 
 if __name__ == "__main__":
+    os.chdir(ROOT_DIR)
     build_book_json_and_html()

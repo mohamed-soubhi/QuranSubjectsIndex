@@ -43,7 +43,6 @@ PUBLIC_FILES = [
     "sitemap.xml",
     "robots.txt",
     "BOOK_27464_1.pdf",
-    "quran_topics_index.md",
     # Book 2 PDF (6 MB) and workspace audit companions linked from reports/mujam_audit.html
     "mujam_mawadi_alquran/ERRATA_REPORT.md",
     "mujam_mawadi_alquran/COMPARISON_AUDIT_REPORT.md",

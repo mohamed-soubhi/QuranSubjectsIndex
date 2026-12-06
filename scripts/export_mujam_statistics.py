@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generates data/quran_ayah_statistics.json with per-Ayah topic tags and
-comprehensive statistical summaries across all 6,236 canonical Ayahs.
+"""Generates data/mujam_ayah_statistics.json with per-Ayah topic tags
+and standalone statistical summaries across all 6,236 canonical Ayahs for Book 2
+(معجم مواضيع القرآن الكريم).
 
 Follows Marqoom Quranic data standards and riwayah: hafs_an_asim.
 """
@@ -9,17 +10,21 @@ import json
 import os
 import re
 import statistics
+import sys
 from collections import Counter
 from typing import Any, Dict, List, Tuple
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from src.quran_metadata import SURAHS
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-TOPICS_JSON_PATH = os.path.join(ROOT_DIR, "data", "quran_topics.json")
+MUJAM_JSON_PATH = os.path.join(ROOT_DIR, "data", "mujam_curated.json")
 QURAN_TEXT_PATH = os.path.join(ROOT_DIR, "data", "quran_text_hafs.json")
-OUTPUT_JSON_PATH = os.path.join(ROOT_DIR, "data", "quran_ayah_statistics.json")
+OUTPUT_JSON_PATH = os.path.join(ROOT_DIR, "data", "mujam_ayah_statistics.json")
 
-_LEADING_DASH_RE = re.compile(r"^[\s\-–—]+")
+_LEADING_NUM_RE = re.compile(r"^[\s\-–—]+")
 _ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
 
@@ -30,39 +35,24 @@ def int_to_ar(n: int) -> str:
 
 def strip_leading_dash(text: str) -> str:
     """Strips stray leading dashes and surrounding whitespace from a topic title."""
-    cleaned = _LEADING_DASH_RE.sub("", text or "").strip()
+    cleaned = _LEADING_NUM_RE.sub("", text or "").strip()
     return cleaned or (text or "").strip()
 
 
-def build_topic_catalog(raw_topics: List[Dict[str, Any]]) -> Dict[int, Dict[str, Any]]:
-    """Builds the hierarchical topic catalog keyed by 1-based topic ID.
+def build_mujam_topic_catalog(raw_topics: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """Builds the hierarchical topic catalog for Book 2 keyed by source topic ID (e.g. 't0004')."""
+    catalog: Dict[str, Dict[str, Any]] = {}
 
-    Topic IDs follow the Topic ID Contract: 1-based position in
-    data/quran_topics.json's `topics` array.
-    """
-    current_major = ""
-    current_section = ""
-    current_topic = ""
-    catalog: Dict[int, Dict[str, Any]] = {}
-
-    for tid, item in enumerate(raw_topics, 1):
-        level = item.get("level", "subtopic")
+    for item in raw_topics:
+        tid = str(item["id"])
+        level = item.get("kind", "sub")
         title = (item.get("title") or "").strip()
-        page = item.get("page_number")
+        page = item.get("page")
+        path = [p.strip() for p in item.get("path", []) if p and p.strip()]
 
-        if level == "major_topic":
-            current_major = title
-            current_section = ""
-            current_topic = ""
-        elif level == "section":
-            current_section = title
-            current_topic = ""
-        elif level == "topic":
-            current_topic = title
-
-        parent_topic = current_topic if level == "subtopic" else ""
-        section = current_section if level in ("topic", "subtopic") else current_section
-        major = current_major
+        major = path[0] if len(path) >= 1 else ""
+        section = path[1] if len(path) >= 2 else ""
+        parent_topic = path[-2] if len(path) >= 3 else ""
         display_title = strip_leading_dash(title)
 
         context = ""
@@ -89,75 +79,79 @@ def build_topic_catalog(raw_topics: List[Dict[str, Any]]) -> Dict[int, Dict[str,
     return catalog
 
 
-def disambiguate_labels(topics_by_id: Dict[int, Dict[str, Any]]) -> None:
+def disambiguate_labels(topics_by_id: Dict[str, Dict[str, Any]]) -> None:
     """Appends the printed book page to any duplicate labels among citing topics."""
     counts = Counter(t["label"] for t in topics_by_id.values())
     for topic in topics_by_id.values():
         if counts[topic["label"]] > 1:
-            pdf_page = topic.get("page")
-            printed_page = (pdf_page - 1) if isinstance(pdf_page, int) and pdf_page > 1 else pdf_page
-            if printed_page is not None:
-                topic["label"] = f"{topic['label']} — ص {int_to_ar(int(printed_page))}"
+            page = topic.get("page")
+            if page is not None:
+                topic["label"] = f"{topic['label']} — ص {int_to_ar(int(page))}"
+
+    # If duplicates still remain on the same page, disambiguate with topic ID
+    counts2 = Counter(t["label"] for t in topics_by_id.values())
+    for topic in topics_by_id.values():
+        if counts2[topic["label"]] > 1:
+            topic["label"] = f"{topic['label']} ({topic['id']})"
 
 
-def generate_ayah_statistics(
+def generate_mujam_statistics(
     output_path: str = OUTPUT_JSON_PATH,
-    topics_path: str = TOPICS_JSON_PATH,
+    mujam_path: str = MUJAM_JSON_PATH,
     quran_text_path: str = QURAN_TEXT_PATH,
 ) -> Dict[str, Any]:
-    """Computes Ayah-level topic tags and statistics and writes compact JSON."""
-    with open(topics_path, "r", encoding="utf-8") as f:
-        topics_data = json.load(f)
+    """Computes standalone Book 2 Ayah-level topic tags and statistics JSON."""
+    with open(mujam_path, "r", encoding="utf-8") as f:
+        mujam_data = json.load(f)
 
     with open(quran_text_path, "r", encoding="utf-8") as f:
         quran_text: Dict[str, str] = json.load(f).get("ayahs", {})
 
-    raw_topics = topics_data.get("topics", [])
-    full_catalog = build_topic_catalog(raw_topics)
+    raw_topics = mujam_data.get("topics", [])
+    meta = mujam_data.get("metadata", {})
+    full_catalog = build_mujam_topic_catalog(raw_topics)
 
     # Deduplicated (topic_id, surah_number, ayah_number) -> is_range (False wins)
-    triple_is_range: Dict[Tuple[int, int, int], bool] = {}
+    triple_is_range: Dict[Tuple[str, int, int], bool] = {}
 
-    for tid, item in enumerate(raw_topics, 1):
-        for ref in item.get("references", []):
-            surah_number = int(ref.get("surah_number"))
-            max_ayahs = int(SURAHS.get(surah_number, {}).get("total_ayahs", 0))
-            for a_spec in ref.get("ayahs", []):
-                if isinstance(a_spec, list) and len(a_spec) == 2:
-                    from_a, to_a = int(a_spec[0]), int(a_spec[1])
-                    is_range = True
+    for item in raw_topics:
+        tid = str(item["id"])
+        for ref in item.get("refs", []):
+            surah_number = int(ref["surah_number"])
+            if surah_number not in SURAHS:
+                continue  # Skip non-existent Surah erratum (e.g. 119:3 on t0201)
+            max_ayahs = int(SURAHS[surah_number]["total_ayahs"])
+            from_a = int(ref["ayah_from"])
+            to_a = int(ref["ayah_to"])
+            is_range = to_a > from_a
+
+            for a_num in range(from_a, to_a + 1):
+                if a_num < 1 or a_num > max_ayahs:
+                    continue  # Skip confirmed printed-book OOB errata
+                key = f"{surah_number}:{a_num}"
+                if key not in quran_text:
+                    continue
+                triple = (tid, surah_number, a_num)
+                if triple in triple_is_range:
+                    triple_is_range[triple] = triple_is_range[triple] and is_range
                 else:
-                    from_a = to_a = int(a_spec)
-                    is_range = False
+                    triple_is_range[triple] = is_range
 
-                for a_num in range(from_a, to_a + 1):
-                    if max_ayahs > 0 and a_num > max_ayahs:
-                        continue  # Skip documented printed erratum (e.g. 77:78)
-                    key = f"{surah_number}:{a_num}"
-                    if key not in quran_text:
-                        continue
-                    triple = (tid, surah_number, a_num)
-                    if triple in triple_is_range:
-                        # Single citation wins over range citation
-                        triple_is_range[triple] = triple_is_range[triple] and is_range
-                    else:
-                        triple_is_range[triple] = is_range
-
-    # Group per Ayah and per citing topic
-    ayah_topic_pairs: Dict[Tuple[int, int], List[Tuple[int, bool]]] = {}
+    ayah_topic_pairs: Dict[Tuple[int, int], List[Tuple[str, bool]]] = {}
     citing_topic_ids = set()
 
     for (tid, surah_number, a_num), is_range in triple_is_range.items():
         citing_topic_ids.add(tid)
         ayah_topic_pairs.setdefault((surah_number, a_num), []).append((tid, is_range))
 
-    # Build citing topics dictionary and ensure unique labels
-    citing_topics: Dict[int, Dict[str, Any]] = {
-        tid: dict(full_catalog[tid]) for tid in sorted(citing_topic_ids)
+    # Preserve printed book order of topics
+    topic_order = {str(item["id"]): idx for idx, item in enumerate(raw_topics)}
+    citing_topics: Dict[str, Dict[str, Any]] = {
+        tid: dict(full_catalog[tid])
+        for tid in sorted(citing_topic_ids, key=lambda x: topic_order.get(x, 0))
     }
     disambiguate_labels(citing_topics)
 
-    # Build per-Ayah compact records in Mushaf order
     ayahs_map: Dict[str, Dict[str, Any]] = {}
     surah_accum: Dict[int, Dict[str, Any]] = {
         s_num: {
@@ -176,7 +170,7 @@ def generate_ayah_statistics(
 
     for (surah_number, a_num) in sorted(ayah_topic_pairs.keys()):
         pairs = ayah_topic_pairs[(surah_number, a_num)]
-        pairs.sort(key=lambda p: (citing_topics[p[0]]["page"] or 0, p[0]))
+        pairs.sort(key=lambda p: (citing_topics[p[0]]["page"] or 0, topic_order.get(p[0], 0)))
 
         t_ids = [p[0] for p in pairs]
         s_count = sum(1 for _, is_r in pairs if not is_r)
@@ -195,7 +189,6 @@ def generate_ayah_statistics(
         total_single_mappings += s_count
         total_range_mappings += r_count
 
-        # Update Surah accumulator
         sa = surah_accum[surah_number]
         sa["tagged_ayahs"] += 1
         sa["total_tags"] += len(t_ids)
@@ -205,7 +198,6 @@ def generate_ayah_statistics(
             sa["max_tags"] = len(t_ids)
             sa["top_ayah_key"] = key
 
-        # Update Major Topic accumulator
         for tid in t_ids:
             major = citing_topics[tid]["major"]
             if not major:
@@ -215,7 +207,6 @@ def generate_ayah_statistics(
             ma["ayahs"].add(key)
             ma["mappings"] += 1
 
-    # Build list of untagged Ayahs in Mushaf order (all canonical Ayahs with 0 tags)
     untagged_ayahs_list: List[str] = []
     for s_num in range(1, 115):
         s_total = int(SURAHS[s_num]["total_ayahs"])
@@ -235,7 +226,6 @@ def generate_ayah_statistics(
     median_raw = statistics.median(tag_counts_list) if tag_counts_list else 0
     median_tags: Any = int(median_raw) if float(median_raw).is_integer() else round(float(median_raw), 2)
 
-    # Continuous distribution 0..max_tags
     freq = Counter(tag_counts_list)
     freq[0] = untagged_ayahs
     distribution = [
@@ -247,7 +237,6 @@ def generate_ayah_statistics(
         for k in range(0, max_tags + 1)
     ]
 
-    # Rankings (store key + ranking fields; clients resolve details via ayahs[key])
     ayah_items = []
     for key, rec in ayahs_map.items():
         s_str, a_str = key.split(":")
@@ -275,7 +264,6 @@ def generate_ayah_statistics(
         for rank, item in enumerate(top_by_majors, 1)
     ]
 
-    # Surah stats (all 114 Surahs)
     surah_stats: List[Dict[str, Any]] = []
     for s_num in range(1, 115):
         s_total = int(SURAHS[s_num]["total_ayahs"])
@@ -293,7 +281,6 @@ def generate_ayah_statistics(
             "top_ayah_key": sa["top_ayah_key"],
         })
 
-    # Major topic stats
     major_topic_stats = sorted(
         [
             {
@@ -309,14 +296,20 @@ def generate_ayah_statistics(
 
     dataset: Dict[str, Any] = {
         "schema": "quranic-ayah-statistics-v1",
+        "book_id": "book_2",
         "riwayah": "hafs_an_asim",
         "metadata": {
-            "title": "إحصائيات ووسوم مواضيع الآيات القرآنية",
-            "title_en": "Quranic Ayah Topic Tags & Statistics",
-            "version": "2.0.0",
+            "title": "إحصائيات ووسوم آيات معجم مواضيع القرآن الكريم",
+            "title_en": "Lexicon of Quranic Topics (Book 2) — Ayah Topic Tags & Statistics",
+            "author": meta.get("author", "محمد فايز كامل"),
+            "supervisor": meta.get("supervisor", "الدكتور علي أبو الخير"),
+            "version": "1.0.0",
             "kufi_total_ayahs": total_ayahs,
             "total_surahs": 114,
-            "source": "فهرس مواضيع القرآن الكريم (Pages 2-49)",
+            "total_nodes": len(raw_topics),
+            "confirmed_printed_errata_topics": len(meta.get("confirmed_source_misprints", [])),
+            "extraction_fixes_applied": len(meta.get("extraction_fixes", [])),
+            "source": "معجم مواضيع القرآن الكريم (الصفحات ٣–٣٢)",
         },
         "summary": {
             "total_ayahs": total_ayahs,
@@ -338,7 +331,7 @@ def generate_ayah_statistics(
         "top_cross_major_ayahs": top_cross_major_ayahs,
         "surah_stats": surah_stats,
         "major_topic_stats": major_topic_stats,
-        "topics": {str(tid): citing_topics[tid] for tid in sorted(citing_topics.keys())},
+        "topics": citing_topics,
         "ayahs": ayahs_map,
         "untagged_ayahs": untagged_ayahs_list,
     }
@@ -350,13 +343,16 @@ def generate_ayah_statistics(
     file_size_kb = os.path.getsize(output_path) / 1024
     print(f"Generated {output_path} ({file_size_kb:.1f} KB):")
     print(f"  Tagged Ayahs: {tagged_ayahs} / {total_ayahs} ({dataset['summary']['coverage_pct']}%)")
+    print(f"  Untagged Ayahs: {untagged_ayahs}")
     print(f"  Total Tag Mappings: {total_tag_mappings} (single: {total_single_mappings}, range: {total_range_mappings})")
-    print(f"  Citing Topics: {len(citing_topics)}")
+    print(f"  Citing Topics: {len(citing_topics)} across {len(major_topic_stats)} Abwab")
     if top_ayahs:
-        print(f"  Top Ayah: {top_ayahs[0]['key']} ({top_ayahs[0]['tag_count']} tags, {top_ayahs[0]['major_topic_count']} major topics)")
+        print(f"  Top Ayah: {top_ayahs[0]['key']} ({top_ayahs[0]['tag_count']} tags, {top_ayahs[0]['major_topic_count']} Abwab)")
+    if top_cross_major_ayahs:
+        print(f"  Top Cross-Bab Ayah: {top_cross_major_ayahs[0]['key']} ({top_cross_major_ayahs[0]['major_topic_count']} Abwab, {top_cross_major_ayahs[0]['tag_count']} tags)")
 
     return dataset
 
 
 if __name__ == "__main__":
-    generate_ayah_statistics()
+    generate_mujam_statistics()

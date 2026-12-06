@@ -107,11 +107,11 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 both, 696 book_2, 43 
 ## Setup & Local Verification
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf
 
-# Rebuild multi-book SQLite DB + all statistics JSONs
-python build_db.py
+# Rebuild all generated datasets, HTML book pages, and SQLite DB (or verify with --check)
+PYTHONIOENCODING=utf-8 python scripts/rebuild_all.py --check
 
 # Serve locally
 python -m http.server 8000
@@ -121,6 +121,8 @@ python scripts/build_site.py
 pytest -q
 pre-commit run --all-files
 ```
+
+See the complete end-to-end extraction, curation, build, and publishing runbook in [`docs/PIPELINE.md`](docs/PIPELINE.md).
 
 ---
 

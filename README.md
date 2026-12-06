@@ -107,12 +107,12 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 ل
 ## التشغيل والتحقق محلياً
 
 ```bash
-# 1. تثبيت الاعتماديات وسحب ملفات LFS (مع استثناء المصحف الكامل 140MB اختيارياً)
-pip install -r requirements.txt
+# 1. تثبيت اعتماديات التطوير وسحب ملفات LFS (مع استثناء المصحف الكامل 140MB اختيارياً)
+pip install -r requirements-dev.txt
 git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf
 
-# 2. إعادة بناء قاعدة البيانات وجميع ملفات الإحصائيات
-python build_db.py
+# 2. إعادة بناء جميع الملفات المولّدة وقاعدة البيانات والتحقق من مطابقتها
+PYTHONIOENCODING=utf-8 python scripts/rebuild_all.py --check
 
 # 3. تشغيل خادم محلي لتصفح الموقع
 python -m http.server 8000
@@ -122,6 +122,8 @@ python scripts/build_site.py
 pytest -q
 pre-commit run --all-files
 ```
+
+راجع دليل البناء الكامل خطوة بخطوة في [`docs/PIPELINE.md`](docs/PIPELINE.md).
 
 ---
 

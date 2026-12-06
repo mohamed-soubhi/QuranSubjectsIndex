@@ -15,16 +15,22 @@ Includes:
 import json
 import os
 import sqlite3
+import sys
 from typing import Any, Dict, List, Tuple
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+for _p in (ROOT_DIR, SCRIPTS_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from src.arabic import normalize_arabic, rasm_uthmani_search_text
 from src.quran_metadata import SURAHS
 from export_topics_with_ayahs import generate_topics_with_ayahs
 from export_ayah_statistics import generate_ayah_statistics
-from mujam_mawadi_alquran.export_mujam_statistics import generate_mujam_statistics
+from export_mujam_statistics import generate_mujam_statistics
 from export_combined_statistics import generate_combined_statistics
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(ROOT_DIR, "data", "quran_topics.db")
 TOPICS_JSON = os.path.join(ROOT_DIR, "data", "quran_topics.json")
 MUJAM_JSON = os.path.join(ROOT_DIR, "data", "mujam_curated.json")

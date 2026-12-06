@@ -9,12 +9,14 @@ inputs instead) or the generator changed without regenerating the pages.
 import json
 import os
 import shutil
+import sys
 
 import pytest
 
-import export_book_data
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+import export_book_data  # noqa: E402
 INPUTS = [
     "claude-extraction/quran_index.json",
     "claude-extraction/quran_index.html",

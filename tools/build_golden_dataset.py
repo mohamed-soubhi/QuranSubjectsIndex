@@ -4,14 +4,21 @@ Converts the dataset to Marqoom Quranic data standards and verifies with pre-com
 """
 
 import json
+import os
+import sys
 from typing import Any, Dict, List
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from src.quran_metadata import TOTAL_SURAHS, TOTAL_AYAHS_HAFFS_KUFI
 from src.validator import TopicItem, TopicReference, validate_all_topics
 from src.formatter import save_outputs
 
 
 def build_golden():
-    with open("claude-extraction/quran_index.json", "r", encoding="utf-8") as f:
+    with open(os.path.join(ROOT_DIR, "claude-extraction", "quran_index.json"), "r", encoding="utf-8") as f:
         claude_data = json.load(f)
 
     golden_topics: List[TopicItem] = []
@@ -76,7 +83,11 @@ def build_golden():
                         golden_topics[-1].references.append(r)
 
     # Save outputs
-    save_outputs(golden_topics, "quran_topics_index.md", "data/quran_topics.json")
+    save_outputs(
+        golden_topics,
+        os.path.join(ROOT_DIR, "data", "quran_topics_index.md"),
+        os.path.join(ROOT_DIR, "data", "quran_topics.json"),
+    )
 
     # Add source notes and confirmed print errors to metadata
     with open("data/quran_topics.json", "r", encoding="utf-8") as f:

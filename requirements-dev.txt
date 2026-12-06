@@ -1,0 +1,5 @@
+# Development, CI testing, and Marqoom linting dependencies.
+-r requirements.txt
+pytest==9.1.1
+playwright==1.60.0
+pre-commit==4.7.0
