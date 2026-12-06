@@ -1,6 +1,6 @@
 # QuranSubjectsIndex (فهارس مواضيع القرآن الكريم)
 
-[![Release](https://img.shields.io/badge/Release-v3.1.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
+[![Release](https://img.shields.io/github/v/release/mohamed-soubhi/QuranSubjectsIndex?label=Release&color=1e40af)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest)
 [![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
 [![Combined Coverage](https://img.shields.io/badge/Combined_Coverage-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 [![Itqan Community](https://img.shields.io/badge/Itqan-Community_Page-0f5c4c.svg)](https://community.itqan.dev/d/1040)
@@ -15,7 +15,7 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 3. **🔗 Combined Coverage ([`combined_stats_en.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)):** **6,230 of 6,236 Ayahs covered (99.90%)** across **36,197 deduplicated topic–Ayah mappings** and **110 / 114 Surahs at 100% coverage** — leaving only **6 Ayahs** untagged in both books (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
 > 💬 **Project Discussion on Itqan Community:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
-> 📦 **Latest Release (`v3.1.0`):** [Direct Dataset & SQLite Downloads](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
+> 📦 **Latest Release:** [Direct Dataset & SQLite Downloads](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest)
 
 ### Live Portal Links (GitHub Pages)
 - **Unified Multi-Book Explorer:** [Arabic (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Arabic README (`README.md`)](README.md)
