@@ -89,6 +89,26 @@ def test_topic_ayahs_and_search():
     assert len(results) > 0, "Searching for 'الصلاة' in topic_ayahs must return matches."
 
 
+def test_topic_ayahs_stores_links_only_and_view_restores_full_rows():
+    """topic_ayahs keeps ids and range flags; the text, titles and names come from their own
+    tables through v_topic_ayahs. Repeating them on every row made the DB 20 MB larger."""
+    conn = get_connection()
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(topic_ayahs)")}
+        assert cols == {"id", "book_id", "topic_id", "source_topic_id", "reference_id",
+                        "surah_number", "ayah_number", "is_range", "range_start", "range_end"}
+        view_cols = [r[1] for r in conn.execute("PRAGMA table_info(v_topic_ayahs)")]
+        for col in ("text_rasmUthmani", "topic_title", "level", "page_number", "parent_major",
+                    "parent_section", "surah_name_ar", "surah_name_en", "topic_title_search"):
+            assert col in view_cols, col
+        # The view loses no rows: every link joins to its topic, Surah and Ayah.
+        assert conn.execute("SELECT COUNT(*) FROM v_topic_ayahs").fetchone()[0] == 36197
+        assert conn.execute("SELECT COUNT(*) FROM v_topic_ayahs WHERE text_rasmUthmani = ''").fetchone()[0] == 0
+    finally:
+        conn.close()
+    assert os.path.getsize(DEFAULT_DB_PATH) < 20 * 1024 * 1024, "the DB should stay well under 20 MB"
+
+
 @pytest.mark.parametrize("query", ["الجنة", "الصلاة", "الصَّلاة", "العالمين", "الرحمن", "آمنوا", "موسى"])
 def test_search_topic_ayahs_matches_rasmUthmani_text(query):
     """Standard spelling must match the RasmUthmani ayah text itself, not only topic titles."""

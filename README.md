@@ -1,6 +1,6 @@
 # قاعدة بيانات فهارس مواضيع القرآن الكريم
 
-[![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v3.1.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
+[![الإصدار](https://img.shields.io/github/v/release/mohamed-soubhi/QuranSubjectsIndex?label=%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&color=1e40af)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest)
 [![معايير مرقوم القياسية](https://img.shields.io/badge/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D9%85%D8%B1%D9%82%D9%88%D9%85-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
 [![تغطية مدمجة](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%AC%D8%A9-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html)
 [![مجتمع إتقان](https://img.shields.io/badge/%D9%85%D8%AC%D8%AA%D9%85%D8%B9_%D8%A5%D8%AA%D9%82%D8%A7%D9%86-%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B4-0f5c4c.svg)](https://community.itqan.dev/d/1040)
@@ -15,7 +15,7 @@
 3. **🔗 التغطية المدمجة للكتابين معاً (`combined_stats.html`):** **٦,٢٣٠ / ٦,٢٣٦ آية مغطاة (٩٩.٩٠٪)** عبر **٣٦,١٩٧ ارتباطاً موضوعياً** و**١١٠ / ١١٤ سورة بتغطية ١٠٠٪**، ولم يتبقَّ سوى **٦ آيات فقط** غير مفهرسة في كلا الكتابين (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
 > 💬 **صفحة المشروع والنقاش على مجتمع إتقان:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
-> 📦 **أحدث إصدار للتحميل المباشر (`v3.1.0`):** [صفحة الإصدار وملفات البيانات المرفقة](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
+> 📦 **أحدث إصدار للتحميل المباشر:** [صفحة الإصدار وملفات البيانات المرفقة](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest)
 
 ### روابط البوابة الحية
 - **البوابة والمستعرض الموحد للكتابين:** [العربية (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [الإنجليزية (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [دليل المشروع بالإنجليزية (`README_EN.md`)](README_EN.md)
@@ -67,7 +67,7 @@
 - **`books`**: سجل الكتب المفهرسة (`book_1`: `fahras_mawadi`، `book_2`: `mujam_mawadi`) مع بيانات المؤلفين والروابط وسياسة التحرير.
 - **`surahs`** (١١٤ سورة) و **`ayahs`** (٦,٢٣٦ آية بالرسم العثماني `text_rasmUthmani` + عمود البحث الموحّد `text_search`).
 - **`topics`** (٢,١٦٠ موضوعاً بعمود `book_id` و `source_topic_id`، مع الحفاظ على معرفات الكتاب الأول `1..1292` دون تغيير).
-- **`topic_references`** (١٣,٨٧٨) و **`reference_ayahs`** (٢٣,٢٨٠، مع وسم `is_erratum`) و **`topic_ayahs`** (٣٦,١٩٧ ارتباطاً بدون تكرار).
+- **`topic_references`** (١٣,٨٧٨) و **`reference_ayahs`** (٢٣,٢٨٠، مع وسم `is_erratum`) و **`topic_ayahs`** (٣٦,١٩٧ ارتباطاً بدون تكرار؛ يحفظ المعرّفات فقط، والعرض **`v_topic_ayahs`** يعيد كل صف كاملاً بنص الآية وعنوان الموضوع).
 - **`errata`** (٣١ استدراكاً مطبعياً موثّقاً) و **`extraction_fixes`** (١٢ تصحيحاً ضوئياً مراجَعاً بصرياً).
 - **فهارس FTS5:** `ayahs_fts` و `topics_fts` (ابحث بنص موحّد عبر `src.arabic.normalize_arabic`).
 - **العروض التحليلية:** `v_books_summary`, `v_topics_summary`, `v_topic_citations`, `v_topic_ayahs`, `v_ayah_topic_stats`, `v_ayah_topic_stats_by_book`, `v_ayah_topic_stats_combined`.
@@ -88,7 +88,7 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 ل
 
 | الملف | الوصف |
 | :--- | :--- |
-| [`data/quran_topics.db`](data/quran_topics.db) | قاعدة بيانات SQLite الموحدة للكتابين (٣٣.١٥ ميجابايت عبر Git LFS، ومتاحة أيضاً في [ملفات الإصدار v3.0.0](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)). |
+| [`data/quran_topics.db`](data/quran_topics.db) | قاعدة بيانات SQLite الموحدة للكتابين (١٣.٦٩ ميجابايت عبر Git LFS، ومتاحة أيضاً في [ملفات أحدث إصدار](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest)). |
 | [`data/quran_topics.json`](data/quran_topics.json) | بيانات الكتاب الأول (الفهرس) المعيارية وفق مرقوم. |
 | [`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json) | الكتاب الأول مدمجاً معه نصوص الآيات الكاملة بالرسم العثماني. |
 | [`data/quran_topics_book.json`](data/quran_topics_book.json) | الكتاب الأول مهيكلاً حسب الصفحات والأعمدة. |

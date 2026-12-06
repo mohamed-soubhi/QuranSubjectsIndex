@@ -11,6 +11,13 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
 
   <link rel="canonical" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="للمطورين والباحثين — البيانات المفتوحة وقاعدة SQLite وتقارير التدقيق | فهارس مواضيع القرآن الكريم">
+  <meta property="og:description" content="مركز المطورين والباحثين لمشروع فهارس مواضيع القرآن الكريم: تحميل قاعدة بيانات SQLite الموحدة وملفات JSON للكتابين، توثيق المخطط العلائقي، تقارير التدقيق والاستدراكات، وأوامر إعادة البناء والتحقق.">
+  <meta property="og:url" content="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html">
+  <meta property="og:image" content="https://mohamed-soubhi.github.io/QuranSubjectsIndex/favicon.svg">
+  <meta property="og:locale" content="ar_SA">
+  <meta name="twitter:card" content="summary">
   <link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html">
   <link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -167,7 +174,7 @@
         كل ما تحتاجه للبناء فوق بيانات الكتابين الموحدين: قاعدة بيانات <strong>SQLite</strong> متعددة الكتب بفهارس بحث <code>FTS5</code>، ملفات <strong>JSON</strong> و<strong>Markdown</strong> المعيارية، تقارير التدقيق والاستدراكات للكتابين، وخطوات إعادة البناء والتحقق محلياً.
       </p>
       <div class="hero-quick-links">
-        <a href="data/quran_topics.db" download class="hero-pill-btn primary">🗄️ تحميل قاعدة SQLite الموحدة (33.15 ميجابايت)</a>
+        <a href="data/quran_topics.db" download class="hero-pill-btn primary">🗄️ تحميل قاعدة SQLite الموحدة (13.69 ميجابايت)</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest" target="_blank" rel="noopener" class="hero-pill-btn outline">📦 أحدث إصدار على GitHub</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener" class="hero-pill-btn outline">💻 المستودع البرمجي</a>
       </div>
@@ -193,7 +200,7 @@
             <tr>
               <td><code>data/quran_topics.db</code></td>
               <td><span class="badge-both">الكتابان معاً</span></td>
-              <td>قاعدة بيانات SQLite الموحدة (٣٣.١٥ ميجابايت): <strong>٢,١٦٠</strong> موضوعاً، <strong>٣٦,١٩٧</strong> ارتباطاً، <strong>٣١</strong> استدراكاً، <strong>١٢</strong> تصحيحاً، وفهارس <code>FTS5 (trigram)</code>.</td>
+              <td>قاعدة بيانات SQLite الموحدة (١٣.٦٩ ميجابايت): <strong>٢,١٦٠</strong> موضوعاً، <strong>٣٦,١٩٧</strong> ارتباطاً، <strong>٣١</strong> استدراكاً، <strong>١٢</strong> تصحيحاً، وفهارس <code>FTS5 (trigram)</code>.</td>
               <td><a href="data/quran_topics.db" download class="dl-btn">⬇ SQLite</a></td>
             </tr>
             <tr>
@@ -328,7 +335,7 @@
             <li><code>books</code>: سجل الكتب (<code>book_1</code> = الفهرس، <code>book_2</code> = المعجم) مع المؤلفين وعدد الصفحات والروابط.</li>
             <li><code>surahs</code> (114) و<code>ayahs</code> (6,236): النص العثماني <code>text_rasmUthmani</code> + <code>text_search</code> الموحّد.</li>
             <li><code>topics</code> (2,160): يتضمن <code>book_id</code> و<code>source_topic_id</code> و<code>level</code> و<code>page_number</code> و<code>column</code>.</li>
-            <li><code>topic_references</code> (13,878)، <code>reference_ayahs</code> (23,280 مع <code>is_erratum</code>)، و<code>topic_ayahs</code> (36,197 بدون تكرار).</li>
+            <li><code>topic_references</code> (13,878)، <code>reference_ayahs</code> (23,280 مع <code>is_erratum</code>)، و<code>topic_ayahs</code> (36,197 بدون تكرار؛ معرّفات فقط، ويعيد العرض <code>v_topic_ayahs</code> الصف كاملاً بنص الآية وعنوان الموضوع).</li>
             <li><code>errata</code> (31 استدراكاً مطبعياً) و<code>extraction_fixes</code> (12 تصحيح قراءة آلية).</li>
           </ul>
         </div>

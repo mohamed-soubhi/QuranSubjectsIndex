@@ -428,3 +428,23 @@ def test_dark_mode_follows_prefers_color_scheme(browser, base_url):
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(11, 18, 32)"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     ctx.close()
+
+
+@pytest.mark.parametrize("path", ["reports/mujam_errata.html", "reports/mujam_audit.html"])
+def test_book2_reports_follow_site_theme_and_fit_phones(browser, base_url, path):
+    """Review 2 (R3): the Book 2 reports use the shared theme and do not pin a tall header on phones."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="dark")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base_url + path, wait_until="load")
+    assert errors == []
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+    assert page.evaluate("getComputedStyle(document.querySelector('.topbar')).position") == "static"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # The page's own toggle switches the shared theme and saves it under the site's key
+    page.click("#themeToggle")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
+    assert page.evaluate("localStorage.getItem('qsi_theme')") == "light"
+    assert page.evaluate("[...document.images].every(i => i.loading === 'lazy' || i.src.startsWith('data:'))")
+    ctx.close()

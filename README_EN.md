@@ -1,6 +1,6 @@
 # QuranSubjectsIndex (فهارس مواضيع القرآن الكريم)
 
-[![Release](https://img.shields.io/badge/Release-v3.1.0-1e40af.svg)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
+[![Release](https://img.shields.io/github/v/release/mohamed-soubhi/QuranSubjectsIndex?label=Release&color=1e40af)](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest)
 [![Marqoom Standards Compliant](https://img.shields.io/badge/Marqoom-Compliant-0d9488.svg)](https://github.com/marqoom-specs/quranic-terminology-lint)
 [![Combined Coverage](https://img.shields.io/badge/Combined_Coverage-6230%2F6236%20(99.90%25)-16a34a.svg)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 [![Itqan Community](https://img.shields.io/badge/Itqan-Community_Page-0f5c4c.svg)](https://community.itqan.dev/d/1040)
@@ -15,7 +15,7 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 3. **🔗 Combined Coverage ([`combined_stats_en.html`](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)):** **6,230 of 6,236 Ayahs covered (99.90%)** across **36,197 deduplicated topic–Ayah mappings** and **110 / 114 Surahs at 100% coverage** — leaving only **6 Ayahs** untagged in both books (`4:67`, `5:113`, `34:20`, `38:46`, `38:47`, `38:48`).
 
 > 💬 **Project Discussion on Itqan Community:** [https://community.itqan.dev/d/1040](https://community.itqan.dev/d/1040)
-> 📦 **Latest Release (`v3.1.0`):** [Direct Dataset & SQLite Downloads](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.1.0)
+> 📦 **Latest Release:** [Direct Dataset & SQLite Downloads](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest)
 
 ### Live Portal Links (GitHub Pages)
 - **Unified Multi-Book Explorer:** [Arabic (`index.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/) • [English (`index_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/index_en.html) • [Arabic README (`README.md`)](README.md)
@@ -67,7 +67,7 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 - **`books`**: catalog table (`book_1`: `fahras_mawadi`, `book_2`: `mujam_mawadi`) with authors, page counts, and file paths.
 - **`surahs`** (114) & **`ayahs`** (6,236 canonical `text_rasmUthmani` + normalized `text_search`).
 - **`topics`** (2,160 rows with `book_id` & `source_topic_id`; Book 1 preserves IDs `1..1292`).
-- **`topic_references`** (13,878), **`reference_ayahs`** (23,280 with `is_erratum`), **`topic_ayahs`** (36,197 deduplicated links).
+- **`topic_references`** (13,878), **`reference_ayahs`** (23,280 with `is_erratum`), **`topic_ayahs`** (36,197 deduplicated links; ids only, and the **`v_topic_ayahs`** view returns each full row with the Ayah text and topic title).
 - **`errata`** (31 confirmed printed-book misprints/duplicates) & **`extraction_fixes`** (12 audited OCR/parser fixes).
 - **FTS5 virtual tables:** `ayahs_fts` and `topics_fts` (normalize queries via `src.arabic.normalize_arabic`).
 - **Analytical views:** `v_books_summary`, `v_topics_summary`, `v_topic_citations`, `v_topic_ayahs`, `v_ayah_topic_stats`, `v_ayah_topic_stats_by_book`, `v_ayah_topic_stats_combined`.
@@ -88,7 +88,7 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 both, 696 book_2, 43 
 
 | File | Description |
 | :--- | :--- |
-| [`data/quran_topics.db`](data/quran_topics.db) | Unified multi-book SQLite database (Git LFS). |
+| [`data/quran_topics.db`](data/quran_topics.db) | Unified multi-book SQLite database (13.69 MB, Git LFS). |
 | [`data/quran_topics.json`](data/quran_topics.json) | Book 1 (*Fahras*) Marqoom-compliant JSON dataset. |
 | [`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json) | Book 1 JSON with full canonical RasmUthmani Ayah texts embedded. |
 | [`data/quran_topics_book.json`](data/quran_topics_book.json) | Book 1 page-by-page, column-by-column layout JSON. |

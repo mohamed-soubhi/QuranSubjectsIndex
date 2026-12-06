@@ -627,6 +627,13 @@ def build_html(doc: Dict[str, Any], lang: str = "ar") -> str:
   <title>{page_title}</title>
   <meta name="description" content="{meta_desc}" />
   <link rel="canonical" href="{canonical_url}" />
+  <meta property="og:type" content="book" />
+  <meta property="og:title" content="{page_title}" />
+  <meta property="og:description" content="{meta_desc}" />
+  <meta property="og:url" content="{canonical_url}" />
+  <meta property="og:image" content="https://mohamed-soubhi.github.io/QuranSubjectsIndex/favicon.svg" />
+  <meta property="og:locale" content="{'ar_SA' if html_lang == 'ar' else 'en_US'}" />
+  <meta name="twitter:card" content="summary" />
   <link rel="alternate" hreflang="ar" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book.html" />
   <link rel="alternate" hreflang="en" href="https://mohamed-soubhi.github.io/QuranSubjectsIndex/mujam_book_en.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
