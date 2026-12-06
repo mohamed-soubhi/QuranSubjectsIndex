@@ -624,6 +624,29 @@
       </div>
     </section>
 
+    <!-- Scholarly Quality & Cross-Book Agreement Indicators -->
+    <section class="section-card" id="quality-indicators-section" aria-label="مؤشرات الجودة البحثية والتوافق بين الكتابين">
+      <div class="section-head">
+        <h2>🔬 مؤشرات الجودة البحثية والتوافق بين الكتابين</h2>
+        <span class="section-subtitle">عدد الارتباطات مقياس للكمّ والتفريع، أما الموثوقية فتُقاس بالتوافق المستقل ودقة الإحالة وشفافية التدقيق</span>
+      </div>
+
+      <div class="quality-note-banner">
+        <strong>ملاحظة منهجية للباحثين:</strong>
+        إجمالي الارتباطات (<code>٣٦,١٩٧</code>) ليس مقياسَ جودةٍ بذاته؛ فقد ترتفع الأرقام بسبب تداخل الأبواب أو النطاقات الواسعة.
+        لذلك تُقاس القوة العلمية للبيانات عبر أربعة مؤشرات مستقلة: <strong>التوافق الموضوعي بين كتابين مستقلين</strong>،
+        و<strong>توثيق الآيات من مصدرين</strong>، و<strong>دقة الإحالات المفردة مقابل النطاقات</strong>،
+        و<strong>الشفافية الكاملة في حصر التعارضات والاستدراكات المطبعية</strong>.
+      </div>
+
+      <div class="quality-grid" id="qualityIndicatorsGrid"></div>
+
+      <div class="quality-footer-bar">
+        <span>جميع أزواج التوافق والتعارض محسوبة آلياً وحتمياً ضمن المرحلة 7a من مشروع «الفهرس المجمع» دون تعديل أي كتاب.</span>
+        <a class="quality-report-link" href="reports/combined_index_candidates.html">📑 استعراض تقرير التوافق والتعارضات الكامل ←</a>
+      </div>
+    </section>
+
     <!-- Distribution & All 29 Major Chapters -->
     <div class="analytics-grid">
       <section class="section-card" aria-label="توزيع عدد الوسوم المدمجة لكل آية">
@@ -835,7 +858,8 @@
         set('kpiTaggedVal', fmt(s.tagged_ayahs));
         set('kpiTaggedSub', `من أصل ${fmt(s.total_ayahs)} آية (${s.coverage_pct}%)`);
         set('kpiMappingsVal', fmt(s.total_tag_mappings));
-        set('kpiMappingsSub', `${fmt(s.single_citation_mappings)} مفردة • ${fmt(s.range_citation_mappings)} ضمن نطاق`);
+        const singlePct = s.total_tag_mappings ? ((100 * s.single_citation_mappings) / s.total_tag_mappings).toFixed(1) : '0';
+        set('kpiMappingsSub', `${fmt(s.single_citation_mappings)} مفردة (${singlePct}%) • <a class="kpi-quality-link" href="#quality-indicators-section">مؤشرات الجودة ↓</a>`);
         set('kpiAvgVal', String(s.avg_tags_per_tagged_ayah));
         set('kpiAvgSub', `الوسيط: ${s.median_tags_per_tagged_ayah} • المتوسط العام: ${s.avg_tags_per_all_ayahs}`);
 
@@ -879,6 +903,48 @@
         // Overlap visual bar & clickable tiles
         const ov = data.overlap;
         const tot = s.total_ayahs || 6236;
+
+        // Scholarly quality indicators grid
+        const qGrid = document.getElementById('qualityIndicatorsGrid');
+        if (qGrid && data.quality_indicators) {
+          const qi = data.quality_indicators;
+          const ta = qi.cross_book_topic_agreement || {};
+          const sp = qi.single_citation_precision || {};
+          const dc = qi.dual_book_ayah_corroboration || {};
+          const et = qi.editorial_transparency || {};
+          qGrid.innerHTML = `
+            <div class="quality-tile">
+              <div class="quality-tile-val">${ta.book_2_topics_3plus_gte50_pct || 0}%</div>
+              <div class="quality-tile-lbl">التوافق الموضوعي المستقل</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(ta.book_2_topics_3plus_gte50)}</strong> من أصل ${fmt(ta.book_2_topics_3plus_total)} موضوعاً في المعجم (≥٣ آيات) يتطابق ≥٥٠٪ مع موضوع مقابل في الفهرس؛
+                بإجمالي <strong>${fmt(ta.strong_corroborated_pairs)}</strong> زوجاً مؤيداً (${fmt(ta.exact_title_high_agreement)} تطابق تام ≥٨٠٪ + ${fmt(ta.diff_title_high_overlap)} بصياغة مختلفة ≥٥٠٪).
+              </div>
+            </div>
+            <div class="quality-tile">
+              <div class="quality-tile-val">${dc.pct || 0}%</div>
+              <div class="quality-tile-lbl">توثيق الآيات من مصدرين</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(dc.ayahs)}</strong> من أصل ${fmt(dc.total_ayahs)} آية قرآنية فُهرست بشكل مستقل في كلا الكتابين المطبوعين، مما يعزز التثبت العابر للمصادر.
+              </div>
+            </div>
+            <div class="quality-tile">
+              <div class="quality-tile-val">${sp.combined_pct || 0}%</div>
+              <div class="quality-tile-lbl">دقة الإحالة المفردة مقابل النطاقات</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(sp.combined_single)}</strong> إحالة لآية مفردة مباشرة مقابل ${fmt(sp.combined_range)} ضمن نطاق متتابع
+                (الفهرس: ${sp.book_1_pct}% • المعجم: ${sp.book_2_pct}%).
+              </div>
+            </div>
+            <div class="quality-tile warn">
+              <div class="quality-tile-val">${fmt(ta.same_title_conflicts)} / ${fmt(et.documented_errata)}</div>
+              <div class="quality-tile-lbl">شفافية التعارضات والاستدراكات</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(ta.same_title_conflicts)}</strong> حالة تعارض عنوان (تداخل &lt;٣٠٪) مرصودة للمراجعة، مع <strong>${fmt(et.documented_errata)}</strong> استدراكاً مطبعياً و<strong>${fmt(et.audited_ocr_fixes)}</strong> تصحيح قراءة موثّقاً.
+              </div>
+            </div>
+          `;
+        }
         const bar = document.getElementById('overlapBar');
         if (bar) {
           bar.innerHTML = `

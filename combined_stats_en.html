@@ -634,6 +634,29 @@
       </div>
     </section>
 
+    <!-- Scholarly Quality & Cross-Book Agreement Indicators -->
+    <section class="section-card" id="quality-indicators-section" aria-label="Scholarly quality and cross-book agreement indicators">
+      <div class="section-head">
+        <h2>🔬 Scholarly Quality &amp; Cross-Book Agreement Indicators</h2>
+        <span class="section-subtitle">Raw mapping count measures granularity, not quality — reliability is measured by independent convergence, precision, and audit transparency</span>
+      </div>
+
+      <div class="quality-note-banner">
+        <strong>Methodological Note for Researchers:</strong>
+        Total mapping volume (<code>36,197</code>) is not a quality metric by itself — counts can grow from overlapping sub-headings or broad Ayah ranges.
+        Instead, scholarly reliability is evaluated here through four independent indicators: <strong>cross-book topic agreement</strong>,
+        <strong>dual-source Ayah corroboration</strong>, <strong>single-Ayah citation precision vs. ranges</strong>,
+        and <strong>transparent conflict &amp; errata auditing</strong>.
+      </div>
+
+      <div class="quality-grid" id="qualityIndicatorsGrid"></div>
+
+      <div class="quality-footer-bar">
+        <span>All agreement and conflict pairs are deterministically computed in Phase 7a of the Combined Index pipeline without modifying either source book.</span>
+        <a class="quality-report-link" href="reports/combined_index_candidates.html">📑 Open Full Agreement &amp; Conflicts Report →</a>
+      </div>
+    </section>
+
     <!-- Distribution & All 29 Major Chapters -->
     <div class="analytics-grid">
       <section class="section-card" aria-label="Combined tag count distribution per Ayah">
@@ -847,7 +870,8 @@
         set('kpiTaggedVal', fmt(s.tagged_ayahs));
         set('kpiTaggedSub', `of ${fmt(s.total_ayahs)} Ayahs (${s.coverage_pct}%)`);
         set('kpiMappingsVal', fmt(s.total_tag_mappings));
-        set('kpiMappingsSub', `${fmt(s.single_citation_mappings)} single • ${fmt(s.range_citation_mappings)} in range`);
+        const singlePct = s.total_tag_mappings ? ((100 * s.single_citation_mappings) / s.total_tag_mappings).toFixed(1) : '0';
+        set('kpiMappingsSub', `${fmt(s.single_citation_mappings)} single (${singlePct}%) • <a class="kpi-quality-link" href="#quality-indicators-section">Quality indicators ↓</a>`);
         set('kpiAvgVal', String(s.avg_tags_per_tagged_ayah));
         set('kpiAvgSub', `Median: ${s.median_tags_per_tagged_ayah} • All-Quran avg: ${s.avg_tags_per_all_ayahs}`);
 
@@ -897,6 +921,48 @@
         // Overlap bar & tiles
         const ov = data.overlap;
         const tot = s.total_ayahs || 6236;
+
+        // Scholarly quality indicators grid
+        const qGrid = document.getElementById('qualityIndicatorsGrid');
+        if (qGrid && data.quality_indicators) {
+          const qi = data.quality_indicators;
+          const ta = qi.cross_book_topic_agreement || {};
+          const sp = qi.single_citation_precision || {};
+          const dc = qi.dual_book_ayah_corroboration || {};
+          const et = qi.editorial_transparency || {};
+          qGrid.innerHTML = `
+            <div class="quality-tile">
+              <div class="quality-tile-val">${ta.book_2_topics_3plus_gte50_pct || 0}%</div>
+              <div class="quality-tile-lbl">Independent Topic Convergence</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(ta.book_2_topics_3plus_gte50)}</strong> of ${fmt(ta.book_2_topics_3plus_total)} Book 2 topics (≥3 Ayahs) share ≥50% of their Ayahs with a Book 1 topic;
+                <strong>${fmt(ta.strong_corroborated_pairs)}</strong> strongly corroborated pairs (${fmt(ta.exact_title_high_agreement)} exact-title ≥80% + ${fmt(ta.diff_title_high_overlap)} alias ≥50%).
+              </div>
+            </div>
+            <div class="quality-tile">
+              <div class="quality-tile-val">${dc.pct || 0}%</div>
+              <div class="quality-tile-lbl">Dual-Source Ayah Corroboration</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(dc.ayahs)}</strong> of ${fmt(dc.total_ayahs)} Quranic Ayahs are independently indexed by both printed books, reinforcing cross-source reliability.
+              </div>
+            </div>
+            <div class="quality-tile">
+              <div class="quality-tile-val">${sp.combined_pct || 0}%</div>
+              <div class="quality-tile-lbl">Single-Ayah Precision vs. Ranges</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(sp.combined_single)}</strong> direct single-Ayah citations vs. ${fmt(sp.combined_range)} range-expanded links
+                (Book 1: ${sp.book_1_pct}% • Book 2: ${sp.book_2_pct}%).
+              </div>
+            </div>
+            <div class="quality-tile warn">
+              <div class="quality-tile-val">${fmt(ta.same_title_conflicts)} / ${fmt(et.documented_errata)}</div>
+              <div class="quality-tile-lbl">Audited Conflicts &amp; Errata</div>
+              <div class="quality-tile-desc">
+                <strong>${fmt(ta.same_title_conflicts)}</strong> same-title conflict pairs (&lt;30% overlap) flagged for manual review, alongside <strong>${fmt(et.documented_errata)}</strong> printed errata and <strong>${fmt(et.audited_ocr_fixes)}</strong> verified OCR fixes.
+              </div>
+            </div>
+          `;
+        }
         const bar = document.getElementById('overlapBar');
         if (bar) {
           bar.innerHTML = `

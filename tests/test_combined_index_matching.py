@@ -69,3 +69,14 @@ def test_committed_candidates_html_exists_and_uses_shared_theme():
     assert "../assets/theme.js" in html
     assert "<h1>" in html
     assert "data-case='same_title_conflict'" in html
+
+
+def test_combined_stats_json_includes_quality_indicators():
+    stats = json.loads((ROOT / "data" / "combined_ayah_statistics.json").read_text(encoding="utf-8"))
+    qi = stats.get("quality_indicators")
+    assert isinstance(qi, dict), "combined_ayah_statistics.json must include quality_indicators"
+    assert qi["dual_book_ayah_corroboration"]["ayahs"] == 5491
+    assert qi["single_citation_precision"]["combined_single"] == 21224
+    assert qi["cross_book_topic_agreement"]["book_2_topics_3plus_gte50"] >= 300
+    assert qi["cross_book_topic_agreement"]["same_title_conflicts"] >= 70
+    assert qi["editorial_transparency"]["documented_errata"] == 31

@@ -1930,6 +1930,138 @@ html[data-theme="dark"] .site-footer {
   border-top: 1px solid var(--border);
 }
 
+/* Scholarly Quality & Cross-Book Agreement Panel (combined_stats*.html) */
+.quality-note-banner {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-inline-start: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #0f172a;
+}
+
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+@media (max-width: 960px) {
+  .quality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .quality-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quality-tile {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.quality-tile-val {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--primary-dark);
+  line-height: 1.15;
+}
+
+.quality-tile.warn .quality-tile-val {
+  color: var(--accent);
+}
+
+.quality-tile-lbl {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.quality-tile-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.quality-footer-bar {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.quality-report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.quality-report-link:hover {
+  background: var(--primary-dark);
+}
+
+.kpi-quality-link {
+  color: var(--primary-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kpi-quality-link:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="dark"] .quality-note-banner {
+  background: var(--b1-bg);
+  border-color: var(--b1-border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .quality-tile {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .quality-tile-val {
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .quality-tile.warn .quality-tile-val {
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .quality-report-link {
+  background: #0f5c4c;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .quality-report-link:hover {
+  background: #0f766e;
+}
+
 @media print {
   html[data-theme="dark"] {
     color-scheme: light;
