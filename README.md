@@ -24,6 +24,11 @@
 - **التحليل المدمج:** [لوحة الإحصائيات المدمجة (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html) • [النسخة الإنجليزية (`combined_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 - **للمطورين والباحثين:** [البيانات المفتوحة وقاعدة SQLite وتقارير التدقيق (`developers.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html) • [النسخة الإنجليزية (`developers_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html)
 
+### أبرز مزايا المنصة (`v3.5.0`)
+- **تجربة جوّال متكاملة:** لوحة سفلية تفاعلية لنصوص الآيات والوسوم مع دعم السحب للإغلاق، وقارئان بعمود واحد على الهواتف بشريط علوي مضغوط (`54–64px`) وشريط اختصارات سفلي، وأشرطة إحصائية أفقية.
+- **خطوط محلية بالكامل ووضع داكن:** استضافة ذاتية لخطوط **Amiri** و**Cairo** و**Inter** بصيغة `woff2` دون أي طلبات خارجية، مع وضع داكن فوري يحافظ على ورقة الكتاب المطبوعة بدرجة الكريمية الدافئة المريحة للعين.
+- **قاعدة بيانات مدمجة وسريعة (`13.69 MB`) وبناء قابل لإعادة الإنتاج:** جدول `topic_ayahs` خفيف للروابط مع عرض `v_topic_ayahs` وفهارس FTS5، وفحص مطابقة تلقائي عبر `scripts/rebuild_all.py --check` مع **221 اختباراً آلياً** ومدققات **مرقوم** في CI.
+
 ---
 
 ## مقارنة الكتابين والتغطية المدمجة
@@ -95,7 +100,9 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 ل
 | [`data/quran_ayah_statistics.json`](data/quran_ayah_statistics.json) | إحصائيات ووسوم آيات الكتاب الأول المستقلة. |
 | [`data/mujam_curated.json`](data/mujam_curated.json) | بيانات الكتاب الثاني (المعجم) المدقّقة مع الاستدراكات والتصحيحات. |
 | [`data/mujam_ayah_statistics.json`](data/mujam_ayah_statistics.json) | إحصائيات ووسوم آيات الكتاب الثاني المستقلة. |
+| [`data/quran_topics_index.md`](data/quran_topics_index.md) | النسخة النصية الكاملة (Markdown) للكتاب الأول (الفهرس). |
 | [`data/mujam_curated.md`](data/mujam_curated.md) | نسخة نصية منظمة (Markdown) كاملة ومدقّقة للكتاب الثاني. |
+| [`reports/COMPARISON_REPORT.md`](reports/COMPARISON_REPORT.md) | تقرير المقارنة الثلاثية بين نماذج الاستخراج للكتاب الأول. |
 | [`data/combined_ayah_statistics.json`](data/combined_ayah_statistics.json) | بيانات الإحصائيات المدمجة وتقاطع التغطية بين الكتابين. |
 | [`data/quran_text_hafs.json`](data/quran_text_hafs.json) | النص القرآني الكامل برواية حفص عن عاصم (٦,٢٣٦ آية). |
 | [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | النسخة المصوّرة للكتاب الأول (١٥ ميجابايت). |
@@ -123,7 +130,7 @@ pytest -q
 pre-commit run --all-files
 ```
 
-راجع دليل البناء الكامل خطوة بخطوة في [`docs/PIPELINE.md`](docs/PIPELINE.md).
+راجع دليل البناء الكامل خطوة بخطوة في [`docs/PIPELINE.md`](docs/PIPELINE.md)، ومهارة إضافة كتاب ثالث في [`.claude/skills/add-index-book/SKILL.md`](.claude/skills/add-index-book/SKILL.md) (سكربتات البناء في `scripts/`، وأدوات استخراج الكتاب الأول في `tools/`).
 
 ---
 

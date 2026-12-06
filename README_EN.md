@@ -24,6 +24,11 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 - **Combined Analytics:** [Combined Statistics AR (`combined_stats.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats.html) • [Combined Statistics EN (`combined_stats_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/combined_stats_en.html)
 - **Developers & Open Data Hub:** [Arabic (`developers.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers.html) • [English (`developers_en.html`)](https://mohamed-soubhi.github.io/QuranSubjectsIndex/developers_en.html)
 
+### Key Highlights (`v3.5.0`)
+- **Mobile-First Experience:** Swipe-dismissible bottom-sheet Ayah popover, single-column phone book readers with compact `54–64px` pinned top chrome and fixed bottom shortcuts, horizontal mobile stats bars, and collapsible filter drawers.
+- **Self-Hosted Fonts & Dark Mode:** 100% self-hosted `woff2` subsets (**Amiri**, **Cairo**, **Inter**) with zero external requests, plus zero-FOUC dark mode that preserves recognisable warm antique cream book pages on a dark reading desk.
+- **Slim Multi-Book DB (`13.69 MB`) & Reproducible CI:** Normalized link-only `topic_ayahs` table with `v_topic_ayahs` join view and FTS5 search, clean `scripts/` & `tools/` layout, `scripts/rebuild_all.py --check` drift verification, and **221** automated pytest/Playwright + Marqoom CI checks.
+
 ---
 
 ## Book Comparison & Combined Coverage
@@ -95,7 +100,9 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 both, 696 book_2, 43 
 | [`data/quran_ayah_statistics.json`](data/quran_ayah_statistics.json) | Standalone Book 1 Ayah-level topic statistics JSON. |
 | [`data/mujam_curated.json`](data/mujam_curated.json) | Curated Book 2 (*Mujam*) JSON with errata and extraction fixes. |
 | [`data/mujam_ayah_statistics.json`](data/mujam_ayah_statistics.json) | Standalone Book 2 Ayah-level topic statistics JSON. |
-| [`data/mujam_curated.md`](data/mujam_curated.md) | Complete curated Markdown edition of Book 2. |
+| [`data/quran_topics_index.md`](data/quran_topics_index.md) | Complete curated Markdown edition of Book 1 (*Fahras*). |
+| [`data/mujam_curated.md`](data/mujam_curated.md) | Complete curated Markdown edition of Book 2 (*Mujam*). |
+| [`reports/COMPARISON_REPORT.md`](reports/COMPARISON_REPORT.md) | Book 1 three-model extraction comparison report (Markdown). |
 | [`data/combined_ayah_statistics.json`](data/combined_ayah_statistics.json) | Combined Book 1 + Book 2 statistics & overlap JSON. |
 | [`data/quran_text_hafs.json`](data/quran_text_hafs.json) | Canonical Hafs 'an 'Asim Quranic text (6,236 Ayahs). |
 | [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | Book 1 original scanned PDF (15 MB). |
@@ -122,7 +129,7 @@ pytest -q
 pre-commit run --all-files
 ```
 
-See the complete end-to-end extraction, curation, build, and publishing runbook in [`docs/PIPELINE.md`](docs/PIPELINE.md).
+See the complete end-to-end extraction, curation, build, and publishing runbook in [`docs/PIPELINE.md`](docs/PIPELINE.md), and the Book 3+ onboarding skill in [`.claude/skills/add-index-book/SKILL.md`](.claude/skills/add-index-book/SKILL.md) (build scripts in `scripts/`, Book 1 extraction tools in `tools/`).
 
 ---
 
