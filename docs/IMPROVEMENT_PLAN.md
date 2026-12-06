@@ -3,7 +3,7 @@
 > **Project:** QuranSubjectsIndex (`فهرس مواضيع القرآن الكريم` + `معجم مواضيع القرآن الكريم`)
 > **Baseline:** `main` at `e4ea634` (4 Dec 2026): Book 1 site v2.0, Book 2 pages, multi-book SQLite, combined statistics
 > **Inputs:** the project review (20 findings + 4 phone mockups) and the owner's comments on each point
-> **Status:** Approved 4 Dec 2026. Phases 0 and 1 are done (PR #1). Current state and next steps: [`HANDOFF.md`](HANDOFF.md).
+> **Status:** Approved 4 Dec 2026. Phases 0–5 are done and live (v3.4.0, 5 Dec 2026). Phase 6 is waiting for the owner's approval of the clean-up list. **Review 2** (§8) adds fixes, and Phase 7 (the Combined Index) is planned. Current state: [`HANDOFF.md`](HANDOFF.md).
 
 ---
 
@@ -195,3 +195,66 @@ A new index built from both books: topics found in both are merged, conflicts ar
 - `pre-commit run --all-files` (Marqoom `quranic-data` and `quranic-terminology`, `check-inline-js`)
 - Phone-size check of every changed page at 390 × 844: no horizontal scroll, no console errors, popover on screen
 - Data counts unchanged unless the phase is meant to change them: Book 1 18,521 links, Book 2 17,676, combined 6,230 Ayahs
+
+---
+
+## 8. Review 2 — after Phases 0–5 (6 Dec 2026)
+
+**Baseline:** `main` at `33710db` (v3.4.0, live). The plan's Phases 0–5 are merged and released. Phase 6 is waiting for the owner's approval of the clean-up inventory.
+
+**How it was checked:**
+- Full test suite: **218 passed**. `pre-commit run --all-files`: all three hooks pass.
+- `scripts/build_site.py`: **65 files, 95.3 MB**.
+- Data counts against the DB: Book 1 **18,521** links, Book 2 **17,676**, combined **6,230 / 6,236** Ayahs, all unchanged.
+- The live site was opened in Playwright: 20 pages from the sitemap plus the redirect stubs, at 390 × 844 (light and dark) and at 1280 × 800.
+- The last 6 runs on `main` and the generator code were read.
+
+### 8.1 What is good now
+- **The live site is clean:** no console errors, no failed requests and no horizontal scrolling on any page, in either theme or at either size. Every page has exactly one `h1`.
+- **Phones meet the Phase 4 target:**
+  - the pinned top bar is 54–64 px on every main page (the target was ≤ 110 px);
+  - the book readers have a 57–59 px bottom bar;
+  - no text is under 12 px and no tap target is under 24 px on the reader and statistics pages.
+- **Light pages:** 0.4–0.85 MB transferred per page on phones, with DOMContentLoaded at 0.4–1.1 s.
+- **Fast CI:** the test job takes about 2 minutes and the deploy about 30 seconds. The data counts held through five phases of changes.
+- **Credits and contact notes,** `LICENSE`, `hreflang` pairs, the language switch, the redirect stubs (`book*.html` → `fahras_book*.html`) and dark mode all work.
+
+### 8.2 Findings
+
+| # | Priority | Finding | Evidence | Proposed fix |
+| :-- | :-- | :-- | :-- | :-- |
+| R1 | **High** | **The site is at 95.3 MB of its 100 MB budget** (`test_site_stays_small`). Phase 7 or a third book would break the build. | `data/quran_topics.db` is 33.1 MB. Its `topic_ayahs` table repeats the Ayah text (9.2 MB) and the topic title, parent and Surah name in each of its 36,197 rows. | Keep `topic_ayahs` as ids only, and rebuild the full columns in the existing `v_topic_ayahs` view with joins. **Measured: 33.1 → 12.3 MB** (the site drops to about 75 MB). Add a test that the view returns the same rows as today. |
+| R2 | **High** | **The docs readers see are out of date.** | `README.md`: the version badge and the "latest release" download note say **v3.1.0** (latest is **v3.4.0**). `docs/HANDOFF.md` says Phase 5 is "on a local branch". This plan's header says "Phases 0 and 1 are done", and §2 still lists the 13 line-ending files. | Update the README (or read the version from one place), refresh `HANDOFF.md` at the end of every phase, and turn §2 into a dated baseline. |
+| R3 | Medium | **The Book 2 reports were not moved to the shared styles.** | `reports/mujam_errata.html` and `reports/mujam_audit.html` have no `site.css`, no nav, no dark mode, a **190–230 px** pinned header on phones and 11.2–11.6 px text. The audit page loads **1.3 MB** of screenshots eagerly. | Apply `site.css`, the nav and `theme.js`; add `loading="lazy"` to the screenshots; add both pages to the smoke tests. |
+| R4 | Medium | **Corrections to the Phase 6 inventory.** | See §8.3. | Approve the inventory with these changes. |
+| R5 | Medium | **Nothing checks that the generated files match their generators.** The committed JSON, HTML and DB can drift from the scripts without any test failing. | `export_topics_with_ayahs.py` reproduces its JSON byte for byte, but no test checks this, and the other generators are unchecked. | One command, `python scripts/rebuild_all.py`, that runs every generator in order; a `--check` mode that fails if anything would change; and a CI step that runs it. |
+| R6 | Medium | **A re-run of a failed deploy fails.** | Run `47521703650`: attempt 1 hit a temporary GitHub error, and "Re-run failed jobs" then found **two** `github-pages` artifacts. A manual run fixed it. | Name the artifact per attempt (`name: github-pages-${{ github.run_attempt }}`, the same name in `deploy-pages`), or document "re-run all jobs / Run workflow". |
+| R7 | Low | **Page CSS is still duplicated.** | Inline `<style>`: `stats.html` vs `mujam_stats.html` **83%** identical (about 17 KB each, × 6 statistics pages); `index.html` vs `index_en.html` **97%** identical (26 KB each). | Move them into `assets/stats.css` and `assets/home.css`. |
+| R8 | Low | **Social previews are missing on the Book 2 and newer pages.** | `og:` tags exist on the Book 1 pages but not on `mujam_book*`, `mujam_stats*`, `combined_stats*` or `developers*`. | Add the same `og:`/`twitter:` block. |
+| R9 | Low | **Arabic pages mix digit styles.** | The Book 2 reader intro uses `744`, `10,585` and `6,187 / 6,236`, while the landing page uses `٦,٢٣٠`. | One rule per language: Arabic-Indic digits on Arabic pages (as Book 1 does), Western digits on English pages. |
+| R10 | Low | **Book 2 page headers differ from the print.** | The printed Book 2 pages read «فهرس مواضيع القرآن الكريم» at the top of **both** columns (checked on the scan). The reader shows «فهرس…» and «معجم…» (`export_mujam_book.py`, about lines 410 and 446). | Owner decision: match the print, or keep the book name on purpose and say so in the notes. |
+| R11 | Low | **Small chart labels on desktop.** | `.dist-count` is 10.9 px on the statistics pages at 1280 px. | Make it 12 px. |
+| R12 | Low | **The Book 2 reader embeds its data.** | `mujam_book.html` and `mujam_book_en.html` each have 266 KB of inline JS data (2.3 MB per page). | Optional: load `data/mujam_curated.json` once, so both languages share the cache. |
+
+### 8.3 Phase 6 inventory: review of the proposed list
+
+| Item | Proposal | Review |
+| :-- | :-- | :-- |
+| `chunk1.jpg`, `__pycache__/` | Delete | ✅ They are **not tracked** by git (ignored by `.gitignore`), so deleting them only tidies the local folder. Nothing changes in the repository. |
+| `screenshots/01_home_page.png`, `02_stats_overview.png`, `03_stats_top_ayahs.png`, `04_book_first_page_with_tags.png` | Delete | ✅ Nothing references them (the READMEs use the GIFs). They are also published today, so the site loses about 1 MB. |
+| Root build scripts: `build_db.py`, `export_book_data.py`, `export_topics_with_ayahs.py`, `export_ayah_statistics.py`, `export_combined_statistics.py` | Move to `tools/` | ⚠️ **Put them in `scripts/`, not `tools/`.** They are the build pipeline (next to `build_site.py`), not extraction tools. Also move Book 2's build scripts (`build_mujam_curated.py`, `export_mujam_book.py`, `export_mujam_statistics.py`): they write public files but sit in the extraction workspace. `tests/test_book_generator.py` imports `export_book_data`, so update the imports. |
+| Root extraction scripts: `run_pipeline.py`, `compare_extractions.py`, `build_golden_dataset.py` | Move to `tools/` | ✅ To `tools/fahras_extraction/` (Book 1). Book 2's extraction stays in its workspace. |
+| `COMPARISON_REPORT.md` | Move to `docs/` | ⚠️ **`report.html` and `report_en.html` link to it, and `docs/` is not published**, so the site build would fail on a broken link. Move it to `reports/fahras_comparison.md` (next to `reports/mujam_*`) and update the links and `compare_extractions.py`. |
+| `PROJECT_PRESENTATION.md` | Move to `docs/` | ✅ Nothing references it. |
+| `quran_topics_index.md` | Move to `data/` | ✅ But update its links in `index.html`, `index_en.html`, `report.html` and `report_en.html`, the writers (`run_pipeline.py`, `build_golden_dataset.py`) and `scripts/build_site.py`. |
+| `mujam_mawadi_alquran/PHASE_A_REVIEW_LOOP.html` (1.4 MB, published, unstyled) | — | ❓ Not on the list. It is a working page from the review; `reports/mujam_audit.html` links to it. Owner decision: keep it published and style it (R3), or keep it in the workspace only and change the link to its GitHub copy. |
+
+### 8.4 Proposed order
+1. **Phase 6**, with the §8.3 corrections, plus R5 (`rebuild_all.py --check`) because it belongs with the pipeline documentation.
+2. **Phase 6b, the Review 2 fixes:** R1 (slim DB), R2 (docs), R3 (Book 2 reports), R6 (deploy re-run), then R7–R12 as time allows.
+3. **Phase 7, the Combined Index.** R1 must land first, so its new JSON and DB fit the site budget.
+
+### 8.5 Questions for the owner
+1. **Site budget (R1):** keep the 100 MB target and slim the DB (recommended)? Or also move the 17.5 MB `quran_topics_with_ayahs.json` and the PDFs to GitHub Release assets only?
+2. **`PHASE_A_REVIEW_LOOP.html` (§8.3):** keep it public, or link to its GitHub copy?
+3. **Book 2 page headers (R10):** match the print, or keep «معجم…» on purpose?
