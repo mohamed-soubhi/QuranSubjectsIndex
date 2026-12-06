@@ -80,23 +80,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: List LFS objects
-        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > "$RUNNER_TEMP/lfs-ids"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
-        with:
-          path: .git/lfs
-          key: lfs-${{ hashFiles(format('{0}/lfs-ids', runner.temp)) }}
-          restore-keys: lfs-
-      - name: Fetch LFS files (except the Book 2 scan)
-        run: git lfs pull --exclude="$LFS_EXCLUDE"
-
-      - name: Check that the database is real, not an LFS pointer
-        run: |
-          if [ "$(head -c 15 data/quran_topics.db)" != "SQLite format 3" ]; then
-            echo "data/quran_topics.db is not a SQLite database"; exit 1
-          fi
-
-      # Fails on LFS pointer files and on links to files missing from the site
+      # Heavy LFS download-only files (DB, full-text JSON, PDFs) are linked to GitHub
+      # via EXTERNAL_FILES in scripts/build_site.py, so deploy needs no LFS pull.
+      # Fails on LFS pointer files and on links to files missing from the site.
       - name: Build the site into _site/
         run: python3 scripts/build_site.py --out _site
 

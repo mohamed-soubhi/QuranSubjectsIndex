@@ -19,7 +19,7 @@
 | 7 Combined Index (الفهرس المجمع) | Planned in `COMBINED_INDEX_PLAN.md`; starts after Phase 6 merges |
 
 **Live site:** https://mohamed-soubhi.github.io/QuranSubjectsIndex/
-**Checks on Phase 6:** 221 tests, `scripts/rebuild_all.py --check`, and all pre-commit hooks pass. The site is 75.8 MB (66 files; limit 100 MB, `test_site_stays_small`).
+**Checks:** 221 tests, `scripts/rebuild_all.py --check`, and all pre-commit hooks pass. Heavy download-only datasets & PDFs (`quran_topics.db`, `quran_topics_with_ayahs.json`, `quran_topics_book.json`, Markdown dumps, and PDF scans) are served directly from GitHub via `EXTERNAL_FILES` in `scripts/build_site.py`, keeping `_site/` lightweight (**20.7 MB**, 58 files; limit 30 MB, `test_site_stays_small`).
 **Data counts (must not change unless a phase means to):** Book 1 1,292 topics / 18,521 links / 5,534 Ayahs · Book 2 868 / 17,676 / 6,187 · combined 6,230 of 6,236 Ayahs · `topic_ayahs` 36,197 rows.
 
 ### Things the next agent must know

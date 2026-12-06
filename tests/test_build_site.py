@@ -44,7 +44,7 @@ def test_site_contains_the_public_pages(site):
                  "developers.html", "developers_en.html", "assets/site.css",
                  "report.html", "report_en.html",
                  "reports/mujam_errata.html", "reports/mujam_audit.html", "reports/COMPARISON_REPORT.md", "404.html",
-                 "data/quran_topics_index.md", "data/mujam_curated.json", "data/mujam_ayah_statistics.json",
+                 "data/quran_topics.json", "data/mujam_curated.json", "data/mujam_ayah_statistics.json",
                  "data/combined_ayah_statistics.json"]:
         assert page in site["files"], page
 
@@ -56,11 +56,12 @@ def test_site_leaves_out_workspaces_and_tooling(site):
     for rel in site["files"]:
         assert not rel.startswith(excluded_prefixes), f"{rel} should not be published"
         assert not rel.endswith((".py", ".pyc")), f"{rel} should not be published"
-    assert "mujam_mawadi_alquran/muallim-tajwid.pdf" not in site["files"], "the 140 MB scan must stay out of the site"
+    for rel in build_site.EXTERNAL_FILES:
+        assert rel not in site["files"], f"{rel} should be linked on GitHub, not copied into _site/"
 
 
 def test_site_stays_small(site):
-    assert site["summary"]["bytes"] < 100 * 1024 * 1024, "the deployed site should stay under 100 MB"
+    assert site["summary"]["bytes"] < 30 * 1024 * 1024, "the deployed site should stay lightweight (under 30 MB)"
 
 
 def test_asset_urls_carry_the_build_version(site):
@@ -76,12 +77,20 @@ def test_asset_urls_carry_the_build_version(site):
     assert not unversioned, "asset URLs without the build version:\n" + "\n".join(unversioned)
 
 
-def test_large_scan_links_point_to_github(site):
+def test_large_scan_and_download_links_point_to_github(site):
     for page in ("mujam_book.html", "mujam_book_en.html", "developers.html", "developers_en.html"):
         with open(os.path.join(site["dir"], page), encoding="utf-8") as f:
             html = f.read()
         assert 'href="mujam_mawadi_alquran/muallim-tajwid.pdf"' not in html
         assert f'href="{build_site.GITHUB_REPO_URL}/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf"' in html
+
+    for page in ("developers.html", "developers_en.html", "index.html", "index_en.html"):
+        with open(os.path.join(site["dir"], page), encoding="utf-8") as f:
+            html = f.read()
+        assert 'href="data/quran_topics.db"' not in html
+        assert 'href="BOOK_27464_1.pdf"' not in html
+        assert f'href="{build_site.GITHUB_REPO_URL}/raw/main/data/quran_topics.db"' in html
+        assert f'href="{build_site.GITHUB_REPO_URL}/raw/main/BOOK_27464_1.pdf"' in html
 
 
 def test_rewrite_html_replaces_an_old_version_and_keeps_other_links():
