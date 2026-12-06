@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5c4c" />
+  <!-- Shared theme (assets/theme.js): the same saved choice and system preference as the rest of the site -->
+  <script src="../assets/theme.js"></script>
   <title>تقرير الاستدراكات والأخطاء المطبعية المؤكدة — معجم مواضيع القرآن الكريم</title>
   <style>
     :root {
@@ -117,6 +120,12 @@
       .hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     }
   </style>
+  <style>
+    /* Review 2 (R3): readable small text, and no pinned header on phones */
+    code { font-size: max(12px, 0.86em); }
+    .pill { font-size: max(12px, 0.8rem); }
+    @media (max-width: 600px) { .topbar { position: static; } }
+  </style>
 </head>
 <body>
 
@@ -126,6 +135,7 @@
     <nav class="top-nav">
       <a href="#master-table">الجدول الجامع</a>
       <a href="#detailed-cards">الشواهد المصوّرة</a>
+      <a href="../index.html">الرئيسية</a>
       <a href="../mujam_book.html">الكتاب الرقمي</a>
       <a href="../mujam_stats.html">الإحصائيات</a>
       <a href="mujam_audit.html">تقرير المقارنة</a>
@@ -188,15 +198,15 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
       <figure style="margin:0;border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--surface-alt);">
         <figcaption style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--emerald);">١) البند <code>t0201</code> (ص ٦) — طُبع «١١٩ / ٣» والمقصود <code>110:3</code> (النصر)</figcaption>
-        <a href="../screenshots/Screenshot%202026-12-04%20012756.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20012756.png" alt="شاهد الدقة t0201" class="scan-img" /></a>
+        <a href="../screenshots/Screenshot%202026-12-04%20012756.png" target="_blank"><img loading="lazy" decoding="async" src="../screenshots/Screenshot%202026-12-04%20012756.png" alt="شاهد الدقة t0201" class="scan-img" /></a>
       </figure>
       <figure style="margin:0;border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--surface-alt);">
         <figcaption style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--emerald);">٢) البند <code>t0288</code> (ص ١٠–١١) — طُبع «٥٢ / ٦٢» والمقصود <code>53:62</code> (سجدة النجم)</figcaption>
-        <a href="../screenshots/Screenshot%202026-12-04%20014328.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20014328.png" alt="شاهد الدقة t0288" class="scan-img" /></a>
+        <a href="../screenshots/Screenshot%202026-12-04%20014328.png" target="_blank"><img loading="lazy" decoding="async" src="../screenshots/Screenshot%202026-12-04%20014328.png" alt="شاهد الدقة t0288" class="scan-img" /></a>
       </figure>
       <figure style="margin:0;border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--surface-alt);">
         <figcaption style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--emerald);">٣) البند <code>t0599</code> (ص ٢١–٢٢) — طُبع «٥٧ / ٣٩» والمقصود <code>75:39</code> (القيامة)</figcaption>
-        <a href="../screenshots/Screenshot%202026-12-04%20020706.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20020706.png" alt="شاهد الدقة t0599" class="scan-img" /></a>
+        <a href="../screenshots/Screenshot%202026-12-04%20020706.png" target="_blank"><img loading="lazy" decoding="async" src="../screenshots/Screenshot%202026-12-04%20020706.png" alt="شاهد الدقة t0599" class="scan-img" /></a>
       </figure>
     </div>
   </section>
@@ -1483,17 +1493,16 @@
 
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
+    // The toggle shares the site's saved theme (assets/theme.js, key qsi_theme)
     const root = document.documentElement;
     const tbtn = document.getElementById('themeToggle');
-    if (localStorage.getItem('mujam-audit-theme') === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      tbtn.textContent = 'الوضع النهاري';
-    }
+    const label = () => { tbtn.textContent = root.getAttribute('data-theme') === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'; };
+    label();
     tbtn.addEventListener('click', () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      localStorage.setItem('mujam-audit-theme', isDark ? 'light' : 'dark');
-      tbtn.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('qsi_theme', next); } catch (e) { /* storage blocked */ }
+      label();
     });
   })();
 </script>

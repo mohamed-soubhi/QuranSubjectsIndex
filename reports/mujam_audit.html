@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5c4c" />
+  <!-- Shared theme (assets/theme.js): the same saved choice and system preference as the rest of the site -->
+  <script src="../assets/theme.js"></script>
   <title>تقرير المقارنة والتدقيق والاستدراكات — معجم مواضيع القرآن الكريم</title>
   <style>
     :root {
@@ -359,6 +362,12 @@
       .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
+  <style>
+    /* Review 2 (R3): readable small text, and no pinned header on phones */
+    code { font-size: max(12px, 0.86em); }
+    .pill { font-size: max(12px, 0.8rem); }
+    @media (max-width: 600px) { .topbar { position: static; } }
+  </style>
 </head>
 <body>
 
@@ -375,6 +384,7 @@
       <a href="#errata">٤. الاستدراكات</a>
       <a href="#action-plan">٥. خطة العمل</a>
       <a href="#phase-a-showcase">٦. شواهد الدقة</a>
+      <a href="../index.html">الرئيسية</a>
       <a href="../mujam_book.html">الكتاب الرقمي</a>
       <a href="../mujam_stats.html">الإحصائيات</a>
       <a href="../mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf" target="_blank">المعجم PDF</a>
@@ -721,15 +731,15 @@
     <div class="card-grid">
       <div class="common-item">
         <strong class="title">١) البند <code>t0201</code> (ص ٦ أيسر) — طُبع «١١٩ / ٣» والمقصود <code>110:3</code> (النصر)</strong>
-        <a href="../screenshots/Screenshot%202026-12-04%20012756.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20012756.png" alt="شاهد الدقة t0201" class="showcase-img" /></a>
+        <a href="../screenshots/Screenshot%202026-12-04%20012756.png" target="_blank"><img loading="lazy" decoding="async" src="../screenshots/Screenshot%202026-12-04%20012756.png" alt="شاهد الدقة t0201" class="showcase-img" /></a>
       </div>
       <div class="common-item">
         <strong class="title">٢) البند <code>t0288</code> (ص ١٠–١١) — طُبع «٥٢ / ٦٢» والمقصود <code>53:62</code> (سجدة النجم)</strong>
-        <a href="../screenshots/Screenshot%202026-12-04%20014328.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20014328.png" alt="شاهد الدقة t0288" class="showcase-img" /></a>
+        <a href="../screenshots/Screenshot%202026-12-04%20014328.png" target="_blank"><img loading="lazy" decoding="async" src="../screenshots/Screenshot%202026-12-04%20014328.png" alt="شاهد الدقة t0288" class="showcase-img" /></a>
       </div>
       <div class="common-item">
         <strong class="title">٣) البند <code>t0599</code> (ص ٢١–٢٢) — طُبع «٥٧ / ٣٩» والمقصود <code>75:39</code> (القيامة)</strong>
-        <a href="../screenshots/Screenshot%202026-12-04%20020706.png" target="_blank"><img src="../screenshots/Screenshot%202026-12-04%20020706.png" alt="شاهد الدقة t0599" class="showcase-img" /></a>
+        <a href="../screenshots/Screenshot%202026-12-04%20020706.png" target="_blank"><img loading="lazy" decoding="async" src="../screenshots/Screenshot%202026-12-04%20020706.png" alt="شاهد الدقة t0599" class="showcase-img" /></a>
       </div>
     </div>
   </section>
@@ -742,18 +752,16 @@
 
 <script>
   (function () {
+    // The toggle shares the site's saved theme (assets/theme.js, key qsi_theme)
     const root = document.documentElement;
     const btn = document.getElementById('themeToggle');
-    const saved = localStorage.getItem('mujam-audit-theme');
-    if (saved === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      btn.textContent = 'الوضع النهاري';
-    }
+    const label = () => { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'; };
+    label();
     btn.addEventListener('click', () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      localStorage.setItem('mujam-audit-theme', isDark ? 'light' : 'dark');
-      btn.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('qsi_theme', next); } catch (e) { /* storage blocked */ }
+      label();
     });
   })();
 </script>
