@@ -43,7 +43,7 @@ def test_text_file_has_basmalah_only_in_fatihah_and_naml(ayahs):
     assert not any(BOM in text for text in ayahs.values())
 
 
-@pytest.mark.parametrize("table", ["ayahs", "topic_ayahs"])
+@pytest.mark.parametrize("table", ["ayahs", "v_topic_ayahs"])
 def test_database_ayah_1_has_no_prepended_basmalah(table):
     conn = sqlite3.connect(DEFAULT_DB_PATH)
     try:

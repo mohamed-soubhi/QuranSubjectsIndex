@@ -216,15 +216,11 @@ def _ingest_book_1(
             cursor.execute("""
                 INSERT INTO topic_ayahs (
                     book_id, topic_id, source_topic_id, reference_id, surah_number, ayah_number,
-                    text_rasmUthmani, topic_title, surah_name_ar, surah_name_en, level,
-                    page_number, parent_major, parent_section, is_range, range_start,
-                    range_end, topic_title_search
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    is_range, range_start, range_end
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 BOOK_1_ID, topic_id, source_topic_id, ref_id, s_num, a_num,
-                ayah_text, title, name_ar, name_en, level,
-                page, current_major, current_section, is_range, from_a,
-                to_a, title_search,
+                is_range, from_a, to_a,
             ))
 
 
@@ -344,15 +340,11 @@ def _ingest_book_2(
             cursor.execute("""
                 INSERT INTO topic_ayahs (
                     book_id, topic_id, source_topic_id, reference_id, surah_number, ayah_number,
-                    text_rasmUthmani, topic_title, surah_name_ar, surah_name_en, level,
-                    page_number, parent_major, parent_section, is_range, range_start,
-                    range_end, topic_title_search
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    is_range, range_start, range_end
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 BOOK_2_ID, topic_id, source_topic_id, ref_id, s_num, a_num,
-                ayah_text, title, name_ar, name_en, level,
-                page, parent_major, parent_section, is_range, from_a,
-                to_a, title_search,
+                is_range, from_a, to_a,
             ))
 
     # Populate confirmed printed-book errata for Book 2
@@ -493,19 +485,12 @@ def build_database(db_path: str = DB_PATH) -> None:
             reference_id INTEGER NOT NULL REFERENCES topic_references(id) ON DELETE CASCADE,
             surah_number INTEGER NOT NULL REFERENCES surahs(surah_number),
             ayah_number INTEGER NOT NULL,
-            text_rasmUthmani TEXT NOT NULL,
-            topic_title TEXT NOT NULL,
-            surah_name_ar TEXT NOT NULL,
-            surah_name_en TEXT NOT NULL,
-            level TEXT NOT NULL,
-            page_number INTEGER,
-            parent_major TEXT,
-            parent_section TEXT,
+            -- Only the link and how it was cited. The Ayah text, topic title, parents,
+            -- level, page and Surah names come from ayahs, topics and surahs through
+            -- the v_topic_ayahs view (storing them on 36,197 rows took 20 MB).
             is_range INTEGER NOT NULL DEFAULT 0,
             range_start INTEGER,
             range_end INTEGER,
-            -- Normalized title for search; the ayah's search text lives on ayahs.text_search
-            topic_title_search TEXT NOT NULL,
             UNIQUE (topic_id, surah_number, ayah_number),
             FOREIGN KEY (surah_number, ayah_number) REFERENCES ayahs(surah_number, ayah_number)
         );
@@ -557,7 +542,6 @@ def build_database(db_path: str = DB_PATH) -> None:
         CREATE INDEX idx_topic_ayahs_topic ON topic_ayahs(topic_id);
         CREATE INDEX idx_topic_ayahs_surah_ayah ON topic_ayahs(surah_number, ayah_number);
         CREATE INDEX idx_topic_ayahs_book_surah_ayah ON topic_ayahs(book_id, surah_number, ayah_number);
-        CREATE INDEX idx_topic_ayahs_page ON topic_ayahs(book_id, page_number);
         CREATE INDEX idx_errata_book ON errata(book_id);
         CREATE INDEX idx_errata_topic ON errata(topic_id);
         CREATE INDEX idx_fixes_book ON extraction_fixes(book_id);
@@ -639,19 +623,24 @@ def build_database(db_path: str = DB_PATH) -> None:
 
         CREATE VIEW v_topic_ayahs AS
         SELECT ta.id, ta.book_id, ta.topic_id, ta.source_topic_id, ta.reference_id,
-               ta.surah_number, ta.surah_name_ar, ta.surah_name_en,
-               ta.ayah_number, ta.text_rasmUthmani, ta.topic_title, ta.level, ta.page_number,
-               ta.parent_major, ta.parent_section, ta.is_range, ta.range_start, ta.range_end
-        FROM topic_ayahs ta;
+               ta.surah_number, s.name_ar AS surah_name_ar, s.name_en AS surah_name_en,
+               ta.ayah_number, a.text_rasmUthmani, t.title AS topic_title, t.level, t.page_number,
+               t.parent_major, t.parent_section, ta.is_range, ta.range_start, ta.range_end,
+               t.title_search AS topic_title_search
+        FROM topic_ayahs ta
+        JOIN topics t ON t.id = ta.topic_id
+        JOIN surahs s ON s.surah_number = ta.surah_number
+        JOIN ayahs a ON a.surah_number = ta.surah_number AND a.ayah_number = ta.ayah_number;
 
         -- Per-book Ayah topic statistics (all books x 6,236 canonical Ayahs)
         CREATE VIEW v_ayah_topic_stats_by_book AS
         WITH tagged AS (
-            SELECT book_id, topic_id, surah_number, ayah_number,
-                   MAX(parent_major) AS parent_major,
-                   MIN(is_range) AS is_range
-            FROM topic_ayahs
-            GROUP BY book_id, topic_id, surah_number, ayah_number
+            SELECT ta.book_id, ta.topic_id, ta.surah_number, ta.ayah_number,
+                   MAX(t.parent_major) AS parent_major,
+                   MIN(ta.is_range) AS is_range
+            FROM topic_ayahs ta
+            JOIN topics t ON t.id = ta.topic_id
+            GROUP BY ta.book_id, ta.topic_id, ta.surah_number, ta.ayah_number
         )
         SELECT b.id AS book_id,
                a.surah_number, s.name_ar AS surah_name_ar, s.name_en AS surah_name_en,
@@ -680,11 +669,12 @@ def build_database(db_path: str = DB_PATH) -> None:
         -- Combined multi-book Ayah topic statistics across all books
         CREATE VIEW v_ayah_topic_stats_combined AS
         WITH tagged AS (
-            SELECT book_id, topic_id, surah_number, ayah_number,
-                   MAX(parent_major) AS parent_major,
-                   MIN(is_range) AS is_range
-            FROM topic_ayahs
-            GROUP BY book_id, topic_id, surah_number, ayah_number
+            SELECT ta.book_id, ta.topic_id, ta.surah_number, ta.ayah_number,
+                   MAX(t.parent_major) AS parent_major,
+                   MIN(ta.is_range) AS is_range
+            FROM topic_ayahs ta
+            JOIN topics t ON t.id = ta.topic_id
+            GROUP BY ta.book_id, ta.topic_id, ta.surah_number, ta.ayah_number
         )
         SELECT a.surah_number, s.name_ar AS surah_name_ar, s.name_en AS surah_name_en,
                a.ayah_number, a.text_rasmUthmani,

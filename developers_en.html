@@ -167,7 +167,7 @@
         Everything you need to build on top of both curated Quranic thematic indexes: our unified multi-book <strong>SQLite</strong> database with <code>FTS5</code> search, canonical <strong>JSON</strong> and <strong>Markdown</strong> files, scholarly verification and errata reports for both books, and reproducible local build steps.
       </p>
       <div class="hero-quick-links">
-        <a href="data/quran_topics.db" download class="hero-pill-btn primary">🗄️ Download Multi-Book SQLite DB (33.15 MB)</a>
+        <a href="data/quran_topics.db" download class="hero-pill-btn primary">🗄️ Download Multi-Book SQLite DB (13.69 MB)</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest" target="_blank" rel="noopener" class="hero-pill-btn outline">📦 Latest GitHub Release</a>
         <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex" target="_blank" rel="noopener" class="hero-pill-btn outline">💻 GitHub Repository</a>
       </div>
@@ -193,7 +193,7 @@
             <tr>
               <td><code>data/quran_topics.db</code></td>
               <td><span class="badge-both">Both Books</span></td>
-              <td>Unified multi-book SQLite database (33.15 MB): <strong>2,160</strong> topics, <strong>36,197</strong> mappings, <strong>31</strong> errata, <strong>12</strong> OCR fixes, and <code>FTS5 (trigram)</code> indexes.</td>
+              <td>Unified multi-book SQLite database (13.69 MB): <strong>2,160</strong> topics, <strong>36,197</strong> mappings, <strong>31</strong> errata, <strong>12</strong> OCR fixes, and <code>FTS5 (trigram)</code> indexes.</td>
               <td><a href="data/quran_topics.db" download class="dl-btn">⬇ SQLite</a></td>
             </tr>
             <tr>
@@ -328,7 +328,7 @@
             <li><code>books</code>: catalog (<code>book_1</code> = <code>fahras_mawadi</code>, <code>book_2</code> = <code>mujam_mawadi</code>) with authors, page counts, and paths.</li>
             <li><code>surahs</code> (114) &amp; <code>ayahs</code> (6,236): canonical <code>text_rasmUthmani</code> + normalized <code>text_search</code>.</li>
             <li><code>topics</code> (2,160): carries <code>book_id</code>, <code>source_topic_id</code>, <code>level</code>, <code>page_number</code>, and <code>column</code>.</li>
-            <li><code>topic_references</code> (13,878), <code>reference_ayahs</code> (23,280 with <code>is_erratum</code>), and <code>topic_ayahs</code> (36,197 deduplicated).</li>
+            <li><code>topic_references</code> (13,878), <code>reference_ayahs</code> (23,280 with <code>is_erratum</code>), and <code>topic_ayahs</code> (36,197 deduplicated; ids only, and the <code>v_topic_ayahs</code> view returns each full row with the Ayah text and topic title).</li>
             <li><code>errata</code> (31 printed errata) &amp; <code>extraction_fixes</code> (12 visually verified OCR fixes).</li>
           </ul>
         </div>

@@ -67,7 +67,7 @@
 - **`books`**: سجل الكتب المفهرسة (`book_1`: `fahras_mawadi`، `book_2`: `mujam_mawadi`) مع بيانات المؤلفين والروابط وسياسة التحرير.
 - **`surahs`** (١١٤ سورة) و **`ayahs`** (٦,٢٣٦ آية بالرسم العثماني `text_rasmUthmani` + عمود البحث الموحّد `text_search`).
 - **`topics`** (٢,١٦٠ موضوعاً بعمود `book_id` و `source_topic_id`، مع الحفاظ على معرفات الكتاب الأول `1..1292` دون تغيير).
-- **`topic_references`** (١٣,٨٧٨) و **`reference_ayahs`** (٢٣,٢٨٠، مع وسم `is_erratum`) و **`topic_ayahs`** (٣٦,١٩٧ ارتباطاً بدون تكرار).
+- **`topic_references`** (١٣,٨٧٨) و **`reference_ayahs`** (٢٣,٢٨٠، مع وسم `is_erratum`) و **`topic_ayahs`** (٣٦,١٩٧ ارتباطاً بدون تكرار؛ يحفظ المعرّفات فقط، والعرض **`v_topic_ayahs`** يعيد كل صف كاملاً بنص الآية وعنوان الموضوع).
 - **`errata`** (٣١ استدراكاً مطبعياً موثّقاً) و **`extraction_fixes`** (١٢ تصحيحاً ضوئياً مراجَعاً بصرياً).
 - **فهارس FTS5:** `ayahs_fts` و `topics_fts` (ابحث بنص موحّد عبر `src.arabic.normalize_arabic`).
 - **العروض التحليلية:** `v_books_summary`, `v_topics_summary`, `v_topic_citations`, `v_topic_ayahs`, `v_ayah_topic_stats`, `v_ayah_topic_stats_by_book`, `v_ayah_topic_stats_combined`.
@@ -88,7 +88,7 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 ل
 
 | الملف | الوصف |
 | :--- | :--- |
-| [`data/quran_topics.db`](data/quran_topics.db) | قاعدة بيانات SQLite الموحدة للكتابين (٣٣.١٥ ميجابايت عبر Git LFS، ومتاحة أيضاً في [ملفات الإصدار v3.0.0](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)). |
+| [`data/quran_topics.db`](data/quran_topics.db) | قاعدة بيانات SQLite الموحدة للكتابين (١٣.٦٩ ميجابايت عبر Git LFS، ومتاحة أيضاً في [ملفات الإصدار v3.0.0](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/tag/v3.0.0)). |
 | [`data/quran_topics.json`](data/quran_topics.json) | بيانات الكتاب الأول (الفهرس) المعيارية وفق مرقوم. |
 | [`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json) | الكتاب الأول مدمجاً معه نصوص الآيات الكاملة بالرسم العثماني. |
 | [`data/quran_topics_book.json`](data/quran_topics_book.json) | الكتاب الأول مهيكلاً حسب الصفحات والأعمدة. |

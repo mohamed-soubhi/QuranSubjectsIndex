@@ -67,7 +67,7 @@ An open-source scholarly digitization, multi-model verification, and unified dat
 - **`books`**: catalog table (`book_1`: `fahras_mawadi`, `book_2`: `mujam_mawadi`) with authors, page counts, and file paths.
 - **`surahs`** (114) & **`ayahs`** (6,236 canonical `text_rasmUthmani` + normalized `text_search`).
 - **`topics`** (2,160 rows with `book_id` & `source_topic_id`; Book 1 preserves IDs `1..1292`).
-- **`topic_references`** (13,878), **`reference_ayahs`** (23,280 with `is_erratum`), **`topic_ayahs`** (36,197 deduplicated links).
+- **`topic_references`** (13,878), **`reference_ayahs`** (23,280 with `is_erratum`), **`topic_ayahs`** (36,197 deduplicated links; ids only, and the **`v_topic_ayahs`** view returns each full row with the Ayah text and topic title).
 - **`errata`** (31 confirmed printed-book misprints/duplicates) & **`extraction_fixes`** (12 audited OCR/parser fixes).
 - **FTS5 virtual tables:** `ayahs_fts` and `topics_fts` (normalize queries via `src.arabic.normalize_arabic`).
 - **Analytical views:** `v_books_summary`, `v_topics_summary`, `v_topic_citations`, `v_topic_ayahs`, `v_ayah_topic_stats`, `v_ayah_topic_stats_by_book`, `v_ayah_topic_stats_combined`.
@@ -88,7 +88,7 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 both, 696 book_2, 43 
 
 | File | Description |
 | :--- | :--- |
-| [`data/quran_topics.db`](data/quran_topics.db) | Unified multi-book SQLite database (Git LFS). |
+| [`data/quran_topics.db`](data/quran_topics.db) | Unified multi-book SQLite database (13.69 MB, Git LFS). |
 | [`data/quran_topics.json`](data/quran_topics.json) | Book 1 (*Fahras*) Marqoom-compliant JSON dataset. |
 | [`data/quran_topics_with_ayahs.json`](data/quran_topics_with_ayahs.json) | Book 1 JSON with full canonical RasmUthmani Ayah texts embedded. |
 | [`data/quran_topics_book.json`](data/quran_topics_book.json) | Book 1 page-by-page, column-by-column layout JSON. |

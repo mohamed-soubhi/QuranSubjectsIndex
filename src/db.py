@@ -300,7 +300,7 @@ def get_topic_ayah_texts(topic_id: int, db_path: Optional[str] = None) -> List[D
         rows = conn.execute("""
             SELECT surah_number, surah_name_ar, surah_name_en, ayah_number, text_rasmUthmani,
                    is_range, range_start, range_end
-            FROM topic_ayahs
+            FROM v_topic_ayahs
             WHERE topic_id = ?
             ORDER BY surah_number, ayah_number
         """, (topic_id,)).fetchall()
@@ -340,7 +340,8 @@ def search_topic_ayahs(
         matching_ids = """
             SELECT ta.id FROM topic_ayahs ta
             JOIN ayahs a ON a.surah_number = ta.surah_number AND a.ayah_number = ta.ayah_number
-            WHERE a.text_search LIKE ? ESCAPE '\\' OR ta.topic_title_search LIKE ? ESCAPE '\\'
+            JOIN topics t ON t.id = ta.topic_id
+            WHERE a.text_search LIKE ? ESCAPE '\\' OR t.title_search LIKE ? ESCAPE '\\'
         """
         params = (pattern, pattern)
 
@@ -354,7 +355,7 @@ def search_topic_ayahs(
             SELECT ta.book_id, ta.topic_id, ta.source_topic_id, ta.topic_title,
                    ta.surah_number, ta.surah_name_ar, ta.ayah_number,
                    ta.text_rasmUthmani, ta.parent_major, ta.parent_section, ta.page_number
-            FROM topic_ayahs ta
+            FROM v_topic_ayahs ta
             WHERE ta.id IN ({matching_ids}){book_filter}
             ORDER BY ta.id
             LIMIT ?
