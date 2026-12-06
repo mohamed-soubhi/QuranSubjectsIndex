@@ -374,20 +374,23 @@ LIMIT 10;</pre>
     <section class="dev-card" id="rebuild">
       <h2>⚙️ Rebuilding &amp; Verifying Locally</h2>
       <p class="dev-card-sub">Every dataset, database, and static site artifact is reproducibly built from source and verified automatically before deploy.</p>
-      <pre class="code-block"># 1. Install dependencies and pull Git LFS assets (optionally skipping the 140 MB full Mushaf scan)
-pip install -r requirements.txt
+      <pre class="code-block"># 1. Install dev dependencies and pull Git LFS assets (optionally skipping the 140 MB full Mushaf scan)
+pip install -r requirements-dev.txt
 git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf
 
-# 2. Regenerate Book 2 HTML, statistics JSONs, and unified multi-book SQLite DB
-python mujam_mawadi_alquran/export_mujam_book.py
-python mujam_mawadi_alquran/export_mujam_statistics.py
-python export_combined_statistics.py
-python build_db.py
+# 2. Rebuild every generated file in order and verify zero drift against committed outputs
+PYTHONIOENCODING=utf-8 python scripts/rebuild_all.py
+PYTHONIOENCODING=utf-8 python scripts/rebuild_all.py --check
+
+# (Or run individual generators directly:)
+python scripts/export_book_data.py
+python scripts/export_mujam_book.py
+PYTHONIOENCODING=utf-8 python scripts/build_db.py
 
 # 3. Build the clean Pages deploy bundle (_site/) with broken-link and LFS checks
 python scripts/build_site.py
 
-# 4. Run full test suite (194+ tests) and Marqoom pre-commit linters
+# 4. Run full test suite and Marqoom pre-commit linters
 pytest -q
 pre-commit run --all-files</pre>
     </section>

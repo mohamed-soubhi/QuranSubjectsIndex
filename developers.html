@@ -374,20 +374,23 @@ LIMIT 10;</pre>
     <section class="dev-card" id="rebuild">
       <h2>⚙️ إعادة البناء والتحقق محلياً</h2>
       <p class="dev-card-sub">تُبنى جميع ملفات الموقع وقواعد البيانات بمسارات قابلة لإعادة الإنتاج بالكامل وتُختبر تلقائياً قبل كل نشر.</p>
-      <pre class="code-block"># 1. تثبيت الاعتماديات وسحب ملفات Git LFS (مع استثناء المصحف المصوّر 140MB اختيارياً)
-pip install -r requirements.txt
+      <pre class="code-block"># 1. تثبيت اعتماديات التطوير وسحب ملفات Git LFS (مع استثناء المصحف المصوّر 140MB اختيارياً)
+pip install -r requirements-dev.txt
 git lfs pull --exclude=mujam_mawadi_alquran/muallim-tajwid.pdf
 
-# 2. إعادة توليد قارئ الكتاب الثاني وإحصائيات الكتابين وقاعدة SQLite الموحدة
-python mujam_mawadi_alquran/export_mujam_book.py
-python mujam_mawadi_alquran/export_mujam_statistics.py
-python export_combined_statistics.py
-python build_db.py
+# 2. إعادة بناء جميع الملفات المولّدة بالترتيب الصحيح والتحقق من مطابقتها (أو تشغيل كل مولّد على حدة)
+PYTHONIOENCODING=utf-8 python scripts/rebuild_all.py
+PYTHONIOENCODING=utf-8 python scripts/rebuild_all.py --check
+
+# (أو لتشغيل مولّدات الكتابين وقاعدة البيانات بشكل فردي:)
+python scripts/export_book_data.py
+python scripts/export_mujam_book.py
+PYTHONIOENCODING=utf-8 python scripts/build_db.py
 
 # 3. بناء نسخة النشر النظيفة (_site/) مع التحقق من الروابط ومؤشرات LFS
 python scripts/build_site.py
 
-# 4. تشغيل جميع الاختبارات (194+ اختباراً) ومدققات مرقوم
+# 4. تشغيل جميع الاختبارات ومدققات مرقوم
 pytest -q
 pre-commit run --all-files</pre>
     </section>

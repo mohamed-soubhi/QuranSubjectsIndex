@@ -43,14 +43,14 @@ def test_site_contains_the_public_pages(site):
                  "combined_stats.html", "combined_stats_en.html",
                  "developers.html", "developers_en.html", "assets/site.css",
                  "report.html", "report_en.html",
-                 "reports/mujam_errata.html", "reports/mujam_audit.html", "404.html",
-                 "data/mujam_curated.json", "data/mujam_ayah_statistics.json",
+                 "reports/mujam_errata.html", "reports/mujam_audit.html", "reports/COMPARISON_REPORT.md", "404.html",
+                 "data/quran_topics_index.md", "data/mujam_curated.json", "data/mujam_ayah_statistics.json",
                  "data/combined_ayah_statistics.json"]:
         assert page in site["files"], page
 
 
 def test_site_leaves_out_workspaces_and_tooling(site):
-    excluded_prefixes = ("claude-extraction/", "gemini-extract/", "tests/", "src/", "scripts/", "docs/",
+    excluded_prefixes = ("claude-extraction/", "gemini-extract/", "tests/", "src/", "scripts/", "tools/", "docs/",
                          ".github/", "mujam_mawadi_alquran/AGY-extract/", "mujam_mawadi_alquran/CLAUDE-extract/",
                          "data/cache/")
     for rel in site["files"]:

@@ -146,12 +146,12 @@ Same rule as Book 1's English pages: **the interface is English; the printed ind
 - [x] Self-hosted `woff2` subsets of Amiri (Arabic/Latin 400, 700, 400 italic), Cairo (Arabic/Latin variable 400–900), and Inter (Latin variable 400–900) in `assets/fonts/` (`480.9 KB` total, OFL-1.1), declared in `assets/site.css` with all external Google Fonts links removed.
 - [x] Dark mode on the shared tokens (`assets/site.css` + zero-FOUC `assets/theme.js` with navbar toggle, `localStorage` persistence, and live `prefers-color-scheme` tracking), keeping the printed book pages warm low-glare cream paper on a dark reading desk.
 
-### Phase 6 — Clean-up and pipeline documentation (#13, #14, #20)
-- [ ] **Inventory first:** a table of every file proposed for deletion or moving (for example `chunk1.jpg`, `quran_topics_index.md`, `COMPARISON_REPORT.md`, `__pycache__/`, the extraction scripts, old screenshots), with a reason for each. **Nothing is deleted until the list is approved.**
-- [ ] Move the extraction tools to `tools/` (Book 1) and keep Book 2's in its workspace. Move reports to `docs/`.
-- [ ] `docs/PIPELINE.md`: for each book, **extract** (models, prompts, page slicing) → **verify** (multi-model comparison, Phase A review, errata) → **curate** → **build** (DB, JSON, statistics, HTML) → **publish** (`build_site.py`, CI), with the exact commands.
-- [ ] A Claude Code skill, `.claude/skills/add-index-book/SKILL.md`, that walks through adding a third book with the same steps and checks.
-- [ ] Split `requirements-dev.txt` and pin CI versions (#20).
+### Phase 6 — Clean-up and pipeline documentation (#13, #14, #20, R4, R5)
+- [x] **Inventory approved & applied (R4):** removed 4 superseded static PNGs (`screenshots/01_home_page.png`–`04_book_first_page_with_tags.png`) + untracked local `chunk1.jpg` & `__pycache__/`; moved Book 1 extraction scripts (`run_pipeline.py`, `compare_extractions.py`, `build_golden_dataset.py`) to `tools/`; moved all 7 data/site build scripts (`build_db.py`, `export_*.py`, including Book 2's `export_mujam_book.py` & `export_mujam_statistics.py`) to `scripts/` (keeping `build_mujam_curated.py` in `mujam_mawadi_alquran/`); moved `COMPARISON_REPORT.md` → `reports/COMPARISON_REPORT.md`, `PROJECT_PRESENTATION.md` → `docs/PROJECT_PRESENTATION.md`, and `quran_topics_index.md` → `data/quran_topics_index.md`.
+- [x] **Single-command rebuild & drift check (R5):** added `scripts/rebuild_all.py` (with `--check` mode verifying all 10 text/JSON/HTML outputs and `data/quran_topics.db` logical schema/rows/views) and wired it into CI.
+- [x] `docs/PIPELINE.md`: complete end-to-end runbook (`extract → verify → curate → build → test → publish`) for Book 1, Book 2, and Combined data with exact commands.
+- [x] `.claude/skills/add-index-book/SKILL.md`: step-by-step skill walking through adding Book 3+ with identical Marqoom, slim-DB, and Playwright checks.
+- [x] Split pinned `requirements.txt` (runtime/build) and `requirements-dev.txt` (testing/Playwright/pre-commit) and updated CI (`#20`), preserving R6's per-attempt Pages artifact name.
 
 ### Phase 7 — The Combined Index (الفهرس المجمع), future feature
 A new index built from both books: topics found in both are merged, conflicts are reviewed and resolved, and the result is published as a new JSON (`data/combined_index.json`), a new DB (`data/combined_index.db`) and new pages (`combined_index.html`, then `_en`). The source books are never edited. **Full plan: [`COMBINED_INDEX_PLAN.md`](COMBINED_INDEX_PLAN.md).**
@@ -266,8 +266,8 @@ A new index built from both books: topics found in both are merged, conflicts ar
 | R1 | ✅ Done | `topic_ayahs` keeps ids and range flags only; `v_topic_ayahs` rebuilds the full row with joins. Its original 18 columns hash identically, and it gains `topic_title_search`. The statistics views read `parent_major` from `topics`. **DB 33.1 → 13.7 MB, site 95.3 → 75.9 MB.** Counts and the four statistics JSON files are unchanged. New test: `test_topic_ayahs_stores_links_only_and_view_restores_full_rows`. |
 | R2 | ✅ Done | README badges read the version from GitHub; the download links go to `/releases/latest`. `HANDOFF.md` is rewritten for the current state. |
 | R3 | ✅ Done | Both Book 2 reports load `assets/theme.js` (shared saved theme and system preference). Their header is not pinned on phones, small text is ≥ 12 px, the screenshots load lazily, and there is a home link. New smoke test. |
-| R4 | ➡️ Phase 6 | The other agent's revised inventory follows §8.3. |
-| R5 | ➡️ Phase 6 | `scripts/rebuild_all.py --check` belongs with `docs/PIPELINE.md`. |
+| R4 | ✅ Done | Approved Phase 6 clean-up & moves applied (`tools/`, `scripts/`, `reports/COMPARISON_REPORT.md`, `data/quran_topics_index.md`, `docs/PROJECT_PRESENTATION.md`, 4 unused PNGs removed). |
+| R5 | ✅ Done | `scripts/rebuild_all.py` runs every generator in order; `--check` verifies all 10 generated text/JSON/HTML files + logical `quran_topics.db` digest; wired into CI and documented in `docs/PIPELINE.md`. |
 | R6 | ✅ Done | The Pages artifact is named `github-pages-<run_attempt>`, so "Re-run failed jobs" works. |
 | R7 | Open | Move the duplicated page CSS into `assets/stats.css` / `assets/home.css`. |
 | R8 | ✅ Done | `og:`/`twitter:` tags on `mujam_book*` (through the generator), `mujam_stats*`, `combined_stats*` and `developers*`. |

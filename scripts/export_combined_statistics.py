@@ -3,7 +3,7 @@
 and Book 2 (معجم مواضيع القرآن الكريم) across all 6,236 canonical Ayahs.
 
 Each individual book keeps its own standalone statistics JSON (data/quran_ayah_statistics.json
-and mujam_mawadi_alquran/mujam_ayah_statistics.json); this exporter computes the cross-book
+and data/mujam_ayah_statistics.json); this exporter computes the cross-book
 union, overlap, and comparative metrics for combined_stats.html.
 
 Follows Marqoom Quranic data standards and riwayah: hafs_an_asim.
@@ -12,12 +12,16 @@ Follows Marqoom Quranic data standards and riwayah: hafs_an_asim.
 import json
 import os
 import statistics
+import sys
 from collections import Counter
 from typing import Any, Dict, List, Tuple
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from src.quran_metadata import SURAHS
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 BOOK1_STATS_PATH = os.path.join(ROOT_DIR, "data", "quran_ayah_statistics.json")
 BOOK2_STATS_PATH = os.path.join(ROOT_DIR, "data", "mujam_ayah_statistics.json")
 QURAN_TEXT_PATH = os.path.join(ROOT_DIR, "data", "quran_text_hafs.json")

@@ -14,16 +14,17 @@
 | 3 Shared CSS and Developers page | Done, live (PR #4; v3.2.0) |
 | 4 Mobile (bottom sheet, readers, stats) | Done, live (PR #5, #6; v3.3.0) |
 | 5 Fonts and dark mode | Done, live (PR #7; v3.4.0) |
-| **Review 2** (plan §8): R1 slim DB, R2 docs, R3 Book 2 reports, R6 deploy re-run, R8 link previews, R11 chart labels, plus the Phase 7 plan | **PR open** on branch `review-2` |
-| 6 Clean-up, `docs/PIPELINE.md`, skill, requirements split | Inventory approved with the §8.3 corrections. **Start it from `main` after the Review 2 PR is merged.** |
-| 7 Combined Index (الفهرس المجمع) | Planned in `COMBINED_INDEX_PLAN.md`; starts after Phase 6 |
+| **Review 2** (plan §8): R1 slim DB, R2 docs, R3 Book 2 reports, R6 deploy re-run, R8 link previews, R11 chart labels, plus the Phase 7 plan | Done, merged on `main` (PR #8, `273c6ea`) |
+| **6 Clean-up, `docs/PIPELINE.md`, skill, requirements split, R4 & R5** | Complete on branch `feat/phase-6-cleanup-pipeline-docs` (`tools/`, `scripts/`, `reports/COMPARISON_REPORT.md`, `data/quran_topics_index.md`, `docs/PROJECT_PRESENTATION.md`, `scripts/rebuild_all.py --check`, `docs/PIPELINE.md`, `.claude/skills/add-index-book/SKILL.md`, pinned `requirements.txt` + `requirements-dev.txt`). |
+| 7 Combined Index (الفهرس المجمع) | Planned in `COMBINED_INDEX_PLAN.md`; starts after Phase 6 merges |
 
 **Live site:** https://mohamed-soubhi.github.io/QuranSubjectsIndex/
-**Checks on `main` + Review 2:** 221 tests and all pre-commit hooks pass. The site is 75.9 MB (limit 100 MB, `test_site_stays_small`).
+**Checks on Phase 6:** 221 tests, `scripts/rebuild_all.py --check`, and all pre-commit hooks pass. The site is 75.8 MB (66 files; limit 100 MB, `test_site_stays_small`).
 **Data counts (must not change unless a phase means to):** Book 1 1,292 topics / 18,521 links / 5,534 Ayahs · Book 2 868 / 17,676 / 6,187 · combined 6,230 of 6,236 Ayahs · `topic_ayahs` 36,197 rows.
 
 ### Things the next agent must know
 - **`topic_ayahs` stores links only** (since Review 2). Read the Ayah text, topic title, parents, level, page and Surah names from **`v_topic_ayahs`**, never from `topic_ayahs`. A test keeps the table slim.
+- **Script layout (since Phase 6):** public data/HTML/DB/site generators live in `scripts/` (run `PYTHONIOENCODING=utf-8 python scripts/rebuild_all.py --check` to verify zero drift); Book 1 extraction scripts live in `tools/`; Book 2 curation (`build_mujam_curated.py`) stays in `mujam_mawadi_alquran/`.
 - **Every public file must be listed in `scripts/build_site.py`** (`PUBLIC_FILES` / `PUBLIC_DIRS`), or the build fails on a broken link. Files moved to `docs/` are **not** published.
 - **Deploys:** if one fails on a temporary GitHub error, "Re-run failed jobs" now works (the artifact is named per attempt).
 - **`PHASE_A_REVIEW_LOOP.html` stays published** (owner decision, §8.5): GitHub cannot show it as a page.
@@ -32,14 +33,9 @@
 
 ## 2. Next Steps (in order)
 
-1. **Owner merges the Review 2 PR.** Then check that the deploy run on `main` succeeds and the live DB downloads as a real SQLite file of about 13.7 MB.
-2. **Phase 6** (other agent), from the updated `main`:
-   - Clean-up and moves as approved, following plan §8.3: build scripts to `scripts/`, extraction scripts to `tools/`, `COMPARISON_REPORT.md` to `reports/`, `quran_topics_index.md` to `data/`, `PROJECT_PRESENTATION.md` to `docs/`. Update every link, import and `build_site.py`.
-   - `docs/PIPELINE.md`, `.claude/skills/add-index-book/SKILL.md`, the `requirements-dev.txt` split and CI version pinning.
-   - **R5:** `scripts/rebuild_all.py` runs every generator in order; `--check` fails if any committed file would change; CI runs it.
-   - R6 (the deploy artifact name) is **already done** in Review 2; do not redo it.
-3. **Remaining Review 2 items** (low priority, plan §8.6): R7 shared stats/home CSS, R9 one digit style per language on the Book 2 reader, R12 optional.
-4. **Phase 7, the Combined Index:** `COMBINED_INDEX_PLAN.md`. The owner answers its §10 questions before stage 7b.
+1. **Merge Phase 6 PR** once owner approves and CI passes, then tag/release **`v3.5.0`** (or next release) if desired.
+2. **Remaining Review 2 items** (low priority, plan §8.6): R7 shared stats/home CSS, R9 one digit style per language on the Book 2 reader, R12 optional.
+3. **Phase 7, the Combined Index:** `COMBINED_INDEX_PLAN.md`. The owner answers its §10 questions before stage 7b.
 
 ---
 

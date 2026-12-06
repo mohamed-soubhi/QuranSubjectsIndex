@@ -8,11 +8,18 @@ Against canonical Quranic Hafs/Kufi rules (114 Surahs, 6236 Ayahs).
 """
 
 import json
+import os
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from src.quran_metadata import validate_reference, validate_ayah_range, TOTAL_SURAHS
 
 
 def load_claude():
-    with open("claude-extraction/quran_index.json", "r", encoding="utf-8") as f:
+    with open(os.path.join(ROOT_DIR, "claude-extraction", "quran_index.json"), "r", encoding="utf-8") as f:
         data = json.load(f)
 
     entries = []
@@ -63,10 +70,10 @@ def load_claude():
 
 
 def load_ollama():
-    with open("data/quran_topics.json", "r", encoding="utf-8") as f:
+    with open(os.path.join(ROOT_DIR, "data", "quran_topics.json"), "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    with open("data/validation_report.json", "r", encoding="utf-8") as f:
+    with open(os.path.join(ROOT_DIR, "data", "validation_report.json"), "r", encoding="utf-8") as f:
         rep = json.load(f)
 
     return {
@@ -135,9 +142,10 @@ def main():
     ]
 
     report_content = "\n".join(report_lines) + "\n"
-    with open("COMPARISON_REPORT.md", "w", encoding="utf-8") as f:
+    report_path = os.path.join(ROOT_DIR, "reports", "COMPARISON_REPORT.md")
+    with open(report_path, "w", encoding="utf-8") as f:
         f.write(report_content)
-    print("Saved COMPARISON_REPORT.md")
+    print(f"Saved {report_path}")
 
 
 if __name__ == "__main__":

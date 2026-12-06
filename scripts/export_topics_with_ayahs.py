@@ -5,7 +5,13 @@
 
 import json
 import os
+import sys
 from typing import Any, Dict, List
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from src.quran_metadata import SURAHS
 
 SURAH_NAMES_EN = {
@@ -34,7 +40,6 @@ SURAH_NAMES_EN = {
     111: "Masad", 112: "Ikhlas", 113: "Falaq", 114: "Nas"
 }
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 TOPICS_JSON_PATH = os.path.join(ROOT_DIR, "data", "quran_topics.json")
 QURAN_TEXT_PATH = os.path.join(ROOT_DIR, "data", "quran_text_hafs.json")
 OUTPUT_JSON_PATH = os.path.join(ROOT_DIR, "data", "quran_topics_with_ayahs.json")
