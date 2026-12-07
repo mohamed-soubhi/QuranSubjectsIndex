@@ -800,7 +800,7 @@ def build_database(db_path: str = DB_PATH) -> None:
 
     # Synchronize and export Combined Multi-Book Ayah statistics JSON
     print("\nEnsuring data/combined_ayah_statistics.json is up to date...")
-    generate_combined_statistics()
+    generate_combined_statistics(db_path=db_path)
 
 
 if __name__ == "__main__":

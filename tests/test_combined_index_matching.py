@@ -71,12 +71,25 @@ def test_committed_candidates_html_exists_and_uses_shared_theme():
     assert "data-case='same_title_conflict'" in html
 
 
-def test_combined_stats_json_includes_quality_indicators():
+def test_combined_stats_json_includes_verified_indicators_and_stays_decoupled():
     stats = json.loads((ROOT / "data" / "combined_ayah_statistics.json").read_text(encoding="utf-8"))
     qi = stats.get("quality_indicators")
     assert isinstance(qi, dict), "combined_ayah_statistics.json must include quality_indicators"
     assert qi["dual_book_ayah_corroboration"]["ayahs"] == 5491
-    assert qi["single_citation_precision"]["combined_single"] == 21224
-    assert qi["cross_book_topic_agreement"]["book_2_topics_3plus_gte50"] >= 300
-    assert qi["cross_book_topic_agreement"]["same_title_conflicts"] >= 70
-    assert qi["editorial_transparency"]["documented_errata"] == 31
+    assert qi["citation_granularity"]["combined_single"] == 21224
+    assert qi["citation_granularity"]["combined_range"] == 14973
+    # G3: Unreviewed Stage 7a candidate counts must NOT appear in combined_ayah_statistics.json
+    assert "cross_book_topic_agreement" not in qi
+    # G3: Errata and OCR fix counts must match live SQLite DB tables (not hardcoded)
+    import sqlite3
+    conn = sqlite3.connect(str(ROOT / "data" / "quran_topics.db"))
+    try:
+        db_errata = conn.execute("SELECT COUNT(*) FROM errata").fetchone()[0]
+        db_fixes = conn.execute("SELECT COUNT(*) FROM extraction_fixes").fetchone()[0]
+    finally:
+        conn.close()
+    assert qi["editorial_transparency"]["documented_errata"] == db_errata
+    assert qi["editorial_transparency"]["audited_ocr_fixes"] == db_fixes
+    # G4: Statistics exporter must not import the Phase 7a topic matcher
+    exporter_src = (ROOT / "scripts" / "export_combined_statistics.py").read_text(encoding="utf-8")
+    assert "match_topics" not in exporter_src

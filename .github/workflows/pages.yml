@@ -80,9 +80,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      # Heavy LFS download-only files (DB, full-text JSON, PDFs) are linked to GitHub
-      # via EXTERNAL_FILES in scripts/build_site.py, so deploy needs no LFS pull.
-      # Fails on LFS pointer files and on links to files missing from the site.
+      # Pull only the two small source PDFs (14.3 MB + 5.9 MB) served inline on Pages (G2);
+      # skip the 140 MB scan, SQLite DB, and 17.5 MB full-text JSON (served via Releases, G1).
+      - name: List LFS objects
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > "$RUNNER_TEMP/lfs-ids"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .git/lfs
+          key: lfs-pages-pdfs-${{ hashFiles(format('{0}/lfs-ids', runner.temp)) }}
+          restore-keys: lfs-pages-pdfs-
+      - name: Fetch small PDFs from LFS for inline browser viewing (G2)
+        run: git lfs pull --include="BOOK_27464_1.pdf,mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf"
+
+      # Fails on LFS pointer files, missing EXTERNAL_FILES (G5), and broken local links.
       - name: Build the site into _site/
         run: python3 scripts/build_site.py --out _site
 

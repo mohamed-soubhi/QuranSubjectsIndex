@@ -107,7 +107,7 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 both, 696 book_2, 43 
 | [`data/quran_text_hafs.json`](data/quran_text_hafs.json) | Canonical Hafs 'an 'Asim Quranic text (6,236 Ayahs). |
 | [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | Book 1 original scanned PDF (15 MB). |
 | [`mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf`](mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf) | Book 2 scanned PDF (6 MB). |
-| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf) | Complete *Mu'allim Al-Tajwid* Mushaf scan (140 MB on GitHub LFS). |
+| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest/download/muallim-tajwid.pdf) | Complete *Muallim Tajwid* Mushaf scan (140 MB via GitHub Releases). |
 
 ---
 

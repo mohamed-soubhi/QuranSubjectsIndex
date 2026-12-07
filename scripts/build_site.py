@@ -42,6 +42,9 @@ PUBLIC_FILES = [
     "site.webmanifest",
     "sitemap.xml",
     "robots.txt",
+    # Small source PDFs stay on GitHub Pages so browsers open them inline as application/pdf (G2)
+    "BOOK_27464_1.pdf",                                           # 14.3 MB Book 1 PDF
+    "mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf", # 5.9 MB Book 2 PDF
     # Book 2 workspace audit companions linked from reports/mujam_audit.html
     "mujam_mawadi_alquran/ERRATA_REPORT.md",
     "mujam_mawadi_alquran/COMPARISON_AUDIT_REPORT.md",
@@ -52,7 +55,7 @@ PUBLIC_FILES = [
 PUBLIC_DIRS = {
     "assets": [],
     # Keep only the 6 runtime JSON files fetched by the web app; heavy download-only
-    # datasets (DB, full-text JSON, book JSON, Markdown exports) are served from GitHub.
+    # datasets (DB, full-text JSON, book JSON, Markdown exports) are linked externally.
     "data": [
         "cache/*",
         "columns/*",
@@ -67,19 +70,22 @@ PUBLIC_DIRS = {
     "screenshots": ["*.gif", "0*_*.png"],  # README-only previews stay in repo, not Pages _site/
 }
 
-# Files linked from the pages for direct download (never fetched by browser JS):
-# kept out of _site/ to keep GitHub Pages lightweight (~20 MB), with links rewritten
-# to their copy in the GitHub repository.
-EXTERNAL_FILES = {
-    "data/quran_topics.db",                                       # 13.7 MB SQLite DB
-    "data/quran_topics_with_ayahs.json",                          # 17.5 MB full-text JSON
-    "data/quran_topics_book.json",                                # 3.4 MB book-layout JSON
-    "data/quran_topics_index.md",                                 # Book 1 Markdown dump
-    "data/mujam_curated.md",                                      # Book 2 Markdown dump
-    "BOOK_27464_1.pdf",                                           # 15 MB Book 1 PDF scan
-    "mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf", # 6 MB Book 2 PDF scan
-    "mujam_mawadi_alquran/muallim-tajwid.pdf",                    # 140 MB full Mushaf scan
+# Files kept out of _site/ whose links are rewritten automatically during build:
+# - Git LFS files map to GitHub Release downloads (/releases/latest/download/...) so visitor
+#   downloads never consume monthly Git LFS bandwidth (G1).
+# - Non-LFS regular repo files map to GitHub raw (/raw/main/...).
+# Every key is verified to exist on disk during build (G5).
+RELEASE_FILES = {
+    "data/quran_topics.db": "quran_topics.db",                              # 13.7 MB SQLite DB (LFS)
+    "data/quran_topics_with_ayahs.json": "quran_topics_with_ayahs.json",    # 17.5 MB full-text JSON (LFS)
+    "mujam_mawadi_alquran/muallim-tajwid.pdf": "muallim-tajwid.pdf",        # 140 MB full Mushaf scan (LFS)
 }
+REPO_RAW_FILES = {
+    "data/quran_topics_book.json",                                          # 3.4 MB book-layout JSON
+    "data/quran_topics_index.md",                                           # Book 1 Markdown dump
+    "data/mujam_curated.md",                                                # Book 2 Markdown dump
+}
+EXTERNAL_FILES = set(RELEASE_FILES) | REPO_RAW_FILES
 
 LFS_POINTER_PREFIX = b"version https://git-lfs"
 
@@ -95,7 +101,19 @@ LOCAL_REF_RE = re.compile(
 
 
 def github_file_url(rel_path: str) -> str:
+    if rel_path in RELEASE_FILES:
+        return f"{GITHUB_REPO_URL}/releases/latest/download/{quote(RELEASE_FILES[rel_path])}"
     return f"{GITHUB_REPO_URL}/raw/main/{quote(rel_path)}"
+
+
+def verify_external_files_exist() -> None:
+    """Fails fast if any path listed in EXTERNAL_FILES was renamed or removed (G5)."""
+    missing = [rel for rel in sorted(EXTERNAL_FILES) if not os.path.isfile(os.path.join(ROOT, rel))]
+    if missing:
+        raise FileNotFoundError(
+            "External file(s) listed in scripts/build_site.py are missing from the repository: "
+            + ", ".join(missing)
+        )
 
 
 def current_version() -> str:
@@ -187,6 +205,7 @@ def build(out_dir: str, version: Optional[str] = None) -> Dict[str, object]:
         else:
             os.remove(entry.path)
 
+    verify_external_files_exist()
     files = collect_files()
     pointers = []
     total_bytes = 0
