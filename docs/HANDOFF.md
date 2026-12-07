@@ -35,7 +35,7 @@
 
 1. **Merge PR #11** (`feat/phase-7a-combined-index-matching`, including G1–G5 review fixes) once owner approves and CI passes.
 2. **Remaining Review 2 items** (low priority, plan §8.6): R7 shared stats/home CSS, R9 one digit style per language on the Book 2 reader, R12 optional.
-3. **Phase 7 (the Combined Index): stage 7a v2 next.** Follow [`COMBINE_METHODOLOGY.md`](COMBINE_METHODOLOGY.md) (منهجية الدمج), the binding rules approved on 7 Dec 2026. Implement its §11 checklist before any review (7b). Still open before 7b: who reviews tier C and the name lists.
+3. **Phase 7 (the Combined Index): stage 7a v2 next.** Follow [`COMBINE_METHODOLOGY.md`](COMBINE_METHODOLOGY.md) (منهجية الدمج), the binding rules approved on 7 Dec 2026. Implement its §11 checklist before any review (7b). All owner questions are answered: the owner reviews (with an optional `scholar_review` annotation), the English name is "Combined Index", and `combined_index.db` has no Quran text.
 
 ---
 

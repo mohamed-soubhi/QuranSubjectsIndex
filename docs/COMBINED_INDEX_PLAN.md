@@ -145,6 +145,6 @@ Code lives in `scripts/combined_index/`. Each stage is one branch and one pull r
 Answered on 7 Dec 2026. The full table is in methodology §10.
 1. **Tree backbone:** Book 1's 15 main topics. ✅
 2. **Canonical title:** the clearer title, the other kept as an alias; a tie goes to Book 1. ✅
-3. **Who reviews tier C and the name lists:** the owner alone, or with a scholar, and whether the reviewer is named. ⏳ **Open, needed before 7b.**
-4. **DB contents:** without the Quran text (recommended). ⏳ Confirm before 7c.
-5. **English name:** "Combined Index" or "Unified Index". ⏳ Needed before 7d.
+3. **Who reviews:** the owner, including tier C and the name lists; any decision can carry a `scholar_review` annotation for a scholar to check later. ✅
+4. **DB contents:** without the Quran text; `combined_index.db` joins `quran_topics.db`. ✅
+5. **English name:** "Combined Index". ✅

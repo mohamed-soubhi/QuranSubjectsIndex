@@ -126,8 +126,9 @@ The rules are applied in this order. The first rule that matches assigns the **p
 | :-- | :-- | :-- |
 | **A** | E1 and N1 (exact title, same context, ≥ 3 Ayahs, J ≥ 0.8) | **Bulk confirmation by chapter.** Before confirming, a **random 10% sample** (fixed seed, recorded in the decisions file) is checked one by one. If more than **2%** of the sample is wrong, the whole tier is reviewed one by one. |
 | **B** | All other proposed relations | One by one, in batches by chapter. The review page shows both topics side by side: title, path, page link, the Ayahs with the shared ones highlighted, and the measures. |
-| **C** | Genuine conflicts (X1) | One by one, with a written outcome for each. Owner decision pending (§10): whether a scholar reviews this tier together with the name lists. |
+| **C** | Genuine conflicts (X1) | One by one by the owner, with a written outcome for each. The owner may flag any decision for later scholarly review (§7, `scholar_review`). |
 
+- **Reviewer:** the owner reviews every tier, including tier C and the name lists. Any decision can carry a `scholar_review` annotation, so a scholar can check it later without blocking the build.
 - **Every decision is recorded:** the relation, the canonical title and aliases (for merges), the placement, and a note.
 - **When in doubt:** choose `relatedMatch` or `none`, never `exactMatch`.
 - **Canonical title of a merged topic:** the clearer and more complete title, with the other kept as an alias. A tie goes to Book 1's wording, which is the backbone.
@@ -160,6 +161,7 @@ The rules are applied in this order. The first rule that matches assigns the **p
       "parent": "الإيمان",
       "evidence": {"jaccard": 1.0, "containment_b1": 1.0, "containment_b2": 1.0, "shared_ayahs": 22, "title_match": "exact", "context": "same"},
       "note": "",
+      "scholar_review": {"requested": false, "question": "", "status": "none", "scholar_note": ""},
       "reviewed_by": "owner",
       "reviewed_at": "2026-12-08"
     }
@@ -169,6 +171,7 @@ The rules are applied in this order. The first rule that matches assigns the **p
 
 - `relation`: `exactMatch`, `broadMatch`, `narrowMatch`, `relatedMatch`, `homonym` or `none`.
 - `action`: `confirm`, `change` (the reviewer chose a different relation from the proposal), `approve_group` (a reviewed one-to-many merge) or `split`.
+- `scholar_review`: an optional annotation by the owner. `requested: true` with a `question` marks the decision for a scholar. `status` is `none`, `pending`, `confirmed` or `revised`, and `scholar_note` holds the scholar's answer. A pending annotation does not block the build. A `revised` status means the owner updates the decision itself, and the page can show which decisions a scholar has checked.
 - `source_hash`: a hash of each source topic's title and Ayah set. If a source topic is corrected later, the build flags every decision that points to it for re-review, instead of silently reusing it.
 
 ## 8. Publication Rules
@@ -200,9 +203,9 @@ The 7a v1 report (PR #11) classified pairs independently, with no group rules. C
 | Downloads from release files; the small PDFs back on Pages | ✅ Done in PR #12 (G1, G2) |
 | Tree backbone: Book 1's 15 main topics, with new headings where nothing fits | ✅ Yes |
 | Canonical title: the clearer title, the other as alias; a tie goes to Book 1 | ✅ Yes |
-| **Who reviews tier C and the name lists:** the owner alone, or with a scholar, and whether the reviewer is named on the page | ⏳ Open, needed before 7b |
-| English name of the page ("Combined Index" or "Unified Index") | ⏳ Open, needed before 7d |
-| Combined DB without the Quran text (joins `quran_topics.db`) | Recommended; confirm before 7c |
+| Who reviews tier C and the name lists | ✅ The owner, with an optional `scholar_review` annotation on any decision for a scholar to check later |
+| English name of the page | ✅ **Combined Index** (Arabic: الفهرس المجمع) |
+| Combined DB contents | ✅ Without the Quran text: `combined_index.db` stores links only and joins `quran_topics.db` for the Ayah text |
 
 ## 11. Implementation Checklist (7a v2)
 
@@ -213,6 +216,7 @@ The 7a v1 report (PR #11) classified pairs independently, with no group rules. C
 - [ ] `data/combined_index_name_lists.json` (curated, owner-reviewed) and rules N1–N2.
 - [ ] Rules E1–E4, H1–H2, X1, B1, R1–R2 in order; each pair records its `rule` and `tier`.
 - [ ] Group rules G1–G3: no topic in two `exactMatch` groups; demoted pairs listed for review.
+- [ ] The decisions file supports the optional `scholar_review` annotation (§7).
 - [ ] The report shows counts per relation, per rule and per tier, and the tier A sample (seeded).
 - [ ] **Tests:**
   - every citing topic is accounted for;
