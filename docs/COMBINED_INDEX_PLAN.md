@@ -1,6 +1,6 @@
 # Plan: The Combined Index (الفهرس المجمع)
 
-> **Status:** Future feature, planned 4 Dec 2026, not started. It is Phase 7 of [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) and starts after Phases 3–4, so its pages reuse the shared styles and the mobile popover.
+> **Status:** Phase 7 of [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md). Stage 7a v1 is merged (PR #11). **The binding rules for matching, merging and review are in [`COMBINE_METHODOLOGY.md`](COMBINE_METHODOLOGY.md) (منهجية الدمج), approved 7 Dec 2026.** Next: stage 7a v2, which brings the matching script in line with the methodology.
 > **Goal:** one new index built from both books. Topics that appear in both books are merged into one topic, conflicts between the books are reviewed and resolved, and the result is published as a new **JSON**, a new **DB** and new **HTML** pages.
 
 ---
@@ -49,27 +49,17 @@ These numbers are estimates from a quick script. Stage 7a reproduces them proper
 
 ## 4. Kinds of Match and Conflict
 
-| Case | Example | Default handling |
-| :-- | :-- | :-- |
-| **Same topic, same title, Ayahs agree** | «ذو انتقام» in both, 100% | Auto-proposed merge; reviewer confirms in bulk |
-| **Same topic, different titles** | «له الأسماء الحسنى» / «أسماء الله الحسنى» | Merge; one canonical title, the other kept as a searchable **alias** |
-| **Same title, different topics (homonym)** | A title repeated under different parents | Keep separate; disambiguate the title with its parent, e.g. «X (في باب العبادات)» |
-| **Same topic, Ayahs partly differ** | 30–80% overlap | Merge with the Ayah union; per-Ayah book marks show the difference; a note if the gap is large |
-| **Same title, Ayahs mostly differ (true conflict)** | 78 candidates | **Manual review**: homonym (split) or same topic (merge with a conflict note) |
-| **Level mismatch** | Book 1 subtopic ↔ Book 2 section | Place it at the level the unified tree needs; record both source levels |
-| **One-to-many** | One Book 1 topic covers two Book 2 numbered items | Merge many-to-one, or keep the children under the merged parent |
-| **Topic in one book only** | | Kept as is, with a single-book badge |
+**Superseded by [`COMBINE_METHODOLOGY.md`](COMBINE_METHODOLOGY.md).** Each pair now ends with one SKOS relation:
+- `exactMatch` (merged);
+- `broadMatch` / `narrowMatch` (placed as a sub-topic);
+- `relatedMatch` (a "see also" link);
+- `homonym` or `none`.
+
+The relation is assigned by ordered rules (§4 there) and group rules that prevent chains (G1–G3). Its §9 explains why the original cases above were not enough.
 
 ## 5. The Unified Tree (Hierarchy)
 
-The books are organized differently:
-- **Book 1:** 15 major topics → sections → subtopics.
-- **Book 2:** 14 chapters (باب) → فصل → sections → lettered items → numbered items.
-
-**Recommendation:** use **Book 1's 15 major topics as the backbone**, because they are fewer and broader.
-- Each Book 2 chapter or section is mapped under one of them in a small reviewed mapping, `bab → major_topic`.
-- A new top-level node is added only where nothing fits.
-- The alternative, a new taxonomy, is more work and a bigger editorial claim. Owner decision, see §10.
+**Decided** (methodology §5): Book 1's 15 main topics are the backbone, and Book 2's chapters are mapped by Ayah coverage. «الباب الرابع عشر: تنوع الخطاب الإلهي» becomes a new main heading.
 
 ## 6. Pipeline (Stages)
 
@@ -80,18 +70,18 @@ Code lives in `scripts/combined_index/`. Each stage is one branch and one pull r
 - Normalization reuses the explorer's rules (diacritics, alef forms, ة/ه, ى/ي) plus Book 2's numbering prefixes.
 - For each candidate pair it scores the title similarity, the parent-path similarity and the Ayah Jaccard index, and sorts the pair into a §4 case.
 - Output: `reports/combined_index_candidates.json` and a readable `reports/combined_index_candidates.html` with counts per case. Nothing is merged yet.
-- **Done when:** the report reproduces §2 with a committed method, and the owner has looked at a sample from each case.
+- **v1: done** (PR #11).
+- **v2: next.** Apply [`COMBINE_METHODOLOGY.md`](COMBINE_METHODOLOGY.md) §11: context from the chapter mapping, size classes, name lists, rules with tiers, and the group rules. **Done when** its tests pass and the owner has looked at a sample from each relation and tier.
 
 ### 7b — Review loop and decisions
 - A review page in the style of `PHASE_A_REVIEW_LOOP.html`:
   - each proposal shows both sources side by side (title, path, page link, Ayahs with the shared ones highlighted);
-  - the reviewer chooses **merge / keep separate / edit title / move**, and can add a note;
-  - bulk-confirm is allowed only for the high-confidence case.
+  - the reviewer confirms or changes the proposed **relation** (methodology §2), sets the title, aliases and placement, and can add a note;
+  - bulk confirmation only for tier A, after the seeded 10% sample check (methodology §6).
 - Optional pre-review by two models (as in the extraction work), so the person reviews the disagreements first. **The final decision is always a person's.**
-- Decisions go to `data/combined_index_decisions.json`, with the schema checked by a test:
-  - `{decision_id, action, source_topics: [{book_id, source_topic_id}], unified_title, aliases, parent, note, reviewed_by, reviewed_at}`.
+- Decisions go to `data/combined_index_decisions.json`, using the schema in methodology §7 (with `relation`, `rule`, `tier`, `evidence` and `source_hash`), checked by a test.
 - The `bab → major_topic` mapping is reviewed in this stage too.
-- **Done when:** every candidate has a decision, and the 78 conflict candidates each have a written outcome.
+- **Done when:** every candidate has a decision, and every tier C (genuine conflict) pair has a written outcome.
 
 ### 7c — Build the JSON and the DB
 - `build_combined_index.py` writes from the source data plus the decisions:
@@ -150,9 +140,11 @@ Code lives in `scripts/combined_index/`. Each stage is one branch and one pull r
 - Starts after Phase 3 (shared styles) and Phase 4 (mobile popover). Stages 7a and 7b need no UI and can start earlier if wanted.
 - It does not change any file that Phases 3–6 change, except `build_site.py`, `sitemap.xml`, the landing page, the menu and the explorer filter in 7c and 7d.
 
-## 10. Questions for the Owner (before 7b)
-1. **Tree backbone:** Book 1's 15 major topics (recommended), or a new taxonomy?
-2. **Canonical title:** prefer Book 1's wording, Book 2's, or choose case by case? Recommended: the shorter, clearer title, with the other kept as an alias.
-3. **Who reviews:** the owner alone, or also a scholar? Should the reviewer's name appear on the page?
-4. **DB contents:** keep `combined_index.db` small without the Quran text (recommended), or make it self-contained with the `ayahs` table (about +25 MB)?
-5. **English name:** "Combined Index", or "Unified Index" to avoid confusion with the "Combined Statistics" page?
+## 10. Questions for the Owner
+
+Answered on 7 Dec 2026. The full table is in methodology §10.
+1. **Tree backbone:** Book 1's 15 main topics. ✅
+2. **Canonical title:** the clearer title, the other kept as an alias; a tie goes to Book 1. ✅
+3. **Who reviews tier C and the name lists:** the owner alone, or with a scholar, and whether the reviewer is named. ⏳ **Open, needed before 7b.**
+4. **DB contents:** without the Quran text (recommended). ⏳ Confirm before 7c.
+5. **English name:** "Combined Index" or "Unified Index". ⏳ Needed before 7d.

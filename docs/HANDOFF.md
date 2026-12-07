@@ -35,7 +35,7 @@
 
 1. **Merge PR #11** (`feat/phase-7a-combined-index-matching`, including G1–G5 review fixes) once owner approves and CI passes.
 2. **Remaining Review 2 items** (low priority, plan §8.6): R7 shared stats/home CSS, R9 one digit style per language on the Book 2 reader, R12 optional.
-3. **Phase 7, Stage 7b (the Combined Index):** `COMBINED_INDEX_PLAN.md`. The owner answers its §10 questions before stage 7b.
+3. **Phase 7 (the Combined Index): stage 7a v2 next.** Follow [`COMBINE_METHODOLOGY.md`](COMBINE_METHODOLOGY.md) (منهجية الدمج), the binding rules approved on 7 Dec 2026. Implement its §11 checklist before any review (7b). Still open before 7b: who reviews tier C and the name lists.
 
 ---
 
@@ -51,7 +51,7 @@
 - **English:** Book 2 launches in Arabic first; the English pages follow in Phase 2b. As on Book 1's English pages, printed Arabic text is never translated in place.
 - **Git:** commit locally freely, ask before pushing a new branch or opening a pull request, and never merge. The owner merges.
 - **Review 2 answers (6 Dec 2026):** keep the 100 MB site limit and shrink the DB; keep `PHASE_A_REVIEW_LOOP.html` on the site (GitHub cannot show it as a page); keep «معجم…» in the Book 2 page header.
-- **Combined Index (الفهرس المجمع):** a future feature (Phase 7). The source books are never edited, and every merge is a human-reviewed, recorded decision.
+- **Combined Index (الفهرس المجمع):** the source books are never edited. Topics are related with SKOS relations, and only `exactMatch` merges. There are no chains: at most one topic per book in a merge group. Name lists match by name only. When in doubt, keep topics separate. Only reviewed decisions are published. See `docs/COMBINE_METHODOLOGY.md`.
 
 ---
 

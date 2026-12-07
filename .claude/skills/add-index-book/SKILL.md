@@ -47,6 +47,7 @@ Use this skill when adding a new printed thematic index of the Quran to `QuranSu
    - `scripts/build_db.py`: register `book_N` in `books`, ingest its `topics`, `surah_references`, `ayah_entries`, slim `topic_ayahs`, `errata`, and `extraction_fixes`, and invoke `generate_<book_slug>_statistics()` + `generate_combined_statistics()`.
    - `scripts/export_combined_statistics.py`: include `book_N` in cross-book union, overlap matrix, and coverage metrics.
    - `scripts/rebuild_all.py`: add the new generator(s) to `GENERATORS` and their outputs to `TEXT_OUTPUTS` so `rebuild_all.py --check` enforces zero drift in CI.
+   - **Combined Index (الفهرس المجمع):** match `book_N` against the existing books only by the rules in `docs/COMBINE_METHODOLOGY.md` (SKOS relations, no merge chains, name lists matched by name only, review by tier). Never merge without a recorded human decision in `data/combined_index_decisions.json`.
 
 ### Phase C — Site Integration (Bilingual AR & EN)
 1. Create `<book_slug>_stats.html` and `<book_slug>_stats_en.html` reusing `assets/site.css`, `assets/theme.js`, `assets/stats.js`, `assets/ayah-popover.js`, and the stats scope switcher.
