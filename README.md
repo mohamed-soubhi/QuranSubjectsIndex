@@ -107,7 +107,7 @@ print(get_combined_coverage_summary()["overlap"])   # 5491 مشتركة، 696 ل
 | [`data/quran_text_hafs.json`](data/quran_text_hafs.json) | النص القرآني الكامل برواية حفص عن عاصم (٦,٢٣٦ آية). |
 | [`BOOK_27464_1.pdf`](BOOK_27464_1.pdf) | النسخة المصوّرة للكتاب الأول (١٥ ميجابايت). |
 | [`mujam_mawadi_alquran/muallim-tajwid معجم مواضيع القرأن.pdf`](mujam_mawadi_alquran/muallim-tajwid%20%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A3%D9%86.pdf) | النسخة المصوّرة للكتاب الثاني (٦ ميجابايت). |
-| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/raw/main/mujam_mawadi_alquran/muallim-tajwid.pdf) | مصحف «معلم التجويد» الكامل (١٤٠ ميجابايت عبر Git LFS). |
+| [`mujam_mawadi_alquran/muallim-tajwid.pdf`](https://github.com/mohamed-soubhi/QuranSubjectsIndex/releases/latest/download/muallim-tajwid.pdf) | مصحف «معلم التجويد» الكامل (١٤٠ ميجابايت، مرفق في إصدارات GitHub). |
 
 ---
 

@@ -11,6 +11,7 @@ Follows Marqoom Quranic data standards and riwayah: hafs_an_asim.
 
 import json
 import os
+import sqlite3
 import statistics
 import sys
 from collections import Counter
@@ -25,7 +26,21 @@ from src.quran_metadata import SURAHS
 BOOK1_STATS_PATH = os.path.join(ROOT_DIR, "data", "quran_ayah_statistics.json")
 BOOK2_STATS_PATH = os.path.join(ROOT_DIR, "data", "mujam_ayah_statistics.json")
 QURAN_TEXT_PATH = os.path.join(ROOT_DIR, "data", "quran_text_hafs.json")
+DB_PATH = os.path.join(ROOT_DIR, "data", "quran_topics.db")
 OUTPUT_JSON_PATH = os.path.join(ROOT_DIR, "data", "combined_ayah_statistics.json")
+
+
+def _read_db_audit_counts(db_path: str) -> Tuple[int, int]:
+    """Reads verified errata and audited OCR fix counts directly from the SQLite database."""
+    if not db_path or not os.path.isfile(db_path):
+        raise FileNotFoundError(f"SQLite database required to read audit counts not found: {db_path}")
+    conn = sqlite3.connect(db_path)
+    try:
+        errata_count = int(conn.execute("SELECT COUNT(*) FROM errata").fetchone()[0])
+        fixes_count = int(conn.execute("SELECT COUNT(*) FROM extraction_fixes").fetchone()[0])
+    finally:
+        conn.close()
+    return errata_count, fixes_count
 
 
 def generate_combined_statistics(
@@ -33,6 +48,7 @@ def generate_combined_statistics(
     book1_stats_path: str = BOOK1_STATS_PATH,
     book2_stats_path: str = BOOK2_STATS_PATH,
     quran_text_path: str = QURAN_TEXT_PATH,
+    db_path: str = DB_PATH,
 ) -> Dict[str, Any]:
     """Combines standalone Book 1 and Book 2 statistics JSONs into a unified dataset."""
     with open(book1_stats_path, "r", encoding="utf-8") as f:
@@ -271,18 +287,10 @@ def generate_combined_statistics(
     b1_sum = b1["summary"]
     b2_sum = b2["summary"]
 
-    # Scholarly quality & cross-book agreement indicators (mapping count alone is not quality)
-    from scripts.combined_index.match_topics import compute_candidates as _compute_topic_matches
-
-    db_path = os.path.join(ROOT_DIR, "data", "quran_topics.db")
-    cand_report = _compute_topic_matches() if os.path.exists(db_path) else None
-    b3 = cand_report["summary"]["book_2_3plus_ayahs_overlap"] if cand_report else {"total": 0, "gte_50": 0}
-    cc = cand_report["summary"]["case_counts"] if cand_report else {}
-    exact_hi = int(cc.get("same_title_high_agreement", 0))
-    partial_ov = int(cc.get("same_title_partial_overlap", 0))
-    diff_hi = int(cc.get("diff_title_high_overlap", 0))
-    conflicts = int(cc.get("same_title_conflict", 0))
-    one_to_many = int(cc.get("one_to_many", 0))
+    # Verified reliability & structural indicators (mapping count alone is not quality).
+    # Unreviewed Phase 7a topic-matching candidates are intentionally kept separate
+    # in reports/combined_index_candidates.json until Stage 7b human review.
+    documented_errata, audited_ocr_fixes = _read_db_audit_counts(db_path)
 
     quality_indicators: Dict[str, Any] = {
         "dual_book_ayah_corroboration": {
@@ -290,27 +298,17 @@ def generate_combined_statistics(
             "total_ayahs": total_ayahs,
             "pct": round(100.0 * both_books_ayahs / total_ayahs, 2) if total_ayahs else 0.0,
         },
-        "single_citation_precision": {
+        "citation_granularity": {
             "combined_single": total_single_mappings,
             "combined_range": total_range_mappings,
-            "combined_pct": round(100.0 * total_single_mappings / total_tag_mappings, 2) if total_tag_mappings else 0.0,
-            "book_1_pct": round(100.0 * b1_sum["single_citation_mappings"] / b1_sum["total_tag_mappings"], 2) if b1_sum.get("total_tag_mappings") else 0.0,
-            "book_2_pct": round(100.0 * b2_sum["single_citation_mappings"] / b2_sum["total_tag_mappings"], 2) if b2_sum.get("total_tag_mappings") else 0.0,
-        },
-        "cross_book_topic_agreement": {
-            "book_2_topics_3plus_total": int(b3.get("total", 0)),
-            "book_2_topics_3plus_gte50": int(b3.get("gte_50", 0)),
-            "book_2_topics_3plus_gte50_pct": round(100.0 * b3["gte_50"] / b3["total"], 2) if b3.get("total") else 0.0,
-            "exact_title_high_agreement": exact_hi,
-            "same_title_partial_overlap": partial_ov,
-            "diff_title_high_overlap": diff_hi,
-            "strong_corroborated_pairs": exact_hi + diff_hi,
-            "same_title_conflicts": conflicts,
-            "one_to_many_pairs": one_to_many,
+            "combined_single_pct": round(100.0 * total_single_mappings / total_tag_mappings, 2) if total_tag_mappings else 0.0,
+            "combined_range_pct": round(100.0 * total_range_mappings / total_tag_mappings, 2) if total_tag_mappings else 0.0,
+            "book_1_single_pct": round(100.0 * b1_sum["single_citation_mappings"] / b1_sum["total_tag_mappings"], 2) if b1_sum.get("total_tag_mappings") else 0.0,
+            "book_2_single_pct": round(100.0 * b2_sum["single_citation_mappings"] / b2_sum["total_tag_mappings"], 2) if b2_sum.get("total_tag_mappings") else 0.0,
         },
         "editorial_transparency": {
-            "documented_errata": 31,
-            "audited_ocr_fixes": 12,
+            "documented_errata": documented_errata,
+            "audited_ocr_fixes": audited_ocr_fixes,
             "universally_untagged_verified": untagged_ayahs,
         },
     }
